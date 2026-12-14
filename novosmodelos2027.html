@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novos Modelos em Geogebra</title>
+    <!-- Carregando Tailwind CSS para estilização responsiva e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        geogebra: {
+                            50: '#f0f4ff',
+                            100: '#e0e9ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
+    <!-- Cabeçalho Principal -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-800 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-medium mb-3 backdrop-blur-sm">
+                        <!-- Ícone geométrico simples em SVG -->
+                        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path>
+                        </svg>
+                        <span>Repositório Educacional</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                        Novos Modelos em Geogebra
+                    </h1>
+                    <p class="mt-2 text-indigo-100 text-base sm:text-lg max-w-2xl">
+                        Explore visualizações interativas, construções geométricas e simulações dinâmicas para o ensino e aprendizagem da matemática.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- Barra de Busca / Filtro Rápido (Opcional, mas útil conforme a lista crescer) -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h2 class="text-xl font-semibold text-slate-900">Catálogo de Aplicativos</h2>
+                <p class="text-sm text-slate-500">Selecione um modelo abaixo para interagir diretamente no navegador.</p>
+            </div>
+            
+            <div class="relative w-full sm:w-72">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    onkeyup="filtrarTabela()" 
+                    placeholder="Buscar tema ou conteúdo..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm transition"
+                >
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Cartão da Tabela -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table id="modelosTable" class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100/80 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                            <th scope="col" class="py-4 px-6">Tema / Conteúdo</th>
+                            <th scope="col" class="py-4 px-6">Descrição / Aplicativo</th>
+                            <th scope="col" class="py-4 px-6 text-right">Acesso / Link</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm">
+
+                        <!-- ===================================================================== -->
+                        <!-- ITEM 1: DERIVADAS                                                     -->
+                        <!-- ===================================================================== -->
+                        <tr class="hover:bg-slate-50/90 transition-colors duration-150 group">
+                            <td class="py-4 px-6 font-semibold text-slate-900 whitespace-nowrap">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0"></span>
+                                    <span>Derivadas</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-6 text-slate-600">
+                                Interpretação geométrica da derivada, reta tangente e taxa de variação instantânea de funções.
+                            </td>
+                            <td class="py-4 px-6 text-right whitespace-nowrap">
+                                <a href="https://danielcnn.github.io/modelosemgeogebra/Derivadas1.html" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-xs sm:text-sm hover:bg-indigo-700 active:bg-indigo-800 shadow-sm hover:shadow transition-all duration-150">
+                                    <span>Abrir Aplicativo</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+
+                        <!-- ===================================================================== -->
+                        <!-- MODELO PARA ADICIONAR NOVOS APLICATIVOS NO FUTURO:                    -->
+                        <!-- Copie todo o bloco <tr>...</tr> abaixo, cole logo acima deste bloco   -->
+                        <!-- e altere o Tema, a Descrição e o endereço (href) do link.             -->
+                        <!-- ===================================================================== -->
+                        <!--
+                        <tr class="hover:bg-slate-50/90 transition-colors duration-150 group">
+                            <td class="py-4 px-6 font-semibold text-slate-900 whitespace-nowrap">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 shrink-0"></span>
+                                    <span>Nome do Novo Tema (ex: Integrais)</span>
+                                </div>
+                            </td>
+                            <td class="py-4 px-6 text-slate-600">
+                                Breve descrição do que o aluno pode explorar neste modelo interativo.
+                            </td>
+                            <td class="py-4 px-6 text-right whitespace-nowrap">
+                                <a href="https://danielcnn.github.io/modelosemgeogebra/SEU_ARQUIVO.html" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white font-medium text-xs sm:text-sm hover:bg-indigo-700 active:bg-indigo-800 shadow-sm hover:shadow transition-all duration-150">
+                                    <span>Abrir Aplicativo</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                        -->
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mensagem exibida apenas se a busca não encontrar resultados -->
+            <div id="noResultsMessage" class="hidden py-10 px-6 text-center text-slate-500">
+                <p class="text-base font-medium text-slate-700">Nenhum modelo encontrado</p>
+                <p class="text-sm mt-1">Tente buscar por outro termo ou limpe o campo de pesquisa.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+            <p>Novos Modelos em Geogebra &bull; Matemática Interativa</p>
+            <p>Desenvolvido com <a href="https://www.geogebra.org" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline font-medium">GeoGebra</a></p>
+        </div>
+    </footer>
+
+    <!-- Script simples para filtrar a tabela em tempo real -->
+    <script>
+        function filtrarTabela() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('modelosTable');
+            const trs = table.getElementsByTagName('tr');
+            const noResults = document.getElementById('noResultsMessage');
+            let visibleCount = 0;
+
+            // Começa em 1 para pular o cabeçalho (<thead>)
+            for (let i = 1; i < trs.length; i++) {
+                const rowText = trs[i].textContent || trs[i].innerText;
+                if (rowText.toLowerCase().indexOf(filter) > -1) {
+                    trs[i].style.display = '';
+                    visibleCount++;
+                } else {
+                    trs[i].style.display = 'none';
+                }
+            }
+
+            // Mostra ou oculta mensagem de "nenhum resultado"
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+    </script>
+
+</body>
+</html>
