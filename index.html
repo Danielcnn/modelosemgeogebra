@@ -1,1097 +1,579 @@
-  <!DOCTYPE html>
-<html lang="pt-BR">
-
- 
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-
-
-<!-- Estrutura do Popup (Modal) -->
-<div id="telegram-popup" class="popup-overlay">
-    <div class="popup-content">
-        <!-- Botão de fechar (X) -->
-        <span class="popup-close" onclick="fecharPopup()">&times;</span>
-        
-        <!-- Cabeçalho com Ícone Info -->
-        <div class="popup-header">
-            <span class="info-icon">&#x2139;</span>
-            <h2>Fique Conectado com a Gente!</h2>
-        </div>
-        
-        <!-- Texto descritivo -->
-        <p>Use o botão abaixo para entrar em nosso grupo oficial no Telegram. Lá você pode ficar por dentro dos novos endereços do site.</p>
-        
-        <!-- Botão com ícone do Telegram -->
-        <a href="https://t.me/+6mkEtNOaaehkM2Ux" target="_blank" class="telegram-btn">
-            <!-- Ícone de avião de papel simplificado em SVG -->
-            <svg viewBox="0 0 24 24" class="telegram-icon">
-                <path d="M21.9,2.1c-0.2-0.1-0.4-0.1-0.6,0l-19,7.2c-0.4,0.2-0.4,0.7-0.1,0.9l4.6,2.3l2.8,6c0.1,0.2,0.3,0.3,0.5,0.3c0.1,0,0.2,0,0.3-0.1l3.2-2.7l4.5,3.3c0.2,0.1,0.4,0.1,0.6-0.1c0.2-0.2,0.2-0.4,0.1-0.6l-4-16.1C22.2,2.5,22.1,2.2,21.9,2.1z M8.9,12.7L18.4,5L10.3,13.6C10,13.9,9.8,14.3,9.7,14.7l-0.5,2.1L8.9,12.7z"/>
-            </svg>
-        </a>
-    </div>
-</div>
-
-<style>
-/* Estilos do Fundo Escurecido */
-.popup-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.75); /* Escurece o site atrás */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999; /* Garante que fica por cima de tudo */
-}
-
-/* Caixa do Popup (Baseada na imagem 1000245828.jpg) */
-.popup-content {
-    background-color: #111a2e; /* Azul bem escuro de fundo */
-    color: #ffffff;
-    width: 90%;
-    max-width: 420px;
-    padding: 30px 24px;
-    border-radius: 12px;
-    position: relative;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    text-align: center;
-    font-family: sans-serif;
-}
-
-/* Botão de Fechar (X) */
-.popup-close {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    font-size: 24px;
-    color: #9aa0a6;
-    cursor: pointer;
-    transition: color 0.2s;
-}
-.popup-close:hover {
-    color: #ffffff;
-}
-
-/* Cabeçalho */
-.popup-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 16px;
-}
-.info-icon {
-    background-color: #0088cc;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.popup-header h2 {
-    font-size: 19px;
-    margin: 0;
-    font-weight: 600;
-}
-
-/* Texto */
-.popup-content p {
-    font-size: 14px;
-    color: #9ca3af; /* Texto cinza claro */
-    line-height: 1.5;
-    margin: 0 0 24px 0;
-}
-
-/* Botão do Telegram */
-.telegram-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #2ea6e6; /* Azul do Telegram */
-    padding: 14px;
-    border-radius: 8px;
-    transition: background-color 0.2s;
-    text-decoration: none;
-}
-.telegram-btn:hover {
-    background-color: #1c93d3;
-}
-.telegram-icon {
-    width: 24px;
-    height: 24px;
-    fill: #ffffff;
-}
-</style>
-
-<script>
-// Função simples para fechar o popup ao clicar no X
-function fecharPopup() {
-    document.getElementById('telegram-popup').style.display = 'none';
-}
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-  
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPKBPZM2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
-
-
-
-  
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu de Navegação</title>
+    <title>Explorando a Matemática com GeoGebra | Matemática Dinâmica</title>
+    <meta name="description" content="Portal interativo com applets de GeoGebra, desenhos geométricos dinâmicos, algoritmos MATLAB, ebooks e videoaulas.">
+
+    <!-- Google Tag Manager (Preservado do original) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPKBPZM2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#0078D7',
+                            600: '#0063b1',
+                            700: '#004e8c',
+                            900: '#111a2e',
+                        },
+                        geogebra: {
+                            500: '#28a745',
+                            600: '#218838',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        /* CSS Básico para simular um menu de navegação simples */
-        nav {
-            background-color: white; /* ⬅️ ALTERADO: Fundo branco */
-            padding: 10px 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Opcional: Adiciona uma leve sombra para destacar o menu branco */
+        /* Barra de rolagem moderna */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-
-        .menu-principal {
-            list-style: none; /* Remove os marcadores de lista */
-            margin: 0;
-            padding: 0;
-            /* Se quiser que os itens do menu fiquem lado a lado no desktop: */
-            display: flex; 
-            justify-content: flex-start; /* Alinha os itens à esquerda */
+        ::-webkit-scrollbar-track {
+            background: transparent;
         }
-
-        .menu-principal li {
-            position: relative; /* Necessário para o submenu */
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
         }
-
-        .menu-principal a {
-            display: block;
-            padding: 10px 20px;
-            color: #333; /* ⬅️ ALTERADO: Cor do texto para preto/cinza escuro */
-            text-decoration: none;
-            transition: background-color 0.3s;
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
         }
-
-        .menu-principal a:hover {
-            background-color: #f0f0f0; /* ⬅️ ALTERADO: Um cinza claro para o hover */
+        .math-grid-bg {
+            background-image: radial-gradient(rgba(0, 120, 215, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
         }
-
-        /* Estilização específica para o submenu (Dropdown) */
-        .submenu {
-            display: none; /* Esconde o submenu por padrão */
-            position: absolute;
-            top: 100%; /* Posiciona abaixo do item principal */
-            left: 0;
-            background-color: white; /* Cor de fundo do submenu (mantido branco para consistência) */
-            min-width: 200px;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-            z-index: 1;
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        .dark .math-grid-bg {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
         }
-
-        .submenu a {
-            color: #333; /* Cor do texto no submenu (mantido preto) */
-            padding: 12px 16px;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        .submenu a:hover {
-            background-color: #ddd; /* Um cinza um pouco mais escuro para o hover do submenu */
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
         }
-
-        /* Mostra o submenu quando o mouse passar por cima do item principal */
-        .menu-principal li:hover > .submenu {
-            display: block;
-        }
-
-        /* Para simular a estrutura móvel (Mantido o mobile original branco/texto escuro) */
-        @media (max-width: 768px) {
-            nav {
-                background-color: white; 
-                box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
-            }
-            
-            /* Remove o display: flex para que os itens voltem a empilhar */
-            .menu-principal {
-                display: block;
-            }
-
-            .menu-principal li {
-                border-bottom: 1px solid #eee;
-            }
-
-            .menu-principal a {
-                color: #333; 
-                padding: 15px 20px;
-            }
-
-            .menu-principal a:hover {
-                background-color: #f0f0f0;
-            }
-
-            .submenu {
-                position: static; 
-                box-shadow: none;
-                background-color: #f2f2f2;
-                border-top: 1px solid #eee;
-            }
-
-            .submenu a {
-                 padding-left: 40px; 
-            }
-        }
-
     </style>
+
+    <script>
+        // Função global de carregamento inteligente para preservar 100% dos desenhos originais
+        // Tenta o caminho relativo local primeiro; se falhar (ex: preview externo), carrega direto do repositório oficial no GitHub Pages
+        const GITHUB_BASE_URL = 'https://danielcnn.github.io/modelosemgeogebra/';
+
+        function handleOriginalImageError(imgEl, filename) {
+            if (!imgEl.dataset.triedGithub) {
+                imgEl.dataset.triedGithub = 'true';
+                imgEl.src = GITHUB_BASE_URL + filename;
+            } else {
+                // Caso até o servidor externo esteja inacessível, exibe placeholder limpo com o nome do arquivo original
+                imgEl.onerror = null;
+                imgEl.src = `https://placehold.co/640x400/f8fafc/0078D7?text=${encodeURIComponent(filename)}`;
+            }
+        }
+    </script>
 </head>
-<body>
- 
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white">
 
-  
-    <nav>
-        <ul class="menu-principal">
-            <li>
-                 <a href="#">MENU</a>
-  <img src="menu2.jpg" alt="MENU" class="menu-icon">
-</a>
-                
-                <ul class="submenu">
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/hotmart2">Geogebra ebooks</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/vestibular">Vestibular</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/quiz">Quiz</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/atividades">Atividades</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/fme">Fundamentos de Matemática Elementar</a></li>
+    <!-- ==================== POPUP / MODAL OFICIAL TELEGRAM ==================== -->
+    <div id="telegram-popup" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <div class="relative w-full max-w-md rounded-2xl bg-[#111a2e] border border-slate-700/80 p-7 text-center text-white shadow-2xl animate-fade-in">
+            <!-- Botão de fechar (X) -->
+            <button onclick="fecharPopup()" aria-label="Fechar janela" class="popup-close absolute top-3 right-3.5 flex h-9 w-9 items-center justify-center rounded-full text-2xl text-[#9aa0a6] hover:bg-slate-800 hover:text-white transition-colors">
+                &times;
+            </button>
 
+            <!-- Cabeçalho com Ícone Info -->
+            <div class="popup-header flex items-center justify-center gap-3 mb-4">
+                <span class="info-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0088cc] text-white text-base font-bold shadow">
+                    &#x2139;
+                </span>
+                <h2 id="popup-title" class="text-xl font-bold tracking-tight text-white">Fique Conectado com a Gente!</h2>
+            </div>
 
+            <!-- Texto descritivo original -->
+            <p class="text-sm text-[#9ca3af] leading-relaxed mb-6">
+                Use o botão abaixo para entrar em nosso grupo oficial no Telegram. Lá você pode ficar por dentro dos novos endereços do site.
+            </p>
 
-</li>
+            <!-- Botão com ícone do Telegram -->
+            <a href="https://t.me/+6mkEtNOaaehkM2Ux" target="_blank" rel="noopener noreferrer" class="telegram-btn flex items-center justify-center gap-2.5 w-full rounded-xl bg-[#2ea6e6] hover:bg-[#1c93d3] py-3.5 px-5 font-semibold text-white shadow-lg shadow-[#2ea6e6]/25 transition-all active:scale-[0.98]">
+                <svg viewBox="0 0 24 24" class="telegram-icon w-6 h-6 fill-current">
+                    <path d="M21.9,2.1c-0.2-0.1-0.4-0.1-0.6,0l-19,7.2c-0.4,0.2-0.4,0.7-0.1,0.9l4.6,2.3l2.8,6c0.1,0.2,0.3,0.3,0.5,0.3c0.1,0,0.2,0,0.3-0.1l3.2-2.7l4.5,3.3c0.2,0.1,0.4,0.1,0.6-0.1c0.2-0.2,0.2-0.4,0.1-0.6l-4-16.1C22.2,2.5,22.1,2.2,21.9,2.1z M8.9,12.7L18.4,5L10.3,13.6C10,13.9,9.8,14.3,9.7,14.7l-0.5,2.1L8.9,12.7z"/>
+                </svg>
+                <span>Entrar no Grupo Oficial</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX PARA AMPLIAR DESENHOS ORIGINAIS ==================== -->
+    <div id="image-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4" role="dialog" aria-modal="true" onclick="fecharLightbox(event)">
+        <div class="relative max-w-4xl w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-3.5">
+                <div>
+                    <span id="lightbox-category" class="inline-block rounded-full bg-brand-50 dark:bg-brand-900/50 px-2.5 py-0.5 text-[11px] font-bold text-brand-600 dark:text-brand-300 mb-0.5">Desenho Original</span>
+                    <h3 id="lightbox-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Título da Construção</h3>
+                </div>
+                <button onclick="fecharLightbox()" aria-label="Fechar ampliação" class="rounded-xl p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="bg-white dark:bg-slate-950 p-4 flex items-center justify-center max-h-[70vh] overflow-auto">
+                <img id="lightbox-img" src="" alt="Desenho original ampliado" class="max-h-[62vh] w-auto rounded-lg border-2 border-brand-500/40 shadow-md object-contain">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 px-5 py-3.5">
+                <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl line-clamp-2"></p>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button onclick="fecharLightbox()" class="rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">Fechar</button>
+                    <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-geogebra-500 hover:bg-geogebra-600 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors">
+                        <span>Acessar no GeoGebra</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BARRA DE NAVEGAÇÃO PRINCIPAL (MENU ORIGINAL MODERNIZADO) ==================== -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-sm">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
+            <!-- Identidade Visual & Ícone Original menu2.jpg -->
+            <div class="flex items-center gap-3">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm group-hover:border-geogebra-500 transition-colors">
+                        <img src="menu2.jpg" alt="MENU" class="h-full w-full object-cover" onerror="handleOriginalImageError(this, 'menu2.jpg')">
+                    </div>
+                    <div>
+                        <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                            Matemática Dinâmica
+                        </span>
+                        <span class="block text-[11px] font-semibold text-geogebra-500 tracking-wide mt-0.5">
+                            Modelos em GeoGebra
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Menu Principal Desktop -->
+            <nav aria-label="Menu de Navegação" class="hidden lg:flex items-center gap-1">
+                <!-- Dropdown MENU (com todos os itens originais) -->
+                <div class="relative group">
+                    <button class="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 px-3.5 py-2 text-sm font-bold text-slate-800 dark:text-slate-100 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-600 transition-colors">
+                        <span>MENU</span>
+                        <svg class="w-4 h-4 text-slate-500 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute left-0 top-full pt-2 w-72 transition-all duration-200 z-50">
+                        <ul class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-2 space-y-0.5 text-sm">
+                            <li>
+                                <a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 hover:bg-emerald-50 dark:hover:bg-slate-800 hover:text-geogebra-500 transition-colors">
+                                    <span>Novos Modelos 2027</span>
+                                    <span class="rounded-full bg-geogebra-500/15 px-2 py-0.5 text-[10px] font-bold text-geogebra-600 dark:text-emerald-400">NOVO</span>
+                                </a>
+                            </li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/hotmart2" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Geogebra ebooks</a></li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/vestibular" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Vestibular</a></li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/quiz" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Quiz</a></li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/atividades" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Atividades</a></li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/fme" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Fundamentos de Matemática Elementar</a></li>
+                            <li class="my-1 border-t border-slate-100 dark:border-slate-800"></li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/raio2" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">[APPLET] Relação entre catetos e raio</a></li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/quadrado" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">[APPLET] Área do Quadrado [PROFMAT]</a></li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/2" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Calculadora de raizes - Bissecção</a></li>
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/3" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Coletânea de artigos</a></li>
+                            <li><a href="https://revistametematicainterativa.blogspot.com" target="_blank" rel="noopener noreferrer" class="block rounded-xl px-3.5 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Revista Matemática Interativa</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Links Sociais Principais do Topo -->
+                <a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="rounded-lg px-3 py-2 text-xs xl:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#2ea6e6] hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    Telegram - Biblioteca Virtual
+                </a>
+                <a href="https://www.instagram.com/soseconectar" target="_blank" rel="noopener noreferrer" class="rounded-lg px-3 py-2 text-xs xl:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-pink-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    Instagram
+                </a>
+                <a href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" class="rounded-lg px-3 py-2 text-xs xl:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-red-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    YouTube
+                </a>
+                <a href="https://www.tiktok.com/@geogebra25" target="_blank" rel="noopener noreferrer" class="rounded-lg px-3 py-2 text-xs xl:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    TikTok
+                </a>
+            </nav>
+
+            <!-- Botões de Ação à Direita -->
+            <div class="flex items-center gap-2">
+                <!-- Reabrir Popup Telegram -->
+                <button onclick="abrirPopup()" class="inline-flex items-center gap-1.5 rounded-xl bg-[#2ea6e6]/10 hover:bg-[#2ea6e6]/20 border border-[#2ea6e6]/30 px-3 py-2 text-xs sm:text-sm font-semibold text-[#0284c7] dark:text-[#38bdf8] transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M21.9,2.1c-0.2-0.1-0.4-0.1-0.6,0l-19,7.2c-0.4,0.2-0.4,0.7-0.1,0.9l4.6,2.3l2.8,6c0.1,0.2,0.3,0.3,0.5,0.3c0.1,0,0.2,0,0.3-0.1l3.2-2.7l4.5,3.3c0.2,0.1,0.4,0.1,0.6-0.1c0.2-0.2,0.2-0.4,0.1-0.6l-4-16.1C22.2,2.5,22.1,2.2,21.9,2.1z M8.9,12.7L18.4,5L10.3,13.6C10,13.9,9.8,14.3,9.7,14.7l-0.5,2.1L8.9,12.7z"/></svg>
+                    <span class="hidden sm:inline">Grupo Oficial</span>
+                </button>
+
+                <!-- Botão Tema Claro/Escuro -->
+                <button id="theme-toggle" aria-label="Alternar modo claro/escuro" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                    <svg id="theme-icon-sun" class="hidden w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg id="theme-icon-moon" class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+
+                <!-- Botão Hambúrguer Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-6 space-y-4">
+            <div class="grid grid-cols-2 gap-2">
+                <a href="#galeria-applets" onclick="toggleMobileMenu()" class="rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-2.5 text-xs font-bold text-center">Desenhos &amp; Applets</a>
+                <a href="#matlab-section" onclick="toggleMobileMenu()" class="rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-2.5 text-xs font-bold text-center">MATLAB</a>
+                <a href="#referencia-livros" onclick="toggleMobileMenu()" class="rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-2.5 text-xs font-bold text-center">Ebooks &amp; Vídeo</a>
+                <a href="#indice-portal" onclick="toggleMobileMenu()" class="rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-2.5 text-xs font-bold text-center">Índice</a>
+            </div>
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-1">Menu Principal</p>
+                <div class="space-y-1 text-sm">
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-lg px-3 py-2 font-semibold text-geogebra-600 dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <span>Novos Modelos 2027</span>
+                        <span class="rounded-full bg-geogebra-500/15 px-2 py-0.5 text-[10px]">NOVO</span>
+                    </a>
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/hotmart2" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Geogebra ebooks</a>
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/vestibular" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Vestibular</a>
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/quiz" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Quiz</a>
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/atividades" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Atividades</a>
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/fme" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Fundamentos de Matemática Elementar</a>
+                </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-medium">
+                <a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 px-3 py-1.5">Telegram - Biblioteca Virtual</a>
+                <a href="https://www.instagram.com/soseconectar" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400 px-3 py-1.5">Instagram - So Se Conectar</a>
+                <a href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 px-3 py-1.5">Youtube - GeogebraOficial</a>
+                <a href="https://www.tiktok.com/@geogebra25" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-500/10 text-slate-700 dark:text-slate-300 px-3 py-1.5">TIKTOK - Matemática Dinâmica</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION: MATEMÁTICA DINÂMICA ==================== -->
+    <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 math-grid-bg">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 px-3.5 py-1.5 text-xs font-bold text-geogebra-600 dark:text-emerald-400 mb-5">
+                        <span class="h-2 w-2 rounded-full bg-geogebra-500 animate-pulse"></span>
+                        <span>Explorando a Matemática com GeoGebra</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-5">
+                        Matemática <span class="text-geogebra-500">dinâmica</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-7 text-justify">
+                        Nossa página reúne diversas atividades interativas sobre o GeoGebra, explorando conceitos matemáticos de forma dinâmica e visual. Oferecemos applets, tutoriais passo a passo e exercícios que ajudam no aprendizado de geometria, álgebra, cálculo, métodos numéricos e também exploram ferramentas como o Matlab. Nosso objetivo é tornar o estudo da matemática mais acessível e envolvente, utilizando o GeoGebra para criar representações gráficas e animações interativas. Ideal para professores, alunos e entusiastas da matemática que desejam aprofundar seus conhecimentos de maneira intuitiva e dinâmica.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#galeria-applets" class="inline-flex items-center gap-2 rounded-xl bg-geogebra-500 hover:bg-geogebra-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-geogebra-500/25 transition-all">
+                            <span>Ver Desenhos &amp; Applets</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#indice-portal" class="inline-flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-5 py-3.5 text-sm font-bold text-slate-800 dark:text-slate-100 transition-all">
+                            <span>Abrir Índice Completo</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card de Destaques Novos (2026 / 2027) -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border-2 border-geogebra-500/40 p-5 sm:p-6 shadow-md space-y-3">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-geogebra-600 dark:text-emerald-400">Destaques &amp; Atualizações</span>
+                            <span class="rounded-full bg-geogebra-500/15 px-2.5 py-0.5 text-[11px] font-bold text-geogebra-600 dark:text-emerald-400">2026 / 2027</span>
+                        </div>
+
+                        <a href="https://www.youtube.com/@GeogebraOficial/community" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-brand-500 transition-all group">
+                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 group-hover:text-brand-500">Comunidade de Applets no Youtube 2026 (novo)</span>
+                            <span class="text-brand-500 font-bold">↗</span>
+                        </a>
+
+                        <a href="https://amzn.to/3KWfh51" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-brand-500 transition-all group">
+                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 group-hover:text-brand-500">Ebooks para Aprender Geogebra (novo)</span>
+                            <span class="text-brand-500 font-bold">↗</span>
+                        </a>
+
+                        <a href="https://drive.google.com/drive/folders/1Ijjt-w3tamjdIPku03dFucxM1HOdjPsm?usp=drive_link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-brand-500 transition-all group">
+                            <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 group-hover:text-brand-500">Drive de Lições em Geogebra e livros [Solicitar Acesso]</span>
+                            <span class="text-brand-500 font-bold">↗</span>
+                        </a>
+
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-geogebra-500 hover:bg-geogebra-600 p-3.5 text-white shadow-sm transition-all">
+                            <span class="text-sm font-bold">Novos Modelos 2027 [NOVO]</span>
+                            <span class="font-bold">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÍNDICE INTERATIVO COLAPSÁVEL (PRESERVANDO TODOS OS ITENS ORIGINAIS) ==================== -->
+    <section id="indice-portal" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border-2 border-geogebra-500 shadow-sm overflow-hidden">
+            <button onclick="toggleIndice()" class="w-full flex items-center justify-between px-6 py-4 bg-emerald-50/60 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-slate-800 transition-colors text-left">
+                <div class="flex items-center gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-geogebra-500 text-white font-bold text-sm">≡</span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">ÍNDICE COMPLETO DO SITE</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Clique para expandir ou recolher todos os links de applets, exercícios MATLAB e materiais</p>
+                    </div>
+                </div>
+                <span id="indice-chevron" class="rounded-lg bg-white dark:bg-slate-700 px-3 py-1 text-xs font-bold text-geogebra-600 dark:text-emerald-400 border border-slate-200 dark:border-slate-600">
+                    Recolher ▲
+                </span>
+            </button>
+
+            <div id="indice-body" class="p-6 border-t border-slate-100 dark:border-slate-800">
+                <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 text-sm">
+                    <li><a href="https://www.youtube.com/@GeogebraOficial/community" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline font-medium">Comunidade de Applets no Youtube 2026 (novo)</a></li>
+                    <li><a href="https://amzn.to/3KWfh51" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline font-medium">Ebooks para Aprender Geogebra (novo)</a></li>
+                    <li><a href="https://drive.google.com/drive/folders/1Ijjt-w3tamjdIPku03dFucxM1HOdjPsm?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline font-medium">Drive de Lições em Geogebra e livros [Solicitar Acesso] (novo)</a></li>
+                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="text-geogebra-600 dark:text-emerald-400 hover:underline font-bold">Novos Modelos 2027 [NOVO]</a></li>
+
+                    <li><a href="#grafico-funcoes" class="text-brand-500 hover:underline">Gráfico de funções</a></li>
+                    <li><a href="#proporcao-perfeita" class="text-brand-500 hover:underline">A proporção perfeita ϕ</a></li>
+                    <li><a href="#proporcao-perfeita-ii" class="text-brand-500 hover:underline">A proporção perfeita ϕ - II</a></li>
+                    <li><a href="#areas-sombreadas" class="text-brand-500 hover:underline">Área de regiões sombreadas (hexágono)</a></li>
+                    <li><a href="#massa-mola" class="text-brand-500 hover:underline">Sistema massa-mola I</a></li>
+                    <li><a href="#numero-diagonais" class="text-brand-500 hover:underline">Número de diagonais de um polígono</a></li>
+                    <li><a href="#teorema-viviani" class="text-brand-500 hover:underline">Teorema de Viviani</a></li>
+                    <li><a href="#propriedades-isosceles" class="text-brand-500 hover:underline">Propriedades do triângulo isósceles</a></li>
+                    <li><a href="#propriedades-equilatero" class="text-brand-500 hover:underline">Propriedades do triângulo equilátero</a></li>
+                    <li><a href="#propriedades-equilatero-ii" class="text-brand-500 hover:underline">Propriedades do triângulo equilátero - II</a></li>
+                    <li><a href="#propriedades-equilatero-iii" class="text-brand-500 hover:underline">Propriedades do triângulo equilátero - III</a></li>
+                    <li><a href="#propriedades-retangulo" class="text-brand-500 hover:underline">Propriedades do triângulo retângulo</a></li>
+                    <li><a href="#equacoes-quadraticas-quiz" class="text-brand-500 hover:underline">Equações quadráticas (Quiz)</a></li>
+                    <li><a href="#area-entre-curvas" class="text-brand-500 hover:underline">Área entre curvas</a></li>
+                    <li><a href="#integrais-resolvidas" class="text-brand-500 hover:underline">Integrais resolvidas</a></li>
+                    <li><a href="#isolamento-raizes" class="text-brand-500 hover:underline">Isolamento de Raízes</a></li>
+                    <li><a href="#sistema-equacoes" class="text-brand-500 hover:underline">Sistema de Equações</a></li>
+                    <li><a href="#comprimento-arco-parabola" class="text-brand-500 hover:underline">Comprimento do Arco da Parábola</a></li>
+                    <li><a href="#area-setor-circular" class="text-brand-500 hover:underline">Área do setor circular</a></li>
+                    <li><a href="#media-aritmetica" class="text-brand-500 hover:underline">Média Aritmética</a></li>
+                    <li><a href="#metodo-bisseccao" class="text-brand-500 hover:underline">Método da Bissecção</a></li>
+                    <li><a href="#metodo-newton-raphson" class="text-brand-500 hover:underline">Método de Newton-Raphson</a></li>
+                    <li><a href="#biblioteca-livros" class="text-brand-500 hover:underline">Biblioteca de livros no Google Drive</a></li>
+                    <li><a href="#referencia-livros" class="text-brand-500 hover:underline">Referências de Ebooks sobre Geogebra, Matlab e Matemática</a></li>
+                    <li><a href="#matlab-bisseccao" class="text-brand-500 hover:underline">Matlab - Método da Bissecção (algoritmo)</a></li>
+                    <li><a href="#matlab-bisseccao-ii" class="text-brand-500 hover:underline">Matlab - Método da Bissecção (algoritmo) - II</a></li>
+                    <li><a href="#matlab-quadraticas" class="text-brand-500 hover:underline">Matlab - Equações quadráticas (algoritmo)</a></li>
+                    <li><a href="#matlab-newton" class="text-brand-500 hover:underline">Matlab - Método de Newton-Raphson (algoritmo)</a></li>
+                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/raio2" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline">[APPLET] Relação entre catetos e raio</a></li>
+                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/quadrado" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline">[APPLET] Área do Quadrado [PROFMAT-ADAPTADA]</a></li>
+                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/2" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline">Calculadora de raizes - Método da Bissecão</a></li>
+                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/3" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline">Coletânea de artigos</a></li>
+                    <li><a href="https://revistametematicainterativa.blogspot.com" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline">Revista Matemática Interativa - Edição especial Geometria e Geogebra</a></li>
+                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/hotmart2" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline">Hotmart: Venda de Ebooks</a></li>
+                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/vestibular" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:underline">Vestibular: Questões Resolvidas</a></li>
                 </ul>
-            </li>
-            <li><a href="https://t.me/+rGXRUKRdZgsyYjcx">Telegram - Biblioteca Virtual</a></li>
-            <li><a href="https://www.instagram.com/soseconectar">Instagram - So Se Conectar</a></li>
-            <li><a href="https://www.youtube.com/@GeogebraOficial">Youtube - GeogebraOficial</a></li>
-            <li><a href="https://www.tiktok.com/@geogebra25">TIKTOK - Matemática Dinâmica</a></li>
-        </ul>
+            </div>
+        </div>
+    </section>
 
+    <!-- ==================== GALERIA DOS APPLETS & DESENHOS ORIGINAIS ==================== -->
+    <section id="galeria-applets" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-8">
+        <!-- Barra de Busca e Filtros -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Modelos &amp; Desenhos em GeoGebra</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Clique em qualquer desenho original para ampliar ou em <strong>Acessar</strong> para abrir o applet interativo</p>
+                </div>
 
-                  
-            <li><a href="#">   ⬅️</a></li>
-             
-        </ul>
- 
-         
-
-      
-    </nav>
- 
-
-
-
-
-
-
-
-
-
-
-  
- 
-
-
-  
-  
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explorando a Matemática com GeoGebra</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background-color: #e3e3e3;
-            color: #333;
-            line-height: 1.6;
-            padding: 20px;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-
-        h1, h2 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 20px;
-        }
-
-        .description {
-            font-size: 16px;
-            color: #555;
-            margin-bottom: 20px;
-            text-align: justify;
-        }
-
-        .carousel-container {
-            max-width: 600px;
-            margin: 20px auto;
-            position: relative;
-            overflow: hidden;
-            border: 3px solid #28a745;
-            border-radius: 10px;
-            background: #fff;
-        }
-
-        .slides {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-
-        .slide {
-            min-width: 100%;
-            text-align: center;
-            padding: 15px;
-        }
-
-        .slide img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-        }
-
-        .slide h2 {
-            font-size: 1.3em;
-            margin: 10px 0;
-            color: #333;
-        }
-
-        .link-button {
-            display: inline-block;
-            padding: 10px 20px;
-            background: #28a745;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            margin: 10px 0;
-            transition: background 0.3s;
-        }
-
-        .link-button:hover {
-            background: #218838;
-        }
-
-        .nav-buttons {
-            text-align: center;
-            margin: 10px 0;
-        }
-
-        .nav-button {
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            margin: 0 5px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .nav-button:hover {
-            background: #218838;
-        }
-
-        .nav-button:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-
-        .search-container {
-            text-align: center;
-            margin: 10px 0;
-        }
-
-        #searchInput {
-            width: 80%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-
-        .applet-section {
-            max-width: 800px;
-            margin: 20px auto;
-            text-align: center;
-        }
-
-        .applet-title {
-            font-size: 24px;
-            font-weight: bold;
-            margin: 20px 0;
-        }
-
-        .applet-description {
-            text-align: justify;
-            margin-bottom: 20px;
-        }
-
-        .applet-section img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin: 10px auto;
-            border: 5px solid blue;
-        }
-
-        .pagination {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 20px 0;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .pagination a, .pagination span {
-            color: #0078D7;
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 5px;
-            background: #fff;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        .pagination a:hover {
-            background: #0078D7;
-            color: white;
-        }
-
-        .pagination .active {
-            background: #0078D7;
-            color: white;
-            font-weight: bold;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1></h1>
-            <div class="applet-description">
-            
-            
+                <!-- Campo de Busca -->
+                <div class="relative w-full md:w-96">
+                    <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </span>
+                    <input id="searchInput" type="text" placeholder="Pesquisar modelo (ex: Viviani, Bissecção, ϕ...)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-11 pr-10 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-geogebra-500 focus:ring-2 focus:ring-geogebra-500/20 focus:outline-none transition-all">
+                    <button id="clearSearchBtn" onclick="limparBusca()" class="hidden absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Limpar busca">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
             </div>
 
-
-      
-
-        <h2>Matemática dinâmica</h2>
-
-
-
-
-       
-
-
-   
-             
-            <div class="applet-description">
- Nossa página reúne diversas atividades interativas sobre o GeoGebra, explorando conceitos matemáticos de forma dinâmica e visual. Oferecemos applets, tutoriais passo a passo e exercícios que ajudam no aprendizado de geometria, álgebra, cálculo, métodos numéricos e também exploram ferramentas como o Matlab. Nosso objetivo é tornar o estudo da matemática mais acessível e envolvente, utilizando o GeoGebra para criar representações gráficas e animações interativas. Ideal para professores, alunos e entusiastas da matemática que desejam aprofundar seus conhecimentos de maneira intuitiva e dinâmica.           
-        </div>
-
-<p> 
-</p>
-      
-  </body>
-</html>
-
-
-
-
-
-
-  
- <div class="index-container">
-    <h3>ÍNDICE</h3>
-    <ul>
-      <li><a href="https://www.youtube.com/@GeogebraOficial/community">Comunidade de Applets no Youtube 2026 (novo)</a></li>
-      <li><a href="https://amzn.to/3KWfh51">Ebooks para Aprender Geogebra (novo)</a></li>
-       <li><a href="https://drive.google.com/drive/folders/1Ijjt-w3tamjdIPku03dFucxM1HOdjPsm?usp=drive_link">Drive de Lições em Geogebra e livros [Solicitar Acesso] (novo)</a></li>
-
- 
-        <li><a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027">Novos Modelos 2027 [NOVO]</a></li>
-      
-        <li><a href="#grafico-funcoes">Gráfico de funções</a></li>
-        <li><a href="#proporcao-perfeita">A proporção perfeita ϕ</a></li>
-        <li><a href="#proporcao-perfeita-ii">A proporção perfeita ϕ - II</a></li>
-        <li><a href="#areas-sombreadas">Área de regiões sombreadas (hexágono)</a></li>
-         <li><a href="#massa-mola">Sistema massa-mola I</a></li>
-        <li><a href="#numero-diagonais">Número de diagonais de um polígono</a></li>
-        <li><a href="#teorema-viviani">Teorema de Viviani</a></li>
-        <li><a href="#propriedades-isosceles">Propriedades do triângulo isósceles</a></li>
-        <li><a href="#propriedades-equilatero">Propriedades do triângulo equilátero</a></li>
-        <li><a href="#propriedades-equilatero-ii">Propriedades do triângulo equilátero - II</a></li>
-        <li><a href="#propriedades-equilatero-iii">Propriedades do triângulo equilátero - III</a></li>
-        <li><a href="#propriedades-retangulo">Propriedades do triângulo retângulo</a></li>
-        <li><a href="#equacoes-quadraticas-quiz">Equações quadráticas (Quiz)</a></li>
-        <li><a href="#area-entre-curvas">Área entre curvas</a></li>
-        <li><a href="#integrais-resolvidas">Integrais resolvidas</a></li>
-        <li><a href="#isolamento-raizes">Isolamento de Raízes</a></li>
-        <li><a href="#sistema-equacoes">Sistema de Equações</a></li>
-        <li><a href="#comprimento-arco-parabola">Comprimento do Arco da Parábola</a></li>
-        <li><a href="#area-setor-circular">Área do setor circular</a></li>
-        <li><a href="#media-aritmetica">Média Aritmética</a></li>
-        <li><a href="#metodo-bisseccao">Método da Bissecção</a></li>
-        <li><a href="#metodo-newton-raphson">Método de Newton-Raphson</a></li>
-        <li><a href="#biblioteca-livros">Biblioteca de livros no Google Drive</a></li>
-        <li><a href="#referencia-livros"> Referências de Ebooks sobre Geogebra, Matlab e Matemática</a></li>
-        <li><a href="#matlab-bisseccao">Matlab - Método da Bissecção (algoritmo)</a></li>
-        <li><a href="#matlab-bisseccao-ii">Matlab - Método da Bissecção (algoritmo) - II</a></li>
-        <li><a href="#matlab-quadraticas">Matlab - Equações quadráticas (algoritmo)</a></li>
-        <li><a href="#matlab-newton">Matlab - Método de Newton-Raphson (algoritmo)</a></li>
-        <li><a href="https://danielcnn.github.io/modelosemgeogebra/raio2">[APPLET]Relação entre catetos e raio</a></li>
-        <li><a href="https://danielcnn.github.io/modelosemgeogebra/quadrado">[APPLET]Área do Quadrado [PROFMAT-ADAPTADA]</a></li>
-
-      <li><a href="https://danielcnn.github.io/modelosemgeogebra/2">Calculadora de raizes - Método da Bissecão</a></li>
-<li><a href="https://danielcnn.github.io/modelosemgeogebra/3">Coletânea de artigos</a></li>
-             <li><a href="https://revistametematicainterativa.blogspot.com">Revista Matemática Interativa - Edição especial Geometria e Geogebra</a></li>
- <li><a href="https://danielcnn.github.io/modelosemgeogebra/hotmart2">Hotmart: Venda de Ebooks</a></li>
-      <li><a href="https://danielcnn.github.io/modelosemgeogebra/vestibular">Vestibular: Questões Resolvidas</a></li>
-    </ul>
-</div>
-
-<style>
-    .index-container {
-        max-width: 800px;
-        margin: 20px auto;
-        text-align: center;
-        border: 2px solid #28a745; /* Borda verde mantida */
-        border-radius: 10px; /* Cantos arredondados */
-        padding: 15px; /* Espaçamento interno */
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra suave */
-    }
-    .index-container ul {
-        list-style-type: none;
-        padding: 0;
-    }
-    .index-container li {
-        margin: 10px 0;
-    }
-    .index-container a {
-        text-decoration: none;
-        color: #0078D7;
-        font-size: 18px;
-        transition: color 0.3s;
-    }
-    .index-container a:hover {
-        color: #005BB5;
-    }
-</style>
-
-
-
-
-<div class="applet-section" id="grafico-funcoes">
-    <div class="applet-title">Gráfico de funções</div>
-    <div class="applet-description">
-       Construção de gráfico de funções, applet elaborado em Geogebra.
-    </div>
-    <img src="fn1.jpg" alt="Ícone do GeoGebra">
-    <p><a class="link-button" href="https://www.geogebra.org/classroom/kbmn2pw2" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-</div>
-
-  
-
-<div class="applet-section" id="proporcao-perfeita">
-    <div class="applet-title">A proporção perfeita ϕ</div>
-    <div class="applet-description">
-        A imagem mostra um applet do GeoGebra que explora a proporção áurea em um polígono regular de 10 lados (decágono).
-    </div>
-    <img src="5066920413019353007.jpg" alt="Ícone do GeoGebra">
-    <p><a class="link-button" href="https://www.geogebra.org/classroom/bv9kagm3" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-</div>
-
-
-   <div class="applet-section" id="proporcao-perfeita-ii">
-    <div class="applet-title">A proporção perfeita ϕ - II</div> 
-    <div class="applet-description">
-        A imagem mostra um applet do GeoGebra que explora a proporção áurea em um pentágono, uma relação entre áreas.
-    </div>
-    <img src="esse.jpg" alt="Ícone do GeoGebra">
-    <p><a class="link-button" href="https://www.geogebra.org/classroom/qha6gxjh" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-</div>
-
-
-   <div class="applet-section" id="areas-sombreadas">
-    <div class="applet-title">Área de regiões sombreadas (hexágono)</div> 
-    <div class="applet-description">
-        A imagem mostra um applet do GeoGebra que explora a razão entre áreas de um hexágono e um polígono.
-    </div>
-    <img src="si.jpg" alt="Ícone do GeoGebra">
-    <p><a class="link-button" href="https://www.geogebra.org/classroom/xj53xwvd" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-</div>
-
-      <div class="applet-section" id="massa-mola">
-    <div class="applet-title">Sistema massa-mola - I</div> 
-    <div class="applet-description">
- O sistema massa-mola é um modelo físico que descreve o movimento de uma massa presa a uma mola, podendo oscilar sob a influência de forças elásticas e, eventualmente, amortecimento.
-    </div>
-    <img src="fis.jpg" alt="Ícone do GeoGebra">
-    <p><a class="link-button" href="https://www.geogebra.org/classroom/dyjbjdrf" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-</div>
-
-
-
-
-
-
-
-
-   
-<div class="applet-section" id="numero-diagonais">
-    <div class="applet-section">
-            <div class="applet-title">Número de diagonais de um polígono</div>
-            <div class="applet-description">
-Este applet auxilia no estudo das propriedades dos polígonos e no cálculo das diagonais por meio de fórmulas matemáticas e representações visuais dinâmicas.            </div>
-            <img src="diagonais.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/tc4vxhuk" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-<div class="applet-section" id="teorema-viviani">
-  <div class="applet-section">
-            <div class="applet-title">Teorema de Viviani</div>
-            <div class="applet-description">
-              
-O Teorema de Viviani é um resultado geométrico interessante que se aplica a triângulos equiláteros. Ele afirma que: A soma das distâncias de qualquer ponto interior de um triângulo equilátero até seus três lados é igual à altura do triângulo.             
-              <img src="vivi.jpg" alt="Ícone do GeoGebra">
-              
-
-              <p><a class="link-button" href="https://www.geogebra.org/classroom/pvkqc2cd" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-
-  <div class="applet-section" id="propriedades-isosceles">
-   <div class="applet-section">
-            <div class="applet-title">Propriedades do triângulo isósceles</div>
-            <div class="applet-description">
-              
-Um triângulo isósceles é um triângulo que possui dois lados de mesma medida. Esses lados congruentes são chamados de lados iguais, enquanto o terceiro lado é chamado de base. Os ângulos opostos aos lados iguais também são congruentes, ou seja, possuem a mesma medida. Veja algumas das propriedades do triângulo isósecles.       
-              <img src="pro1.jpg" alt="Ícone do GeoGebra">
-              
-
-              <p><a class="link-button" href="https://www.geogebra.org/classroom/gjuutqsg" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-
-<div class="applet-section" id="propriedades-equilatero">
-      <div class="applet-section">
-            <div class="applet-title">Propriedades do triângulo equilátero</div>
-            <div class="applet-description">
-Um triângulo equilátero é um triângulo que possui todos os três lados com medidas iguais. Além disso, seus três ângulos internos também são iguais, cada um medindo 60°. Esse tipo de triângulo é um caso particular do triângulo isósceles, pois tem dois (e, na verdade, todos os três) lados iguais. Veja algumas das propriedades do triângulo equilátero.                      
-              
-              <img src="pro2.jpg" alt="Ícone do GeoGebra">
-
-              <p><a class="link-button" href="https://www.geogebra.org/classroom/wepan5mn" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-<div class="applet-section" id="propriedades-equilatero-ii">
-         <div class="applet-section">
-            <div class="applet-title">Propriedades do triângulo equilátero - II</div>
-            <div class="applet-description">
-Um triângulo equilátero é um triângulo que possui todos os três lados com medidas iguais. Além disso, seus três ângulos internos também são iguais, cada um medindo 60°. Esse tipo de triângulo é um caso particular do triângulo isósceles, pois tem dois (e, na verdade, todos os três) lados iguais. Veja algumas das propriedades do triângulo equilátero.                      
-              
-              <img src="pro3.jpg" alt="Ícone do GeoGebra">
-
-              <p><a class="link-button" href="https://www.geogebra.org/classroom/k4pv6hxy" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-<div class="applet-section" id="propriedades-equilatero-iii">
-             <div class="applet-section">
-            <div class="applet-title">Propriedades do triângulo equilátero - III</div>
-            <div class="applet-description">
-Um triângulo equilátero é um triângulo que possui todos os três lados com medidas iguais. Além disso, seus três ângulos internos também são iguais, cada um medindo 60°. Esse tipo de triângulo é um caso particular do triângulo isósceles, pois tem dois (e, na verdade, todos os três) lados iguais. Veja algumas das propriedades do triângulo equilátero.                      
-              
-              <img src="pro4.jpg" alt="Ícone do GeoGebra">
-
-              <p><a class="link-button" href="https://www.geogebra.org/classroom/rtts5dbk" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-<div class="applet-section" id="propriedades-retangulo">
-                    <div class="applet-section">
-            <div class="applet-title">Propriedades do triângulo retângulo</div>
-            <div class="applet-description">
-Um triângulo retângulo é um triângulo que possui um ângulo reto (90∘). Os lados desse triângulo têm nomes específicos:
-<p>
-Hipotenusa: é o lado mais longo e oposto ao ângulo reto.</p>
-<p>Catetos: são os dois lados menores que formam o ângulo reto.</p>
-              
-              <img src="pro5.jpg" alt="Ícone do GeoGebra">
-
-              <p><a class="link-button" href="https://www.geogebra.org/classroom/drj3ptrt" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-           
-<div class="applet-section" id="equacoes-quadraticas-quiz">
-     <div class="applet-section">
-            <div class="applet-title">Equações quadráticas (Quiz)</div>
-            <div class="applet-description">
-O applet "Equações Quadráticas em Forma de Quiz" é uma atividade interativa no GeoGebra que permite aos usuários praticar a resolução de equações do segundo grau de fo            </div>
-            <img src="foto.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/kq9czhfw" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-<div class="applet-section" id="area-entre-curvas">
-                       <div class="applet-section">
-            <div class="applet-title">Área entre curvas</div>
-            <div class="applet-description">
-A área entre curvas é um conceito fundamental no cálculo integral e pode ser determinada utilizando integrais definidas. A ideia principal é calcular a diferença entre as funções que delimitam a região de interesse.
-
-            <img src="curvas.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/uu84md3p" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-                         <div class="applet-section" id="integrais-resolvidas">
-                     <div class="applet-section">
-            <div class="applet-title">Integrais resolvidas</div>
-            <div class="applet-description">
-Esse applet permite ao usuário ajustar os limites de integração usando controles deslizantes. Esse applet ajudaria a visualizar como a área sob a curva muda conforme os limites de integração variam.
-
-
-            <img src="res.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/guv6tkex" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-     
-<div class="applet-section" id="isolamento-raizes">
-        <div class="applet-section">
-            <div class="applet-title">Isolamento de Raízes</div>
-            <div class="applet-description">
-                Este applet interativo, desenvolvido no GeoGebra, permite explorar o conceito de isolamento de raízes de funções matemáticas. Ele oferece uma visualização gráfica que auxilia na identificação dos intervalos onde as raízes de uma função estão localizadas, utilizando métodos numéricos e geométricos...
+            <!-- Filtros por Categoria -->
+            <div class="flex flex-wrap gap-2">
+                <button data-filter="Todos" class="filter-btn active rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold bg-geogebra-500 text-white shadow-sm transition-all">Todos (22 Desenhos)</button>
+                <button data-filter="Geometria" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Geometria</button>
+                <button data-filter="Funções & Álgebra" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Funções &amp; Álgebra</button>
+                <button data-filter="Cálculo" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Cálculo</button>
+                <button data-filter="Métodos Numéricos" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Métodos Numéricos</button>
+                <button data-filter="Física & Quiz" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Física &amp; Quiz</button>
             </div>
-            <img src="461.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/uvtwxyaj" target="_blank" rel="noopener noreferrer">Acessar</a></p>
         </div>
 
-  <div class="applet-section" id="sistema-equacoes">
-        <div class="applet-section">
-            <div class="applet-title">Sistema de Equações</div>
-            <div class="applet-description">
-                O applet "Sistema de Equações (exercício interativo)" é uma ferramenta interativa desenvolvida no GeoGebra que visa auxiliar os usuários na compreensão e resolução de sistemas de equações lineares...
+        <div class="mt-4 flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1">
+            <span id="results-counter">Exibindo todos os 22 desenhos originais</span>
+        </div>
+
+        <!-- Grid de Cards com as 22 Imagens Originais -->
+        <div id="applets-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Renderizado dinamicamente mantendo 100% das imagens e descrições originais -->
+        </div>
+
+        <!-- Aviso caso nenhum item seja encontrado -->
+        <div id="empty-applets-msg" class="hidden mt-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center bg-white dark:bg-slate-900">
+            <p class="text-base font-bold text-slate-700 dark:text-slate-200">Nenhum modelo encontrado para esta pesquisa.</p>
+            <button onclick="limparBusca()" class="mt-4 rounded-xl bg-geogebra-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-geogebra-600 transition-colors">Mostrar todos os modelos</button>
+        </div>
+
+        <!-- Card Destaque: Biblioteca de Livros no Google Drive (Preservado da sequência original) -->
+        <div id="biblioteca-livros" class="mt-10 rounded-2xl bg-gradient-to-r from-brand-500 to-brand-700 p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-2">Acervo Digital</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mb-2">Biblioteca de livros no Google Drive</h3>
+                <p class="text-sm sm:text-base text-blue-100 leading-relaxed">
+                    Este Google Drive reúne uma coleção selecionada de livros sobre matemática e geometria, abrangendo desde conceitos básicos até tópicos avançados...
+                </p>
             </div>
-            <img src="45.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/b7wdupsh" target="_blank" rel="noopener noreferrer">Acessar</a></p>
+            <a href="https://drive.google.com/drive/folders/1pD4gdJBSD2t4B_67-3Q6vuP85J1nYTnC?usp=drive_link" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 rounded-xl bg-white text-brand-700 hover:bg-blue-50 px-6 py-3.5 text-sm font-bold shadow-md transition-all">
+                <span>Acessar Biblioteca</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
         </div>
+    </section>
 
-    <div class="applet-section" id="comprimento-arco-parabola">
- <div class="applet-section">
-            <div class="applet-title">Comprimento do Arco da Parábola</div>
-            <div class="applet-description">
-A região sombreada representa a área, que é obtida por uma fórmula e confirmada por uma integral definida. O comprimento do arco é calculado usando uma expressão específica. Os principais valores e equações estão destacados em amarelo.            </div>
-            <img src="arco.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/ezdk5rck" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-<div class="applet-section" id="area-setor-circular">
-<div class="applet-section">
-            <div class="applet-title">Área do setor circular</div>
-            <div class="applet-description">
-Este applet é um ótimo recurso didático para explorar a relação entre o ângulo, o raio e a área do setor circular, tornando o aprendizado mais intuitivo e dinâmico.            <img src="areasetor.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/ptwspnqq
-" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-
-  
-  <div class="applet-section" id="media-aritmetica">
-    <div class="applet-section">
-            <div class="applet-title">Média Aritmética</div>
-            <div class="applet-description">
-O quiz "Média aritmética" é uma atividade interativa disponível no GeoGebra que visa avaliar e reforçar o entendimento dos usuários sobre o cálculo e aplicação da média aritmética. É possível incluir questões práticas que envolvem a média entre dois elementos, conceitos fundamentais para o cálculo da média aritmética.            </div>
-            <img src="medias.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/kdk3yu44" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
-
-    <div class="applet-section" id="metodo-bisseccao">
-        <div class="applet-section">
-            <div class="applet-title">Método da Bissecção</div>
-            <div class="applet-description">
-                Este applet interativo no GeoGebra ilustra passo a passo o funcionamento do Método da Bisseção, permitindo ao usuário visualizar como o intervalo de busca é reduzido a cada iteração até se aproximar da raiz da equação fornecida.
+    <!-- ==================== SEÇÃO: REFERÊNCIAS DE EBOOKS & VÍDEO YOUTUBE ==================== -->
+    <section id="referencia-livros" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm">
+            <div class="max-w-3xl mb-8">
+                <span class="inline-block rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider mb-3">
+                    Ebooks &amp; Videoaula
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-4">
+                    Referências de Ebooks sobre Geogebra, Matlab e Matemática
+                </h2>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
+                    No vídeo Teorema de Pitágoras, temos um quiz elaborado em GeoGebra, com base em um exemplo prático que está sendo demonstrado. Se você deseja aprofundar seus conhecimentos, confira nossos ebooks que oferecem tutoriais detalhados e ajudam você a construir seus próprios applets interativos.
+                </p>
             </div>
-            <img src="47.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/pbbyrs8v" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
 
-      <div class="applet-section" id="metodo-newton-raphson">
-<div class="applet-section">
-            <div class="applet-title">Método de Newton-Raphson</div>
-            <div class="applet-description">
-O método de Newton-Raphson é um método numérico iterativo para encontrar raízes de funções. Ele é amplamente utilizado devido à sua rapidez e eficiência na aproximação de soluções para equações do tipo 
-f(x) = 0.
+            <!-- Vídeo do YouTube Incorporado (Teorema de Pitágoras Quiz) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
+                <div class="lg:col-span-7">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                        <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-white text-xs">▶</span>
+                        <span>Teorema de Pitágoras (Quiz)</span>
+                    </h3>
+                    <div class="rounded-2xl overflow-hidden border-2 border-brand-500/30 bg-black shadow-lg aspect-video">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/DzkUv9RjGLo"
+                            title="YouTube video player - Teorema de Pitágoras (Quiz)"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
 
+                <!-- Lista com Scroll Suave dos 18 Ebooks (Preservando o conceito de scroll-box modernizado) -->
+                <div class="lg:col-span-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Catálogo de 18 Ebooks</h3>
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/hotmart2" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-geogebra-600 dark:text-emerald-400 hover:underline">
+                            Ver na Hotmart ↗
+                        </a>
+                    </div>
+                    <div class="mb-3">
+                        <input id="ebookSearchInput" type="text" placeholder="Filtrar ebooks..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none">
+                    </div>
+                    <div id="ebooks-list" class="max-h-[340px] overflow-y-auto pr-1.5 space-y-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3">
+                        <!-- 18 Ebooks inseridos via JS -->
+                    </div>
+                </div>
             </div>
-            <img src="newa.jpg" alt="Ícone do GeoGebra">
-            <p><a class="link-button" href="https://www.geogebra.org/classroom/gmf4pm9s" target="_blank" rel="noopener noreferrer">Acessar</a></p>
-        </div>
 
-  
-
-
-        
-<div class="applet-section" id="biblioteca-livros">
-        <div class="applet-section">
-            <div class="applet-title">Biblioteca de livros no Google Drive</div>
-            <div class="applet-description">
-                Este Google Drive reúne uma coleção selecionada de livros sobre matemática e geometria, abrangendo desde conceitos básicos até tópicos avançados...
+            <!-- Banner Original image_2025-02-18_18-50-32.png (Separador Visual Original) -->
+            <div class="mt-6 flex justify-center">
+                <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2 shadow-sm max-w-3xl w-full">
+                    <img src="image_2025-02-18_18-50-32.png" alt="Ilustração Matemática Dinâmica" class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl cursor-zoom-in" onclick="abrirLightbox('image_2025-02-18_18-50-32.png', 'Matemática Dinâmica & Computação', 'Material de Apoio', 'Representação visual do portal Matemática Dinâmica com GeoGebra e MATLAB.', '#matlab-section')" onerror="handleOriginalImageError(this, 'image_2025-02-18_18-50-32.png')">
+                </div>
             </div>
-            <p><a class="link-button" href="https://drive.google.com/drive/folders/1pD4gdJBSD2t4B_67-3Q6vuP85J1nYTnC?usp=drive_link" target="_blank" rel="noopener noreferrer">Acessar</a></p>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO MATLAB (COM TODOS OS DESENHOS E RESOLUÇÕES ORIGINAIS) ==================== -->
+    <section id="matlab-section" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div class="mb-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <span class="inline-block rounded-full bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-500 uppercase tracking-wider mb-3">
+                Computação Numérica &amp; Gráficos
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-4">
+                Matlab
+            </h2>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
+                MATLAB (abreviação de Matrix Laboratory) é uma plataforma de computação numérica que combina programação, visualização de dados e análise matemática. Ele é amplamente utilizado em engenharia, matemática, física, economia e muitas outras áreas devido à sua capacidade de lidar com cálculos complexos, análise de dados e gráficos interativos. O MATLAB é conhecido por sua linguagem de programação que facilita a manipulação de matrizes, resolução de equações, modelagem e simulações numéricas.
+                <br><br>
+                Essa sessão mostra exemplos de exercícios utilizando o MATLAB, abordando tópicos como cálculos numéricos e outras aplicações matemáticas e científicas.
+            </p>
         </div>
 
+        <div class="space-y-10">
+            <!-- EXERCÍCIO 01: Matlab - Método da Bissecção -->
+            <article id="matlab-bisseccao" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="rounded-lg bg-brand-500 px-3 py-1 text-xs font-bold text-white">EXERCÍCIO 01</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Matlab - Método da Bissecção</h3>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400">bisection.m</span>
+                </div>
 
+                <div class="p-6 sm:p-8 space-y-6">
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong>(EXERCÍCIO 01)</strong> Encontrar a raiz aproximada da equação <code class="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-sm text-brand-500 font-semibold">x^3 - 2*x + 1 = 0</code>, no Intervalo <code class="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-sm font-semibold">[-2;-1]</code>, usando as cinco primeiras iterações. Usar o método da bissecção.
+                    </p>
 
+                    <!-- Desenho Original: amelia.png -->
+                    <div class="rounded-2xl border-2 border-brand-500/40 bg-white dark:bg-slate-950 p-3 max-w-xl mx-auto shadow-sm">
+                        <img src="amelia.png" alt="Ilustração Método da Bissecção" class="w-full h-auto max-h-72 object-contain mx-auto rounded-lg cursor-zoom-in" onclick="abrirLightbox('amelia.png', 'Matlab - Método da Bissecção', 'Exercício 01', 'Representação gráfica do intervalo [-2; -1] para o Método da Bissecção.', '#matlab-bisseccao')" onerror="handleOriginalImageError(this, 'amelia.png')">
+                        <p class="text-center text-[11px] text-slate-400 mt-2">Clique na imagem para ampliar</p>
+                    </div>
 
-
-
-
-
-
-
-  
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Referências de Ebooks</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        h2 {
-            color: #333;
-        }
-        .scroll-box {
-            max-height: 400px;
-            overflow-y: auto;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        .link-button {
-            display: block;
-            margin: 10px 0;
-            padding: 10px;
-            background-color: #f0f0f0;
-            color: #333;
-            text-decoration: none;
-            border-radius: 3px;
-        }
-        .link-button:hover {
-            background-color: #ddd;
-        }
-    </style>
-</head>
-<body>
-       <div class="applet-section" id="referencia-livros">
-
-    <h2>Referências de Ebooks sobre Geogebra, Matlab e Matemática</h2>
-<p> 
-</p>
-<div class="applet-description">
-  No vídeo Teorema de Pitágoras, temos um quiz elaborado em GeoGebra, com base em um exemplo prático que está sendo demonstrado. Se você deseja aprofundar seus conhecimentos, confira nossos ebooks que oferecem tutoriais detalhados e ajudam você a construir seus próprios applets interativos.
-</p>
-</div>
-
-
-
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Vídeo do YouTube</title>
-</head>
-<body>
-    <h2>Teorema de Pitágoras (Quiz)</h2>
-    <!-- Incorporando o vídeo do YouTube -->
-    <iframe 
-        width="560" 
-        height="315" 
-        src="https://www.youtube.com/embed/DzkUv9RjGLo" 
-        title="YouTube video player" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-    </iframe>
-</body>
-</html>
-
-
-<p>
-  
-</p>
-
-<div class="applet-description">
- 
-</p>
-</div>         
-         
-    <div class="scroll-box">
-        <a class="link-button" href="https://amzn.to/40OmuZo" target="_blank" rel="noopener noreferrer">
-            Ebook 1 - Aprendendo Geogebra (Volume 01)
-        </a>
-        <a class="link-button" href="https://amzn.to/4aQmAEq" target="_blank" rel="noopener noreferrer">
-            Ebook 2 - Exposição de exercícios resolvidos usando o Geogebra
-        </a>
-        <a class="link-button" href="https://amzn.to/42MMruH" target="_blank" rel="noopener noreferrer">
-            Ebook 3 - Aprendizado dinâmico com o Geogebra
-        </a>
-        <a class="link-button" href="https://amzn.to/3CHU5vU" target="_blank" rel="noopener noreferrer">
-            Ebook 4 - Aprendendo Geogebra (Volume 02)
-        </a>
-        <a class="link-button" href="https://amzn.to/3CHU5vU" target="_blank" rel="noopener noreferrer">
-            Ebook 5 - Exposição de exercícios resolvidos usando o Geogebra (Volume 02)
-        </a>
-        <a class="link-button" href="https://amzn.to/417jUim" target="_blank" rel="noopener noreferrer">
-            Ebook 6 - Geometria Espacial: Uma abordagem dinâmica usando o Geogebra
-        </a>
-        <a class="link-button" href="https://amzn.to/4hREzg3" target="_blank" rel="noopener noreferrer">
-            Ebook 7 - Geogebra: Animações geométricas
-        </a>
-        <a class="link-button" href="https://amzn.to/3WPkX3W" target="_blank" rel="noopener noreferrer">
-            Ebook 8 - Objetos de aprendizagem no Geogebra
-        </a>
-        <a class="link-button" href="https://amzn.to/4i2UyIf" target="_blank" rel="noopener noreferrer">
-            Ebook 9 - Explorando a Proporção Perfeita: Geometria e Arte com Geogebra
-        </a>
-        <a class="link-button" href="https://amzn.to/3CV11pw" target="_blank" rel="noopener noreferrer">
-            Ebook 10 - MATLAB: Métodos Numéricos e Gráficos
-        </a>
-        <a class="link-button" href="https://amzn.to/4gGRQXD" target="_blank" rel="noopener noreferrer">
-            Ebook 11 - Conversando sobre programação: MATLAB
-        </a>
-        <a class="link-button" href="https://amzn.to/41esxYt" target="_blank" rel="noopener noreferrer">
-            Ebook 12 - Matlab: Numerical and Graphical Methods
-        </a>
-        <a class="link-button" href="https://amzn.to/4i0wBkz" target="_blank" rel="noopener noreferrer">
-            Ebook 13 - Métodos Numéricos: Ponto Fixo (Matlab e Python)
-        </a>
-        <a class="link-button" href="https://amzn.to/3EDMyyR" target="_blank" rel="noopener noreferrer">
-            Ebook 14 - Métodos Numéricos: Ponto Fixo com MATLAB e Python
-        </a>
-        <a class="link-button" href="https://amzn.to/410xVgC" target="_blank" rel="noopener noreferrer">
-            Ebook 15 - Matlab para Leigos
-        </a>
-        <a class="link-button" href="https://amzn.to/42Vm2uY" target="_blank" rel="noopener noreferrer">
-            Ebook 16 - Matemática Dinâmica: Exercícios resolvidos usando o Geogebra
-        </a>
-        <a class="link-button" href="https://amzn.to/3D3FvPq" target="_blank" rel="noopener noreferrer">
-            Ebook 17 - Integrais Resolvidas
-        </a>
-        <a class="link-button" href="https://amzn.to/4gKg5Ey" target="_blank" rel="noopener noreferrer">
-            Ebook 18 - Explorando Matemática de Forma Interativa: Exercícios Dinâmicos para o 9º Ano
-        </a>
-    </div>
-</body>
-</html>
-
-
-            <img src="image_2025-02-18_18-50-32.png" alt="Ícone do GeoGebra">
-   <div class="applet-section">
-     <div class="applet-section" id="matlab-bisseccao">
-            <div class="applet-title">Matlab</div>
-
- <div class="applet-description">
-   
-              <p>
-MATLAB (abreviação de Matrix Laboratory) é uma plataforma de computação numérica que combina programação, visualização de dados e análise matemática. Ele é amplamente utilizado em engenharia, matemática, física, economia e muitas outras áreas devido à sua capacidade de lidar com cálculos complexos, análise de dados e gráficos interativos. O MATLAB é conhecido por sua linguagem de programação que facilita a manipulação de matrizes, resolução de equações, modelagem e simulações numéricas.
-
-Essa sessão mostra exemplos de exercícios utilizando o MATLAB, abordando tópicos como cálculos numéricos e outras aplicações matemáticas e científicas.
-
-
-
-
-
-
-
-              </p>
-
-   </p>
-
-<div class="applet-description">
- 
-</p>
-</div>         
-         
-            <div class="applet-title">Matlab - Método da Bissecção</div>
-
-       
-            <div class="applet-description">
-   
-              <p>
-  (EXERCÍCIO 01) Encontrar a raiz aproximada da equação x^3 - 2*x + 1 = 0, no Intervalo [-2;-1], usando as cinco primeiras iterações. Usar o método da bissecção.
-              </p>
-                          <img src="amelia.png" alt="Ícone do GeoGebra">
-<p>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Método da Bisseção</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            text-align: center;
-            padding: 20px;
-        }
-        .code-container {
-            display: inline-block;
-            background-color: #282c34;
-            color: #ffffff;
-            padding: 15px;
-            border: 3px solid #00aaff;
-            border-radius: 8px;
-            text-align: left;
-            font-family: monospace;
-            white-space: pre;
-            overflow-x: auto;
-            max-width: 90%;
-        }
-    </style>
-</head>
-<body>
-
-<h1>Algoritmo</h1>
-
-<div class="code-container">
-function [x] = bisection(f, a, b, tol)
+                    <!-- Bloco de Código MATLAB -->
+                    <div>
+                        <div class="flex items-center justify-between rounded-t-xl bg-slate-900 px-4 py-2.5 border-b border-slate-800">
+                            <span class="text-xs font-mono font-semibold text-sky-400">Algoritmo</span>
+                            <button onclick="copiarCodigo('code-matlab-1', this)" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-medium text-slate-200 transition-colors">
+                                <span>Copiar Algoritmo</span>
+                            </button>
+                        </div>
+                        <pre id="code-matlab-1" class="rounded-b-xl bg-[#282c34] border-x-2 border-b-2 border-[#00aaff] p-4 text-xs sm:text-sm font-mono text-white overflow-x-auto leading-relaxed"><code>function [x] = bisection(f, a, b, tol)
     % Método da Bisseção para encontrar uma raiz da função f no intervalo [a, b]
     % 
     % INPUTS:
@@ -1104,21 +586,21 @@ function [x] = bisection(f, a, b, tol)
     % x - Aproximação da raiz
     %
     % EXEMPLO:
-    % >> x = bisection(@(x) x^2 - 2*x + 1, 0, 2, 1e-6)
+    % &gt;&gt; x = bisection(@(x) x^2 - 2*x + 1, 0, 2, 1e-6)
 
-    if nargin < 4
+    if nargin &lt; 4
         tol = 1e-6; % Valor padrão da tolerância
     end
     
     % Verifica se há mudança de sinal
-    if f(a) * f(b) > 0
+    if f(a) * f(b) &gt; 0
         error('O intervalo [a, b] não contém uma raiz. Escolha outro intervalo.');
     end
     
     i = 1;            % Contador de iterações
     x_array = [];     % Armazena as aproximações da raiz
     
-    while (b - a) / 2 > tol  % Critério de parada melhorado
+    while (b - a) / 2 &gt; tol  % Critério de parada melhorado
         x = (a + b) / 2;      % Ponto médio
         x_array = [x_array x]; % Armazena o valor atual da raiz
 
@@ -1126,7 +608,7 @@ function [x] = bisection(f, a, b, tol)
         
         if f(x) == 0  % Se encontrar a raiz exata
             break;
-        elseif f(a) * f(x) < 0
+        elseif f(a) * f(x) &lt; 0
             b = x;  % Atualiza limite superior
         else
             a = x;  % Atualiza limite inferior
@@ -1141,756 +623,817 @@ function [x] = bisection(f, a, b, tol)
     num_iters = min(5, length(x_array));
     fprintf('Primeiras %d iterações:\n', num_iters);
     disp(x_array(1:num_iters));
-end
-</div>
+end</code></pre>
+                    </div>
 
-</body>
-</html>
+                    <!-- Execução do Algoritmo -->
+                    <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Execução do algoritmo</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
+                            Executar usando o comando: <code class="rounded bg-slate-900 text-emerald-400 font-mono px-2.5 py-1 text-xs sm:text-sm">x = bisection(@(x) x^3 - 2*x + 1, -2, -1)</code>
+                        </p>
+                    </div>
 
-    
-            <div class="applet-title">Execução do algoritmo</div>
+                    <!-- Resolução: Imagem Original amelia2.png + Tabela das 5 iterações -->
+                    <div class="space-y-4">
+                        <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Resolução:</h4>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-7 rounded-2xl border-2 border-brand-500/40 bg-white dark:bg-slate-950 p-3 shadow-sm">
+                                <img src="amelia2.png" alt="Resolução no MATLAB - Exercício 01" class="w-full h-auto max-h-80 object-contain mx-auto rounded-lg cursor-zoom-in" onclick="abrirLightbox('amelia2.png', 'Resolução MATLAB - Método da Bissecção', 'Exercício 01', 'Saída da execução do algoritmo bisection no MATLAB.', '#matlab-bisseccao')" onerror="handleOriginalImageError(this, 'amelia2.png')">
+                            </div>
 
-       
-            <div class="applet-description">
-   
-              <p>
-             <div class="applet-section">
-            <div class="applet-title"></div>
-            <div class="applet-description">
-          Executar usando o comando: x = bisection(@(x) x^3 - 2*x + 1, -2, -1)
-              <p>
+                            <div class="lg:col-span-5">
+                                <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">As cinco primeiras iterações são:</p>
+                                <div class="overflow-hidden rounded-xl border border-slate-300 dark:border-slate-700">
+                                    <table class="w-full text-left text-sm">
+                                        <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                                            <tr>
+                                                <th class="px-4 py-2.5 font-bold border-b border-slate-300 dark:border-slate-700">Iteração</th>
+                                                <th class="px-4 py-2.5 font-bold border-b border-slate-300 dark:border-slate-700">Valor</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                                            <tr><td class="px-4 py-2">1</td><td class="px-4 py-2">-1.5000</td></tr>
+                                            <tr><td class="px-4 py-2">2</td><td class="px-4 py-2">-1.7500</td></tr>
+                                            <tr><td class="px-4 py-2">3</td><td class="px-4 py-2">-1.6250</td></tr>
+                                            <tr><td class="px-4 py-2">4</td><td class="px-4 py-2">-1.5625</td></tr>
+                                            <tr><td class="px-4 py-2">5</td><td class="px-4 py-2">-1.5938</td></tr>
+                                            <tr class="bg-emerald-50 dark:bg-emerald-950/50 font-bold text-geogebra-600 dark:text-emerald-400">
+                                                <td class="px-4 py-2.5">x</td>
+                                                <td class="px-4 py-2.5">-1.6180</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
 
+            <!-- EXERCÍCIO 02: Matlab - Método da Bissecção II -->
+            <article id="matlab-bisseccao-ii" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="rounded-lg bg-brand-500 px-3 py-1 text-xs font-bold text-white">EXERCÍCIO 02</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Matlab - Método da Bissecção II</h3>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400">bisection_plot.m</span>
+                </div>
 
-    
-            <div class="applet-title">Resolução:</div>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong>(EXERCÍCIO 02)</strong> Encontrar a raiz aproximada da equação <code class="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-sm text-brand-500 font-semibold">cos(x) + x = 0</code>, no intervalo <code class="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-sm font-semibold">[-1;-0.5]</code>, com 20 iterações, usando o método da bissecção.
+                    </p>
 
-       
-            <div class="applet-description">
-   
-              <p>
-                
-                      <img src="amelia2.png" alt="Ícone do GeoGebra">
+                    <!-- Desenho Original: amelia.png -->
+                    <div class="rounded-2xl border-2 border-brand-500/40 bg-white dark:bg-slate-950 p-3 max-w-xl mx-auto shadow-sm">
+                        <img src="amelia.png" alt="Ilustração Método da Bissecção II" class="w-full h-auto max-h-72 object-contain mx-auto rounded-lg cursor-zoom-in" onclick="abrirLightbox('amelia.png', 'Matlab - Método da Bissecção II', 'Exercício 02', 'Esquema do Método da Bissecção aplicado à função cos(x) + x = 0.', '#matlab-bisseccao-ii')" onerror="handleOriginalImageError(this, 'amelia.png')">
+                    </div>
 
- <div class="applet-section">
-            <div class="applet-title"></div>
-            <div class="applet-description">
-<p>
-As cinco primeiras iterações são:
-</p>
-    
-            <div class="applet-title"></div>
-
-       
-            <div class="applet-description">
-   
-              <p>
-
-
-
-              
-<table border="1">
-    <tr>
-        <th>Iteração</th>
-        <th>Valor</th>
-    </tr>
-    <tr>
-        <td>1</td>
-        <td>-1.5000</td>
-    </tr>
-    <tr>
-        <td>2</td>
-        <td>-1.7500</td>
-    </tr>
-    <tr>
-        <td>3</td>
-        <td>-1.6250</td>
-    </tr>
-    <tr>
-        <td>4</td>
-        <td>-1.5625</td>
-    </tr>
-    <tr>
-        <td>5</td>
-        <td>-1.5938</td>
-    </tr>
-    <tr>
-        <td>x</td>
-        <td>-1.6180</td>
-    </tr>
-</table>
-
-              
-</p>   
-              <p>
-
-
-
-  
-</p>
-
-
-
-
-              </p>
-
-   </p>
-
-
-
-
-
-
-
-
-              </p>
-
-   </p>
-
-<div class="applet-description">
- 
-</p>
-</div>         
-              <div class="applet-section" id="matlab-bisseccao-ii">
-
-            <div class="applet-title">Matlab - Método da Bissecção II</div>
-
-       
-            <div class="applet-description">
-   
-              <p>
-  (EXERCÍCIO 02) Encontrar a raiz aproximada da equação cos(x) + x = 0, no intervalo [-1;-0.5], com 20 iterações, usando o método da bissecão.
-              </p>
-                          <img src="amelia.png" alt="Ícone do GeoGebra">
-<p>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Método da Bisseção</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            text-align: center;
-            padding: 20px;
-        }
-        .code-container {
-            display: inline-block;
-            background-color: #282c34;
-            color: #ffffff;
-            padding: 15px;
-            border: 3px solid #00aaff;
-            border-radius: 8px;
-            text-align: left;
-            font-family: monospace;
-            white-space: pre;
-            overflow-x: auto;
-            max-width: 90%;
-        }
-    </style>
-</head>
-<body>
-
-<h1>Algoritmo</h1>
-
-<div class="code-container">
-
-
-  % Pedir ao usuário que digite a equação
-
+                    <!-- Bloco de Código MATLAB -->
+                    <div>
+                        <div class="flex items-center justify-between rounded-t-xl bg-slate-900 px-4 py-2.5 border-b border-slate-800">
+                            <span class="text-xs font-mono font-semibold text-sky-400">Algoritmo</span>
+                            <button onclick="copiarCodigo('code-matlab-2', this)" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-medium text-slate-200 transition-colors">
+                                <span>Copiar Algoritmo</span>
+                            </button>
+                        </div>
+                        <pre id="code-matlab-2" class="rounded-b-xl bg-[#282c34] border-x-2 border-b-2 border-[#00aaff] p-4 text-xs sm:text-sm font-mono text-white overflow-x-auto leading-relaxed"><code>% Pedir ao usuário que digite a equação
 equation = input('Digite a equação na forma @(x) f(x): ');
-
-
 
 % Pedir ao usuário que digite o intervalo inicial
-
 a = input('Digite o valor inicial do intervalo: ');
-
 b = input('Digite o valor final do intervalo: ');
 
-
-
 % Pedir ao usuário que digite o número máximo de iterações
-
 max_iter = input('Digite o número máximo de iterações: ');
 
-
-
 % Executar o método da bissecção
-
 for i = 1:max_iter
-
     c = (a + b)/2;
-
     if equation(c) == 0
-
         break
-
-    elseif equation(c)*equation(a) < 0
-
+    elseif equation(c)*equation(a) &lt; 0
         b = c;
-
     else
-
         a = c;
-
     end
-
 end
-
-
 
 % Traçar o gráfico da equação e destacar o intervalo e a aproximação encontrada
-
 fplot(equation, [a, b]);
-
 hold on;
-
 plot([a, b], [0, 0], 'r--');
-
 plot(c, 0, 'go', 'MarkerSize', 10);
-
 hold off;
-
 grid on;
 
-
-
 % Imprimir o valor de c e o número de iterações necessárias
+fprintf('O valor aproximado da raiz é %.6f.\nForam necessárias %d iterações.\n', c, i);</code></pre>
+                    </div>
 
-fprintf('O valor aproximado da raiz é %.6f.\nForam necessárias %d iterações.\n', c, i);
-</div>
+                    <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Execução do algoritmo</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
+                            Executar usando o comando: <code class="rounded bg-slate-900 text-emerald-400 font-mono px-2.5 py-1 text-xs sm:text-sm">@(x)cos(x)+x</code>
+                        </p>
+                    </div>
 
-</body>
-</html>
+                    <!-- Resolução: Imagem Original resposta.png -->
+                    <div class="space-y-3">
+                        <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Resolução:</h4>
+                        <div class="rounded-2xl border-2 border-brand-500/40 bg-white dark:bg-slate-950 p-3 max-w-2xl mx-auto shadow-sm">
+                            <img src="resposta.png" alt="Gráfico de Resolução - Exercício 02" class="w-full h-auto max-h-96 object-contain mx-auto rounded-lg cursor-zoom-in" onclick="abrirLightbox('resposta.png', 'Resolução Gráfica - cos(x) + x = 0', 'Exercício 02', 'Gráfico gerado no MATLAB destacando a aproximação da raiz de cos(x) + x = 0.', '#matlab-bisseccao-ii')" onerror="handleOriginalImageError(this, 'resposta.png')">
+                        </div>
+                    </div>
+                </div>
+            </article>
 
-    
-            <div class="applet-title">Execução do algoritmo</div>
+            <!-- EXERCÍCIO 03: Matlab - Equações quadráticas -->
+            <article id="matlab-quadraticas" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="rounded-lg bg-brand-500 px-3 py-1 text-xs font-bold text-white">EXERCÍCIO 03</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Matlab - Equações quadráticas</h3>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400">quadratic.m</span>
+                </div>
 
-       
-            <div class="applet-description">
-   
-              <p>
-             <div class="applet-section">
-            <div class="applet-title"></div>
-            <div class="applet-description">
-          Executar usando o comando: @(x)cos(x)+x
-              <p>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong>(EXERCÍCIO 03)</strong> Algoritmo em matlab, que resolve uma equação quadrática e traça o gráfico, destacando as raízes.
+                    </p>
 
+                    <!-- Desenho Original: quadra.png -->
+                    <div class="rounded-2xl border-2 border-brand-500/40 bg-white dark:bg-slate-950 p-3 max-w-xl mx-auto shadow-sm">
+                        <img src="quadra.png" alt="Ilustração Equação Quadrática" class="w-full h-auto max-h-72 object-contain mx-auto rounded-lg cursor-zoom-in" onclick="abrirLightbox('quadra.png', 'Matlab - Equações Quadráticas', 'Exercício 03', 'Fórmula e representação da equação quadrática ax² + bx + c = 0.', '#matlab-quadraticas')" onerror="handleOriginalImageError(this, 'quadra.png')">
+                    </div>
 
-    
-            <div class="applet-title">Resolução:</div>
-
-       
-            <div class="applet-description">
-   
-              <p>
-                
-                      <img src="resposta.png" alt="Ícone do GeoGebra">
-
- <div class="applet-section">
-            <div class="applet-title"></div>
-            <div class="applet-description">
-<p>
-  
-</p>
-    
-            <div class="applet-title"></div>
-
-       
-            <div class="applet-description">
-   
-              <p>
-
-
-
-              
- 
-
-              
-</p>   
-              <p>
-
-
-
-  
-</p>
-
-
-
-
-              </p>
-
-   </p>
-
-
-
-              
-
-
-
-
-              
-
-<div class="applet-description">
- 
-</p>
-</div>         
-              <div class="applet-section" id="matlab-quadraticas">
-
-            <div class="applet-title">Matlab - Equações quadráticas</div>
-
-       
-            <div class="applet-description">
-   
-              <p>
- (EXERCÍCIO 03)  Agoritmo em matlab, que resolve uma equação quadrática e traça o gráfico, destacando as raízes.
-              </p>
-                          <img src="quadra.png" alt="Ícone do GeoGebra">
-<p>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Método da Bisseção</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            text-align: center;
-            padding: 20px;
-        }
-        .code-container {
-            display: inline-block;
-            background-color: #282c34;
-            color: #ffffff;
-            padding: 15px;
-            border: 3px solid #00aaff;
-            border-radius: 8px;
-            text-align: left;
-            font-family: monospace;
-            white-space: pre;
-            overflow-x: auto;
-            max-width: 90%;
-        }
-    </style>
-</head>
-<body>
-
-<h1>Algoritmo</h1>
-
-<div class="code-container">
-
-  function quadratic(a,b,c)
-
+                    <!-- Bloco de Código MATLAB -->
+                    <div>
+                        <div class="flex items-center justify-between rounded-t-xl bg-slate-900 px-4 py-2.5 border-b border-slate-800">
+                            <span class="text-xs font-mono font-semibold text-sky-400">Algoritmo</span>
+                            <button onclick="copiarCodigo('code-matlab-3', this)" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-medium text-slate-200 transition-colors">
+                                <span>Copiar Algoritmo</span>
+                            </button>
+                        </div>
+                        <pre id="code-matlab-3" class="rounded-b-xl bg-[#282c34] border-x-2 border-b-2 border-[#00aaff] p-4 text-xs sm:text-sm font-mono text-white overflow-x-auto leading-relaxed"><code>function quadratic(a,b,c)
   % Esta função resolve uma equação quadrática da forma ax^2 + bx + c = 0
-
   % e traça o gráfico da função com as raízes destacadas.
-
   % a, b e c são os coeficientes da equação quadrática.
 
-
-
   % Calcula as raízes da equação quadrática
-
   x1 = (-b + sqrt(b^2 - 4*a*c)) / (2*a);
-
   x2 = (-b - sqrt(b^2 - 4*a*c)) / (2*a);
 
-
-
   % Define o intervalo para traçar o gráfico
-
   x = linspace(min(x1,x2)-1,max(x1,x2)+1);
-
   y = a*x.^2 + b*x + c;
 
-
-
   % Traça o gráfico da função
-
   plot(x,y)
-
   hold on
 
-
-
   % Destaca as raízes no gráfico
-
   plot(x1,0,'ro')
-
   plot(x2,0,'ro')
 
-
-
   % Adiciona título e rótulos aos eixos
-
   title('Gráfico da Função Quadrática')
-
   xlabel('x')
-
   ylabel('y')
+end</code></pre>
+                    </div>
 
-end
+                    <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Execução do algoritmo</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
+                            Executar usando o comando: <code class="rounded bg-slate-900 text-emerald-400 font-mono px-2.5 py-1 text-xs sm:text-sm">quadratic(1,-5,6);</code>
+                        </p>
+                    </div>
 
+                    <!-- Resolução: Imagem Original janela-w.jpg -->
+                    <div class="space-y-3">
+                        <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Resolução:</h4>
+                        <div class="rounded-2xl border-2 border-brand-500/40 bg-white dark:bg-slate-950 p-3 max-w-2xl mx-auto shadow-sm">
+                            <img src="janela-w.jpg" alt="Gráfico da Função Quadrática - Exercício 03" class="w-full h-auto max-h-96 object-contain mx-auto rounded-lg cursor-zoom-in" onclick="abrirLightbox('janela-w.jpg', 'Resolução Gráfica - Função Quadrática', 'Exercício 03', 'Janela gráfica do MATLAB exibindo a parábola e suas raízes destacadas.', '#matlab-quadraticas')" onerror="handleOriginalImageError(this, 'janela-w.jpg')">
+                        </div>
+                    </div>
+                </div>
+            </article>
 
-</div>
+            <!-- EXERCÍCIO 04: Matlab - Método de Newton-Raphson -->
+            <article id="matlab-newton" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="rounded-lg bg-brand-500 px-3 py-1 text-xs font-bold text-white">EXERCÍCIO 04</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Matlab - Método de Newton-Raphson</h3>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400">newton_raphson.m</span>
+                </div>
 
-</body>
-</html>
+                <div class="p-6 sm:p-8 space-y-6">
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong>(EXERCÍCIO 04)</strong> Ao digitar uma equação na forma <code class="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-sm text-brand-500 font-semibold">@(x) x^3 - 3*x +1</code> no MATLAB, usando o Método de Newton-Raphson com o valor inicial <code class="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-sm font-semibold">x = 0</code>, poderemos visualizar esse resultado graficamente.
+                    </p>
 
-    
-            <div class="applet-title">Execução do algoritmo</div>
-
-       
-            <div class="applet-description">
-   
-              <p>
-             <div class="applet-section">
-            <div class="applet-title"></div>
-            <div class="applet-description">
-Executar usando o comando: quadratic(1,-5,6);
-              
-              <p>
-
-
-    
-            <div class="applet-title">Resolução:</div>
-
-       
-            <div class="applet-description">
-   
-              <p>
-                
-                      <img src="janela-w.jpg" alt="Ícone do GeoGebra">
-
- <div class="applet-section">
-            <div class="applet-title"></div>
-            <div class="applet-description">
-<p>
-
-</p>
-    
-      
-
-              
-</p>   
-              <p>
-
-
-
-  
-</p>
-
-
-
-
-
-
-
-
-          </p>
-
-   </p>
-
-<div class="applet-description">
- 
-</p>
-</div>         
-              <div class="applet-section" id="matlab-newton">
-
-            <div class="applet-title">Matlab - Método de Newton-Raphson</div>
-
-       
-            <div class="applet-description">
-   
-              <p>
- (EXERCÍCIO 04) Ao digitar uma equação na forma , @(x) x^3 - 3*x +1, no MATLAB,usando o Método de Newton-Raphson com o valor inicial x = 0, e poderemos visualizar esse resultado graficamente.
-              </p>
- <p>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Método da Bisseção</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            text-align: center;
-            padding: 20px;
-        }
-        .code-container {
-            display: inline-block;
-            background-color: #282c34;
-            color: #ffffff;
-            padding: 15px;
-            border: 3px solid #00aaff;
-            border-radius: 8px;
-            text-align: left;
-            font-family: monospace;
-            white-space: pre;
-            overflow-x: auto;
-            max-width: 90%;
-        }
-    </style>
-</head>
-<body>
-
-<h1>Algoritmo</h1>
-
-<div class="code-container">
-% Pedir ao usuário que digite a equação
-
+                    <!-- Bloco de Código MATLAB -->
+                    <div>
+                        <div class="flex items-center justify-between rounded-t-xl bg-slate-900 px-4 py-2.5 border-b border-slate-800">
+                            <span class="text-xs font-mono font-semibold text-sky-400">Algoritmo</span>
+                            <button onclick="copiarCodigo('code-matlab-4', this)" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1 text-xs font-medium text-slate-200 transition-colors">
+                                <span>Copiar Algoritmo</span>
+                            </button>
+                        </div>
+                        <pre id="code-matlab-4" class="rounded-b-xl bg-[#282c34] border-x-2 border-b-2 border-[#00aaff] p-4 text-xs sm:text-sm font-mono text-white overflow-x-auto leading-relaxed"><code>% Pedir ao usuário que digite a equação
 equation = input('Digite a equação na forma @(x) f(x): ');
 
-
-
 % Pedir ao usuário que digite o valor inicial
-
 x0 = input('Digite o valor inicial: ');
 
-
-
 % Definir o número máximo de iterações
-
 max_iter = 20;
 
-
-
 % Definir a tolerância desejada
-
 tolerance = 1e-6;
 
-
-
 % Executar o método de Newton-Raphson
-
 for i = 1:max_iter
-
     f = equation(x0);
-
     df = (equation(x0 + tolerance) - equation(x0 - tolerance)) / (2 * tolerance);
-
     x1 = x0 - f/df;
-
-    if abs(x1 - x0) < tolerance
-
+    if abs(x1 - x0) &lt; tolerance
         break
-
     end
-
     x0 = x1;
-
 end
 
-
-
 % Imprimir os resultados
-
 fprintf('A aproximação encontrada é %.6f.\nForam necessárias %d iterações.\n', x1, i);
 
-
-
 % Traçar o gráfico da equação
-
 figure;
-
 fplot(equation, [-10 10]);
-
 hold on;
-
 plot([x1 x1], ylim, 'r--');
-
 xlabel('x');
-
 ylabel('f(x)');
-
 title('Gráfico da Equação');
 
-
-
 % Adicionar legenda
+legend('Equação', 'Aproximação Encontrada');</code></pre>
+                    </div>
 
-legend('Equação', 'Aproximação Encontrada');
-  
+                    <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1.5">Execução do algoritmo</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
+                            Obs: a equação digitada tem que ser na forma: <code class="rounded bg-slate-900 text-emerald-400 font-mono px-2.5 py-1 text-xs sm:text-sm">@(x) x^3 - 3*x +1</code>
+                        </p>
+                    </div>
 
-</div>
+                    <!-- Resolução: Imagem Original mex.jpg -->
+                    <div class="space-y-3">
+                        <h4 class="text-base font-extrabold text-slate-900 dark:text-white">Resolução:</h4>
+                        <div class="rounded-2xl border-2 border-brand-500/40 bg-white dark:bg-slate-950 p-3 max-w-2xl mx-auto shadow-sm">
+                            <img src="mex.jpg" alt="Gráfico Método de Newton-Raphson - Exercício 04" class="w-full h-auto max-h-96 object-contain mx-auto rounded-lg cursor-zoom-in" onclick="abrirLightbox('mex.jpg', 'Resolução Gráfica - Newton-Raphson', 'Exercício 04', 'Gráfico da equação x³ - 3x + 1 e aproximação encontrada no MATLAB.', '#matlab-newton')" onerror="handleOriginalImageError(this, 'mex.jpg')">
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
 
-</body>
-</html>
-
-    
-            <div class="applet-title">Execução do algoritmo</div>
-
-       
-            <div class="applet-description">
-   
-              <p>
-             <div class="applet-section">
-            <div class="applet-title"></div>
-            <div class="applet-description">
-Obs: a equação digitada tem que ser na forma: 
-@(x) x^3 - 3*x +1
-              <p>
-
-
-    
-            <div class="applet-title">Resolução:</div>
-
- 
-            <div class="applet-description">
-   
-              <p>
-                
-                      <img src="mex.jpg" alt="Ícone do GeoGebra">
-
- <div class="applet-section">
-            <div class="applet-title"></div>
-            <div class="applet-description">
-<p>
-
-</p>
-    
-      
-
-              
-</p>   
-              <p>
-
-
-
-  
-</p>
-
-
-
-
-
-
-
-
-
-
-
-
-              
+        <!-- Banner Original Final image_2025-02-18_18-50-32.png -->
+        <div class="mt-10 flex justify-center">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 shadow-sm max-w-3xl w-full">
+                <img src="image_2025-02-18_18-50-32.png" alt="Matemática Dinâmica - GeoGebra e MATLAB" class="w-full h-auto max-h-64 object-contain mx-auto rounded-xl cursor-zoom-in" onclick="abrirLightbox('image_2025-02-18_18-50-32.png', 'Matemática Dinâmica', 'Encerramento', 'Portal de Modelos em GeoGebra e MATLAB.', '#')" onerror="handleOriginalImageError(this, 'image_2025-02-18_18-50-32.png')">
             </div>
- 
         </div>
-            <img src="image_2025-02-18_18-50-32.png" alt="Ícone do GeoGebra">
+    </section>
 
+    <!-- ==================== PAGINAÇÃO ORIGINAL ==================== -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <nav aria-label="Paginação" class="pagination flex items-center justify-center gap-2 flex-wrap">
+            <a href="https://danielcnn.github.io/modelosemgeogebra" data-page="1" class="page active inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500 text-sm font-bold text-white shadow-md">1</a>
+            <a href="https://danielcnn.github.io/modelosemgeogebra/2" data-page="2" class="page inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-brand-500 hover:bg-brand-500 hover:text-white transition-colors">2</a>
+            <a href="https://danielcnn.github.io/modelosemgeogebra/3" data-page="3" class="page inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-brand-500 hover:bg-brand-500 hover:text-white transition-colors">3</a>
+            <a href="#" data-page="4" class="page inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-brand-500 hover:bg-brand-500 hover:text-white transition-colors">4</a>
+            <a href="#" onclick="nextPage(); return false;" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 text-sm font-semibold text-brand-500 hover:bg-brand-500 hover:text-white transition-colors">
+                <span>Próximo</span>
+                <span>→</span>
+            </a>
+        </nav>
+    </section>
 
-
-
-
-
-
-  
-        <div class="pagination">
-            <a href="https://danielcnn.github.io/modelosemgeogebra" class="page active" data-page="1">1</a>
-            <a href="https://danielcnn.github.io/modelosemgeogebra/2" class="page" data-page="2">2</a>
-            <a href="https://danielcnn.github.io/modelosemgeogebra/3" class="page" data-page="3">3</a>
-             <a href="#" class="page" data-page="4">4</a>
-
-            <a href="#" onclick="nextPage()">Próximo</a>
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-geogebra-500 text-white font-bold">∑</span>
+                <span class="font-bold text-slate-800 dark:text-white">Explorando a Matemática com GeoGebra</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500">Telegram</a>
+                <a href="https://www.instagram.com/soseconectar" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500">Instagram</a>
+                <a href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500">YouTube</a>
+                <a href="https://www.tiktok.com/@geogebra25" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500">TikTok</a>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="font-bold text-geogebra-600 dark:text-emerald-400 hover:underline">Topo ↑</button>
+            </div>
         </div>
- 
+    </footer>
 
-
-
-
-
-  
-    </div>
-
+    <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-        window.onload = function() {
-            window.scrollTo(0, 0);
-        };
-
-        let currentSlide = 0;
-        const slides = document.getElementById('slides');
-        const totalSlides = document.querySelectorAll('.slide').length;
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const searchInput = document.getElementById('searchInput');
-
-        function updateButtons() {
-            prevBtn.disabled = currentSlide === 0;
-            nextBtn.disabled = currentSlide === totalSlides - 1;
-        }
-
-        function showSlide(index) {
-            slides.style.transform = `translateX(-${index * 100}%)`;
-            currentSlide = index;
-            updateButtons();
-        }
-
-        function nextSlide() {
-            if (currentSlide < totalSlides - 1) showSlide(currentSlide + 1);
-        }
-
-        function prevSlide() {
-            if (currentSlide > 0) showSlide(currentSlide - 1);
-        }
-
-        searchInput.addEventListener('input', function() {
-            const searchTerm = this.value.toLowerCase();
-            const slideElements = document.querySelectorAll('.slide');
-            for (let i = 0; i < slideElements.length; i++) {
-                const title = slideElements[i].querySelector('h2').textContent.toLowerCase();
-                if (title.includes(searchTerm)) {
-                    showSlide(i);
-                    break;
-                }
+        // 1. Catálogo Completo dos 22 Applets com seus Desenhos Originais (.jpg) Exatos
+        const appletsData = [
+            {
+                id: 'grafico-funcoes',
+                title: 'Gráfico de funções',
+                category: 'Funções & Álgebra',
+                description: 'Construção de gráfico de funções, applet elaborado em Geogebra.',
+                img: 'fn1.jpg',
+                url: 'https://www.geogebra.org/classroom/kbmn2pw2'
+            },
+            {
+                id: 'proporcao-perfeita',
+                title: 'A proporção perfeita ϕ',
+                category: 'Geometria',
+                description: 'A imagem mostra um applet do GeoGebra que explora a proporção áurea em um polígono regular de 10 lados (decágono).',
+                img: '5066920413019353007.jpg',
+                url: 'https://www.geogebra.org/classroom/bv9kagm3'
+            },
+            {
+                id: 'proporcao-perfeita-ii',
+                title: 'A proporção perfeita ϕ - II',
+                category: 'Geometria',
+                description: 'A imagem mostra um applet do GeoGebra que explora a proporção áurea em um pentágono, uma relação entre áreas.',
+                img: 'esse.jpg',
+                url: 'https://www.geogebra.org/classroom/qha6gxjh'
+            },
+            {
+                id: 'areas-sombreadas',
+                title: 'Área de regiões sombreadas (hexágono)',
+                category: 'Geometria',
+                description: 'A imagem mostra um applet do GeoGebra que explora a razão entre áreas de um hexágono e um polígono.',
+                img: 'si.jpg',
+                url: 'https://www.geogebra.org/classroom/xj53xwvd'
+            },
+            {
+                id: 'massa-mola',
+                title: 'Sistema massa-mola - I',
+                category: 'Física & Quiz',
+                description: 'O sistema massa-mola é um modelo físico que descreve o movimento de uma massa presa a uma mola, podendo oscilar sob a influência de forças elásticas e, eventualmente, amortecimento.',
+                img: 'fis.jpg',
+                url: 'https://www.geogebra.org/classroom/dyjbjdrf'
+            },
+            {
+                id: 'numero-diagonais',
+                title: 'Número de diagonais de um polígono',
+                category: 'Geometria',
+                description: 'Este applet auxilia no estudo das propriedades dos polígonos e no cálculo das diagonais por meio de fórmulas matemáticas e representações visuais dinâmicas.',
+                img: 'diagonais.jpg',
+                url: 'https://www.geogebra.org/classroom/tc4vxhuk'
+            },
+            {
+                id: 'teorema-viviani',
+                title: 'Teorema de Viviani',
+                category: 'Geometria',
+                description: 'O Teorema de Viviani é um resultado geométrico interessante que se aplica a triângulos equiláteros. Ele afirma que: A soma das distâncias de qualquer ponto interior de um triângulo equilátero até seus três lados é igual à altura do triângulo.',
+                img: 'vivi.jpg',
+                url: 'https://www.geogebra.org/classroom/pvkqc2cd'
+            },
+            {
+                id: 'propriedades-isosceles',
+                title: 'Propriedades do triângulo isósceles',
+                category: 'Geometria',
+                description: 'Um triângulo isósceles é um triângulo que possui dois lados de mesma medida. Esses lados congruentes são chamados de lados iguais, enquanto o terceiro lado é chamado de base. Os ângulos opostos aos lados iguais também são congruentes, ou seja, possuem a mesma medida. Veja algumas das propriedades do triângulo isósecles.',
+                img: 'pro1.jpg',
+                url: 'https://www.geogebra.org/classroom/gjuutqsg'
+            },
+            {
+                id: 'propriedades-equilatero',
+                title: 'Propriedades do triângulo equilátero',
+                category: 'Geometria',
+                description: 'Um triângulo equilátero é um triângulo que possui todos os três lados com medidas iguais. Além disso, seus três ângulos internos também são iguais, cada um medindo 60°. Esse tipo de triângulo é um caso particular do triângulo isósceles, pois tem dois (e, na verdade, todos os três) lados iguais. Veja algumas das propriedades do triângulo equilátero.',
+                img: 'pro2.jpg',
+                url: 'https://www.geogebra.org/classroom/wepan5mn'
+            },
+            {
+                id: 'propriedades-equilatero-ii',
+                title: 'Propriedades do triângulo equilátero - II',
+                category: 'Geometria',
+                description: 'Um triângulo equilátero é um triângulo que possui todos os três lados com medidas iguais. Além disso, seus três ângulos internos também são iguais, cada um medindo 60°. Esse tipo de triângulo é um caso particular do triângulo isósceles, pois tem dois (e, na verdade, todos os três) lados iguais. Veja algumas das propriedades do triângulo equilátero.',
+                img: 'pro3.jpg',
+                url: 'https://www.geogebra.org/classroom/k4pv6hxy'
+            },
+            {
+                id: 'propriedades-equilatero-iii',
+                title: 'Propriedades do triângulo equilátero - III',
+                category: 'Geometria',
+                description: 'Um triângulo equilátero é um triângulo que possui todos os três lados com medidas iguais. Além disso, seus três ângulos internos também são iguais, cada um medindo 60°. Esse tipo de triângulo é um caso particular do triângulo isósceles, pois tem dois (e, na verdade, todos os três) lados iguais. Veja algumas das propriedades do triângulo equilátero.',
+                img: 'pro4.jpg',
+                url: 'https://www.geogebra.org/classroom/rtts5dbk'
+            },
+            {
+                id: 'propriedades-retangulo',
+                title: 'Propriedades do triângulo retângulo',
+                category: 'Geometria',
+                description: 'Um triângulo retângulo é um triângulo que possui um ângulo reto (90°). Os lados desse triângulo têm nomes específicos: Hipotenusa: é o lado mais longo e oposto ao ângulo reto. Catetos: são os dois lados menores que formam o ângulo reto.',
+                img: 'pro5.jpg',
+                url: 'https://www.geogebra.org/classroom/drj3ptrt'
+            },
+            {
+                id: 'equacoes-quadraticas-quiz',
+                title: 'Equações quadráticas (Quiz)',
+                category: 'Física & Quiz',
+                description: 'O applet "Equações Quadráticas em Forma de Quiz" é uma atividade interativa no GeoGebra que permite aos usuários praticar a resolução de equações do segundo grau de forma dinâmica.',
+                img: 'foto.jpg',
+                url: 'https://www.geogebra.org/classroom/kq9czhfw'
+            },
+            {
+                id: 'area-entre-curvas',
+                title: 'Área entre curvas',
+                category: 'Cálculo',
+                description: 'A área entre curvas é um conceito fundamental no cálculo integral e pode ser determinada utilizando integrais definidas. A ideia principal é calcular a diferença entre as funções que delimitam a região de interesse.',
+                img: 'curvas.jpg',
+                url: 'https://www.geogebra.org/classroom/uu84md3p'
+            },
+            {
+                id: 'integrais-resolvidas',
+                title: 'Integrais resolvidas',
+                category: 'Cálculo',
+                description: 'Esse applet permite ao usuário ajustar os limites de integração usando controles deslizantes. Esse applet ajudaria a visualizar como a área sob a curva muda conforme os limites de integração variam.',
+                img: 'res.jpg',
+                url: 'https://www.geogebra.org/classroom/guv6tkex'
+            },
+            {
+                id: 'isolamento-raizes',
+                title: 'Isolamento de Raízes',
+                category: 'Métodos Numéricos',
+                description: 'Este applet interativo, desenvolvido no GeoGebra, permite explorar o conceito de isolamento de raízes de funções matemáticas. Ele oferece uma visualização gráfica que auxilia na identificação dos intervalos onde as raízes de uma função estão localizadas, utilizando métodos numéricos e geométricos...',
+                img: '461.jpg',
+                url: 'https://www.geogebra.org/classroom/uvtwxyaj'
+            },
+            {
+                id: 'sistema-equacoes',
+                title: 'Sistema de Equações',
+                category: 'Funções & Álgebra',
+                description: 'O applet "Sistema de Equações (exercício interativo)" é uma ferramenta interativa desenvolvida no GeoGebra que visa auxiliar os usuários na compreensão e resolução de sistemas de equações lineares...',
+                img: '45.jpg',
+                url: 'https://www.geogebra.org/classroom/b7wdupsh'
+            },
+            {
+                id: 'comprimento-arco-parabola',
+                title: 'Comprimento do Arco da Parábola',
+                category: 'Cálculo',
+                description: 'A região sombreada representa a área, que é obtida por uma fórmula e confirmada por uma integral definida. O comprimento do arco é calculado usando uma expressão específica. Os principais valores e equações estão destacados em amarelo.',
+                img: 'arco.jpg',
+                url: 'https://www.geogebra.org/classroom/ezdk5rck'
+            },
+            {
+                id: 'area-setor-circular',
+                title: 'Área do setor circular',
+                category: 'Geometria',
+                description: 'Este applet é um ótimo recurso didático para explorar a relação entre o ângulo, o raio e a área do setor circular, tornando o aprendizado mais intuitivo e dinâmico.',
+                img: 'areasetor.jpg',
+                url: 'https://www.geogebra.org/classroom/ptwspnqq'
+            },
+            {
+                id: 'media-aritmetica',
+                title: 'Média Aritmética',
+                category: 'Física & Quiz',
+                description: 'O quiz "Média aritmética" é uma atividade interativa disponível no GeoGebra que visa avaliar e reforçar o entendimento dos usuários sobre o cálculo e aplicação da média aritmética. É possível incluir questões práticas que envolvem a média entre dois elementos, conceitos fundamentais para o cálculo da média aritmética.',
+                img: 'medias.jpg',
+                url: 'https://www.geogebra.org/classroom/kdk3yu44'
+            },
+            {
+                id: 'metodo-bisseccao',
+                title: 'Método da Bissecção',
+                category: 'Métodos Numéricos',
+                description: 'Este applet interativo no GeoGebra ilustra passo a passo o funcionamento do Método da Bisseção, permitindo ao usuário visualizar como o intervalo de busca é reduzido a cada iteração até se aproximar da raiz da equação fornecida.',
+                img: '47.jpg',
+                url: 'https://www.geogebra.org/classroom/pbbyrs8v'
+            },
+            {
+                id: 'metodo-newton-raphson',
+                title: 'Método de Newton-Raphson',
+                category: 'Métodos Numéricos',
+                description: 'O método de Newton-Raphson é um método numérico iterativo para encontrar raízes de funções. Ele é amplamente utilizado devido à sua rapidez e eficiência na aproximação de soluções para equações do tipo f(x) = 0.',
+                img: 'newa.jpg',
+                url: 'https://www.geogebra.org/classroom/gmf4pm9s'
             }
-        });
+        ];
 
-        showSlide(0);
+        // 2. Lista Completa dos 18 Ebooks Originais
+        const ebooksData = [
+            { num: 1, title: 'Aprendendo Geogebra (Volume 01)', url: 'https://amzn.to/40OmuZo' },
+            { num: 2, title: 'Exposição de exercícios resolvidos usando o Geogebra', url: 'https://amzn.to/4aQmAEq' },
+            { num: 3, title: 'Aprendizado dinâmico com o Geogebra', url: 'https://amzn.to/42MMruH' },
+            { num: 4, title: 'Aprendendo Geogebra (Volume 02)', url: 'https://amzn.to/3CHU5vU' },
+            { num: 5, title: 'Exposição de exercícios resolvidos usando o Geogebra (Volume 02)', url: 'https://amzn.to/3CHU5vU' },
+            { num: 6, title: 'Geometria Espacial: Uma abordagem dinâmica usando o Geogebra', url: 'https://amzn.to/417jUim' },
+            { num: 7, title: 'Geogebra: Animações geométricas', url: 'https://amzn.to/4hREzg3' },
+            { num: 8, title: 'Objetos de aprendizagem no Geogebra', url: 'https://amzn.to/3WPkX3W' },
+            { num: 9, title: 'Explorando a Proporção Perfeita: Geometria e Arte com Geogebra', url: 'https://amzn.to/4i2UyIf' },
+            { num: 10, title: 'MATLAB: Métodos Numéricos e Gráficos', url: 'https://amzn.to/3CV11pw' },
+            { num: 11, title: 'Conversando sobre programação: MATLAB', url: 'https://amzn.to/4gGRQXD' },
+            { num: 12, title: 'Matlab: Numerical and Graphical Methods', url: 'https://amzn.to/41esxYt' },
+            { num: 13, title: 'Métodos Numéricos: Ponto Fixo (Matlab e Python)', url: 'https://amzn.to/4i0wBkz' },
+            { num: 14, title: 'Métodos Numéricos: Ponto Fixo com MATLAB e Python', url: 'https://amzn.to/3EDMyyR' },
+            { num: 15, title: 'Matlab para Leigos', url: 'https://amzn.to/410xVgC' },
+            { num: 16, title: 'Matemática Dinâmica: Exercícios resolvidos usando o Geogebra', url: 'https://amzn.to/42Vm2uY' },
+            { num: 17, title: 'Integrais Resolvidas', url: 'https://amzn.to/3D3FvPq' },
+            { num: 18, title: 'Explorando Matemática de Forma Interativa: Exercícios Dinâmicos para o 9º Ano', url: 'https://amzn.to/4gKg5Ey' }
+        ];
 
-        function highlightCurrentPage() {
-            // Remove a classe 'active' de todas as páginas primeiro
-            document.querySelectorAll(".pagination .page").forEach(page => {
-                page.classList.remove("active");
+        // 3. Renderização dos Cards com 100% dos Desenhos Originais (<img> reais)
+        const appletsGrid = document.getElementById('applets-grid');
+        const resultsCounter = document.getElementById('results-counter');
+        const emptyAppletsMsg = document.getElementById('empty-applets-msg');
+        let currentCategory = 'Todos';
+        let currentSearchTerm = '';
+
+        function renderApplets() {
+            const filtered = appletsData.filter(item => {
+                const matchCategory = currentCategory === 'Todos' || item.category === currentCategory;
+                const matchSearch = item.title.toLowerCase().includes(currentSearchTerm) ||
+                                    item.description.toLowerCase().includes(currentSearchTerm) ||
+                                    item.category.toLowerCase().includes(currentSearchTerm);
+                return matchCategory && matchSearch;
             });
 
-            // Obtém a URL atual
-            let currentURL = window.location.href;
+            appletsGrid.innerHTML = '';
 
-            // Define a página 1 como padrão inicialmente
+            if (filtered.length === 0) {
+                emptyAppletsMsg.classList.remove('hidden');
+                resultsCounter.textContent = '0 desenhos encontrados';
+                return;
+            } else {
+                emptyAppletsMsg.classList.add('hidden');
+                resultsCounter.textContent = `Exibindo ${filtered.length} de ${appletsData.length} desenhos originais`;
+            }
+
+            filtered.forEach(applet => {
+                const card = document.createElement('article');
+                card.id = applet.id;
+                card.className = 'group flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-geogebra-500 transition-all duration-300 animate-fade-in';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Moldura do Desenho Original (object-contain para não cortar nenhuma linha/eixo do GeoGebra) -->
+                        <div class="relative h-56 w-full bg-white dark:bg-slate-950 border-b-2 border-brand-500/20 p-2.5 flex items-center justify-center overflow-hidden">
+                            <img
+                                src="${applet.img}"
+                                alt="${applet.title}"
+                                class="max-h-full max-w-full w-auto h-auto rounded-lg border-2 border-brand-500/50 object-contain cursor-zoom-in group-hover:scale-[1.03] transition-transform duration-300"
+                                onclick="abrirLightbox('${applet.img}', '${applet.title.replace(/'/g, "\\'")}', '${applet.category}', '${applet.description.replace(/'/g, "\\'")}', '${applet.url}')"
+                                onerror="handleOriginalImageError(this, '${applet.img}')"
+                            >
+                            <span class="pointer-events-none absolute top-3 left-3 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-[11px] font-bold text-brand-500 shadow-sm">
+                                ${applet.category}
+                            </span>
+                            <button
+                                onclick="abrirLightbox('${applet.img}', '${applet.title.replace(/'/g, "\\'")}', '${applet.category}', '${applet.description.replace(/'/g, "\\'")}', '${applet.url}')"
+                                class="absolute bottom-3 right-3 rounded-lg bg-slate-900/75 hover:bg-slate-900 text-white p-1.5 opacity-80 group-hover:opacity-100 transition-opacity"
+                                title="Ampliar desenho original"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="p-5">
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-geogebra-600 dark:group-hover:text-emerald-400 transition-colors mb-2">
+                                ${applet.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
+                                ${applet.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2.5">
+                        <a href="${applet.url}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-geogebra-500 hover:bg-geogebra-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors">
+                            <span>Acessar</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                        <button onclick="abrirLightbox('${applet.img}', '${applet.title.replace(/'/g, "\\'")}', '${applet.category}', '${applet.description.replace(/'/g, "\\'")}', '${applet.url}')" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+                            Ampliar
+                        </button>
+                    </div>
+                `;
+                appletsGrid.appendChild(card);
+            });
+        }
+
+        // 4. Renderização dos 18 Ebooks
+        const ebooksList = document.getElementById('ebooks-list');
+        function renderEbooks(term = '') {
+            const q = term.toLowerCase();
+            const filtered = ebooksData.filter(eb =>
+                eb.title.toLowerCase().includes(q) || `ebook ${eb.num}`.includes(q)
+            );
+            ebooksList.innerHTML = '';
+            filtered.forEach(eb => {
+                const a = document.createElement('a');
+                a.href = eb.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'flex items-center justify-between gap-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-brand-500 hover:text-brand-500 transition-colors';
+                a.innerHTML = `
+                    <span>Ebook ${eb.num} - ${eb.title}</span>
+                    <span class="shrink-0 text-slate-400">↗</span>
+                `;
+                ebooksList.appendChild(a);
+            });
+        }
+
+        // 5. Lightbox para Ampliar qualquer Desenho Original
+        const imageLightbox = document.getElementById('image-lightbox');
+        function abrirLightbox(imgSrc, title, category, desc, url) {
+            const lbImg = document.getElementById('lightbox-img');
+            lbImg.dataset.triedGithub = '';
+            lbImg.onerror = function() { handleOriginalImageError(this, imgSrc); };
+            lbImg.src = imgSrc;
+
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-category').textContent = category;
+            document.getElementById('lightbox-desc').textContent = desc;
+            const linkEl = document.getElementById('lightbox-link');
+            if (url && url.startsWith('http')) {
+                linkEl.href = url;
+                linkEl.classList.remove('hidden');
+            } else {
+                linkEl.classList.add('hidden');
+            }
+
+            imageLightbox.classList.remove('hidden');
+            imageLightbox.classList.add('flex');
+        }
+
+        function fecharLightbox(event) {
+            if (!event || event.target === imageLightbox) {
+                imageLightbox.classList.add('hidden');
+                imageLightbox.classList.remove('flex');
+            }
+        }
+
+        // 6. Busca & Filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-geogebra-500', 'text-white', 'font-bold', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-medium');
+                });
+                btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-medium');
+                btn.classList.add('bg-geogebra-500', 'text-white', 'font-bold', 'shadow-sm');
+
+                currentCategory = btn.getAttribute('data-filter');
+                renderApplets();
+            });
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', (e) => {
+            currentSearchTerm = e.target.value.trim().toLowerCase();
+            clearSearchBtn.classList.toggle('hidden', currentSearchTerm.length === 0);
+            renderApplets();
+        });
+
+        document.getElementById('ebookSearchInput').addEventListener('input', (e) => {
+            renderEbooks(e.target.value.trim());
+        });
+
+        function limparBusca() {
+            searchInput.value = '';
+            currentSearchTerm = '';
+            clearSearchBtn.classList.add('hidden');
+            currentCategory = 'Todos';
+            document.querySelectorAll('.filter-btn').forEach((b, idx) => {
+                if (idx === 0) {
+                    b.classList.add('bg-geogebra-500', 'text-white', 'font-bold', 'shadow-sm');
+                    b.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-medium');
+                } else {
+                    b.classList.remove('bg-geogebra-500', 'text-white', 'font-bold', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300', 'font-medium');
+                }
+            });
+            renderApplets();
+        }
+
+        // 7. Índice Colapsável
+        function toggleIndice() {
+            const body = document.getElementById('indice-body');
+            const chevron = document.getElementById('indice-chevron');
+            const isHidden = body.classList.toggle('hidden');
+            chevron.textContent = isHidden ? 'Expandir ▼' : 'Recolher ▲';
+        }
+
+        // 8. Popup Telegram (Função original fecharPopup() mantida)
+        function fecharPopup() {
+            document.getElementById('telegram-popup').style.display = 'none';
+            try { sessionStorage.setItem('telegramPopupClosed', 'true'); } catch (e) {}
+        }
+        function abrirPopup() {
+            document.getElementById('telegram-popup').style.display = 'flex';
+        }
+
+        // 9. Copiar Código MATLAB
+        function copiarCodigo(elementId, btn) {
+            const codeEl = document.getElementById(elementId);
+            if (!codeEl) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeEl.innerText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const span = btn.querySelector('span');
+                const orig = span.textContent;
+                span.textContent = 'Copiado!';
+                btn.classList.add('bg-geogebra-500', 'text-white');
+                setTimeout(() => {
+                    span.textContent = orig;
+                    btn.classList.remove('bg-geogebra-500', 'text-white');
+                }, 2000);
+            } catch (err) {}
+            document.body.removeChild(textarea);
+        }
+
+        // 10. Paginação Original (highlightCurrentPage & nextPage)
+        function highlightCurrentPage() {
+            document.querySelectorAll(".pagination .page").forEach(page => {
+                page.classList.remove("active", "bg-brand-500", "text-white");
+            });
+            let currentURL = window.location.href;
             let currentPage = "1";
-            
-            // Verifica qual página corresponde à URL atual
             document.querySelectorAll(".pagination .page").forEach(page => {
                 const pageHref = page.getAttribute("href");
-                if (currentURL.includes(pageHref) && pageHref !== "") {
+                if (currentURL.includes(pageHref) && pageHref !== "" && pageHref !== "#") {
                     currentPage = page.getAttribute("data-page");
                 }
             });
-
-            // Se a URL não contém nenhum href específico (página inicial), destaca a página 1
             if (!currentURL.includes(".html") || currentURL.includes("modelosemgeogebra")) {
                 currentPage = "1";
             }
-
-            // Aplica a classe 'active' apenas à página atual
-            document.querySelector(`.pagination a[data-page="${currentPage}"]`).classList.add("active");
-        }
-
-        document.addEventListener("DOMContentLoaded", highlightCurrentPage);
-
-        function nextPage() {
-            // Lógica simples para ir à próxima página (pode ser ajustada conforme necessário)
-            const currentActive = document.querySelector(".pagination .active");
-            const nextSibling = currentActive.nextElementSibling;
-            if (nextSibling && nextSibling.classList.contains("page")) {
-                window.location.href = nextSibling.getAttribute("href");
+            const activeEl = document.querySelector(`.pagination a[data-page="${currentPage}"]`);
+            if (activeEl) {
+                activeEl.classList.add("active", "bg-brand-500", "text-white");
             }
         }
+
+        function nextPage() {
+            const currentActive = document.querySelector(".pagination .active");
+            const nextSibling = currentActive ? currentActive.nextElementSibling : null;
+            if (nextSibling && nextSibling.classList.contains("page")) {
+                const targetHref = nextSibling.getAttribute("href");
+                if (targetHref && targetHref !== "#") {
+                    window.location.href = targetHref;
+                }
+            }
+        }
+
+        // 11. Tema Claro/Escuro & Menu Mobile
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+
+        function aplicarTema(isDark) {
+            document.documentElement.classList.toggle('dark', isDark);
+            sunIcon.classList.toggle('hidden', !isDark);
+            moonIcon.classList.toggle('hidden', isDark);
+        }
+
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+        aplicarTema(savedTheme === 'dark');
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = !document.documentElement.classList.contains('dark');
+            aplicarTema(isDark);
+            try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (sessionStorage.getItem('telegramPopupClosed') === 'true') {
+                    document.getElementById('telegram-popup').style.display = 'none';
+                }
+            } catch (e) {}
+            renderApplets();
+            renderEbooks();
+            highlightCurrentPage();
+        });
     </script>
 </body>
 </html>
