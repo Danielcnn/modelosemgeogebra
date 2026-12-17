@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sigma OS — Linux baseado em LMDE 7 com GeoGebra e Wine</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-card: #121a30;
+      --bg-card-hover: #17213d;
+      --text: #e6ecff;
+      --muted: #9aa7c7;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --border: rgba(56, 189, 248, 0.2);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Cabeçalho / Hero */
+    header {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.08);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--cyan), #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #07101f;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(168, 85, 247, 0.3);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      transform: translateY(-2px);
+    }
+
+    .hero-preview {
+      margin-top: 40px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-preview img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Seções */
+    section {
+      padding: 48px 0;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* Cards de recursos */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Aviso importante */
+    .notice {
+      background: rgba(168, 85, 247, 0.1);
+      border-left: 4px solid var(--purple);
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-top: 24px;
+      color: var(--text);
+    }
+
+    /* Passo a passo com imagens */
+    .steps {
+      display: grid;
+      gap: 24px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 22px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .step-number {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .step h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .step img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .step img:hover {
+      transform: scale(1.015);
+    }
+
+    code {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    /* Lightbox para ampliar imagens */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.92);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 92vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .step {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding-top: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="container">
+    <div class="badge">LMDE 7 (Gigi) &bull; Penguins' Eggs &bull; Live &amp; Instalável</div>
+    <h1>SIGMA OS</h1>
+    <p class="subtitle">
+      Uma distribuição Linux personalizada baseada no <strong>Linux Mint Debian Edition 7 (LMDE 7)</strong>,
+      pronta para uso em modo <strong>Live</strong> ou instalação no HD/SSD via <strong>Krill</strong> (Penguins' Eggs),
+      já equipada com <strong>GeoGebra</strong> e <strong>Wine</strong>.
+    </p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://drive.google.com/file/d/1oQbLjCbm1TmY2M0K3QQijAFaBWBfwDD9/view" target="_blank" rel="noopener noreferrer">
+        Baixar ISO no Google Drive
+      </a>
+      <a class="btn btn-secondary" href="#instalacao">
+        Ver passo a passo de instalação
+      </a>
+    </div>
+
+    <div class="hero-preview">
+      <img src="01.jpg" alt="Área de trabalho do Sigma OS" />
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="sobre">
+      <h2>O que vem no Sigma OS</h2>
+      <p class="section-desc">
+        Pensado para unir a estabilidade do Debian com ferramentas prontas para ensino, matemática e compatibilidade no dia a dia.
+      </p>
+
+      <div class="features">
+        <div class="card">
+          <h3>Base LMDE 7 (Gigi)</h3>
+          <p>Estabilidade e leveza do Debian aliadas ao ambiente gráfico Cinnamon, familiar e intuitivo.</p>
+        </div>
+        <div class="card">
+          <h3>GeoGebra Pré-instalado</h3>
+          <p>Pronto para aulas, gráficos, geometria dinâmica e simulações matemáticas logo após iniciar.</p>
+        </div>
+        <div class="card">
+          <h3>Wine Integrado</h3>
+          <p>Suporte para executar aplicativos Windows compatíveis diretamente no ambiente Linux.</p>
+        </div>
+        <div class="card">
+          <h3>Live + Instalador Krill</h3>
+          <p>Teste direto do pendrive sem alterar o disco ou instale no HD/SSD usando o Penguins' Eggs.</p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Dica antes de instalar:</strong> Recomendamos testar a ISO primeiro em máquina virtual (como VirtualBox) ou em um pendrive bootável (ex.: Ventoy). Durante a instalação, a opção <code>Erase disk</code> apaga todos os dados do disco selecionado.
+      </div>
+    </section>
+
+    <section id="instalacao">
+      <h2>Guia de Instalação (Passo a Passo)</h2>
+      <p class="section-desc">
+        Clique em qualquer imagem para ampliar. O processo abaixo utiliza o instalador em modo texto <strong>Krill TUI</strong> integrado ao Sigma OS.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 1</span>
+            <h3>Iniciando em modo Live</h3>
+            <p>Ao dar boot pela ISO, o Sigma OS carrega a área de trabalho completa. Na área de trabalho você encontra o arquivo <em>Como instalar</em> e o atalho <em>Install System</em> para iniciar a instalação.</p>
+          </div>
+          <img src="01.jpg" alt="Tela inicial do Sigma OS em modo Live" />
+        </div>
+
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 2</span>
+            <h3>Welcome (Idioma)</h3>
+            <p>Ao abrir o <strong>Krill TUI System Installer</strong>, verifique as informações do sistema (<code>LMDE 7 (gigi)</code>) e escolha o idioma <code>pt_BR.UTF-8</code> com as setas. Pressione <code>Enter</code> para avançar.</p>
+          </div>
+          <img src="02.jpg" alt="Seleção de idioma pt_BR.UTF-8 no instalador Krill" />
+        </div>
+
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 3</span>
+            <h3>Location (Fuso horário)</h3>
+            <p>Configure a região e a zona horária do seu sistema (no exemplo, <code>America</code> / <code>Bahia</code>) e avance com <code>Enter</code>.</p>
+          </div>
+          <img src="03.jpg" alt="Configuração de fuso horário America/Bahia" />
+        </div>
+
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 4</span>
+            <h3>Keyboard (Teclado)</h3>
+            <p>Defina o modelo <code>pc105</code>, layout <code>br</code> e variante <code>default</code> (ou ajuste conforme o seu teclado).</p>
+          </div>
+          <img src="04.jpg" alt="Configuração de teclado brasileiro" />
+        </div>
+
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 5</span>
+            <h3>Network (Rede)</h3>
+            <p>Por padrão o instalador utiliza <code>dhcp</code> automático na interface de rede detectada. Caso precise de IP fixo, altere o método com as setas laterais.</p>
+          </div>
+          <img src="05.jpg" alt="Configuração de rede DHCP" />
+        </div>
+
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 6</span>
+            <h3>Disk (Seleção do disco)</h3>
+            <p>Escolha o modo de instalação (<code>Erase disk</code> para usar o disco inteiro), o dispositivo de destino (ex.: <code>/dev/sda</code>), o sistema de arquivos e a opção de swap. <strong>Atenção:</strong> todos os dados do disco selecionado serão apagados.</p>
+          </div>
+          <img src="06.jpg" alt="Seleção de disco e aviso de formatação" />
+        </div>
+
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 7</span>
+            <h3>Summary (Resumo e confirmação)</h3>
+            <p>Revise todas as configurações (idioma, fuso, teclado, rede e disco). Se estiver tudo correto, selecione <code>[ YES, erase disk and install ]</code> e pressione <code>Enter</code>.</p>
+          </div>
+          <img src="07.jpg" alt="Resumo final antes de iniciar a instalação" />
+        </div>
+
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 8</span>
+            <h3>Install (Extração do sistema)</h3>
+            <p>Aguarde o instalador extrair e configurar o sistema SquashFS no disco. Não desligue o computador durante essa etapa.</p>
+          </div>
+          <img src="08.jpg" alt="Barra de progresso da instalação do sistema" />
+        </div>
+
+        <div class="step">
+          <div>
+            <span class="step-number">Passo 9</span>
+            <h3>Instalação concluída</h3>
+            <p>Quando aparecer <em>Installation completed successfully!</em>, remova o pendrive/mídia live e confirme em <code>Restart system now</code> para reiniciar no Sigma OS já instalado no HD/SSD.</p>
+          </div>
+          <img src="09.jpg" alt="Tela de instalação concluída com sucesso" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Sigma OS &bull; Desenvolvido sobre LMDE 7 com Penguins' Eggs</p>
+      <p>
+        <a href="https://danielcnn.github.io/modelosemgeogebra">Voltar para Modelos em GeoGebra</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Imagem ampliada" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    document.querySelectorAll(".step img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+  </script>
+</body>
+</html>
