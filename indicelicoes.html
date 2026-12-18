@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelos em GeoGebra — Índice de Lições</title>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter para excelente legibilidade -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Cabeçalho Simples e Responsivo -->
+    <header class="sticky top-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                <!-- Identidade da Página -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-indigo-900/40">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke-opacity="0.45" />
+                            <polygon points="12 4.5 19.5 17.5 4.5 17.5" />
+                            <circle cx="12" cy="4.5" r="1.5" fill="currentColor" />
+                            <circle cx="19.5" cy="17.5" r="1.5" fill="currentColor" />
+                            <circle cx="4.5" cy="17.5" r="1.5" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <h1 class="font-bold text-sm sm:text-base md:text-lg text-white tracking-tight truncate">
+                        Modelos em GeoGebra <span class="text-slate-400 font-medium hidden sm:inline">— Índice de Lições</span>
+                    </h1>
+                </div>
+
+                <!-- Link de volta para o site principal -->
+                <a href="https://danielcnn.github.io/modelosemgeogebra/"
+                   class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-cyan-300 bg-slate-900 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Site principal</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow">
+        <!-- Seção de Título (Hero) Compacta e Direta -->
+        <section class="relative overflow-hidden border-b border-slate-800/70 bg-gradient-to-b from-indigo-950/60 via-slate-950 to-slate-950">
+            <!-- Detalhe de fundo sutil -->
+            <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: radial-gradient(#6366f1 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-cyan-300 border border-indigo-400/25 mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                        Portal de Lições Interativas
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                        Como fazer quizzes no <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">GeoGebra</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Este é o índice de lições práticas para criação de quizzes interativos no GeoGebra. Selecione uma lição disponível abaixo para acessar o conteúdo completo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grade (Grid) de Cartões de Lições -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16" aria-label="Índice de Lições">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Cartão 1: Disponível e em destaque -->
+                <article class="group relative flex flex-col justify-between rounded-2xl bg-gradient-to-b from-slate-900 to-indigo-950/60 border border-indigo-500/50 p-6 shadow-xl shadow-indigo-950/40 hover:border-cyan-400/70 hover:-translate-y-1 transition-all duration-200">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                                Disponível
+                            </span>
+                            <span class="w-9 h-9 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-sm border border-indigo-400/20">
+                                01
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-200 transition-colors mb-2.5">
+                            Lição 01 — Teorema de Pitágoras
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Quiz interativo sobre o Teorema de Pitágoras no GeoGebra
+                        </p>
+                    </div>
+
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/teoremadepitagoraslicao.html"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 shadow-lg shadow-indigo-950/50 transition-all">
+                        <span>Abrir lição</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </article>
+
+                <!-- Cartão 2: Placeholder / Em breve -->
+                <article class="flex flex-col justify-between rounded-2xl bg-slate-900/45 border border-dashed border-slate-800 p-6 opacity-70 select-none" aria-disabled="true">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-300/80 border border-amber-400/20">
+                                Em breve
+                            </span>
+                            <span class="w-9 h-9 rounded-lg bg-slate-800/80 text-slate-500 flex items-center justify-center font-bold text-sm border border-slate-700/60">
+                                02
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-semibold text-slate-300 mb-2.5">
+                            Lição 02 — Em breve
+                        </h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                            Nova lição em preparação para o índice de quizzes no GeoGebra.
+                        </p>
+                    </div>
+
+                    <div class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 bg-slate-900 border border-slate-800 cursor-not-allowed">
+                        <span>Indisponível</span>
+                    </div>
+                </article>
+
+                <!-- Cartão 3: Placeholder / Em breve -->
+                <article class="flex flex-col justify-between rounded-2xl bg-slate-900/45 border border-dashed border-slate-800 p-6 opacity-70 select-none" aria-disabled="true">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-300/80 border border-amber-400/20">
+                                Em breve
+                            </span>
+                            <span class="w-9 h-9 rounded-lg bg-slate-800/80 text-slate-500 flex items-center justify-center font-bold text-sm border border-slate-700/60">
+                                03
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-semibold text-slate-300 mb-2.5">
+                            Lição 03 — Em breve
+                        </h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                            Nova lição em preparação para o índice de quizzes no GeoGebra.
+                        </p>
+                    </div>
+
+                    <div class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 bg-slate-900 border border-slate-800 cursor-not-allowed">
+                        <span>Indisponível</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé Simples e Discreto -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+            <p>&copy; 2026 <strong class="text-slate-300 font-medium">Modelos em GeoGebra</strong></p>
+            <a href="https://danielcnn.github.io/modelosemgeogebra/" class="hover:text-cyan-400 transition-colors">
+                danielcnn.github.io/modelosemgeogebra
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>
