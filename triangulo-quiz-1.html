@@ -400,7 +400,92 @@
       font-size: 13px;
       color: #64748b;
     }
+
+    /* Segunda Página: Resolução Passo a Passo */
+    .resolution-wrapper {
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 28px 20px;
+      border-radius: 16px;
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    .resolution-card {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .resolution-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      color: #38bdf8;
+    }
+
+    .resolution-card .subtitle {
+      margin: 0 0 24px;
+      color: #94a3b8;
+      font-size: 0.98rem;
+    }
+
+    .resolution-card h2 {
+      margin: 26px 0 10px;
+      font-size: 1.2rem;
+      border-left: 4px solid #38bdf8;
+      padding-left: 12px;
+      color: #f1f5f9;
+    }
+
+    .resolution-card ul {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    .resolution-card li {
+      margin-bottom: 6px;
+    }
+
+    .resolution-card .formula-box {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .resolution-card .answer-box {
+      margin-top: 24px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 1.08rem;
+    }
+
+    .resolution-card .answer-box strong {
+      color: #86efac;
+    }
+
+    .resolution-card .note {
+      color: #94a3b8;
+      font-size: 0.92rem;
+    }
   </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 </head>
 <body>
   <div class="page-shell">
@@ -605,6 +690,61 @@
             <p id="card-2-body" class="note-body" data-editable="true">
               Anote suas conjecturas, escreva relações algébricas ou geométricas observadas durante a exploração e valide os resultados testando casos particulares no applet.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Segunda Página: Resolução Passo a Passo -->
+      <section class="resolution-wrapper" id="resolucao">
+        <div class="resolution-card">
+          <h1>Resolução Passo a Passo</h1>
+          <p class="subtitle">Determinação de \(x\) em termos de \(\alpha\) e \(m\) por relação de áreas.</p>
+
+          <h2>Passo 1: Identificar os ângulos entre os lados</h2>
+          <p>Considere os vértices do triângulo:</p>
+          <ul>
+            <li>\(A\): vértice superior (\(\angle A = 45^\circ\)).</li>
+            <li>\(B\): vértice do ângulo reto (\(\angle B = 90^\circ\)).</li>
+            <li>\(C\): vértice inferior direito (\(\angle C = 45^\circ\)).</li>
+            <li>\(D\): ponto na hipotenusa \(AC\) onde o segmento \(x\) toca (\(BD = x\)).</li>
+          </ul>
+          <p>Como \(\angle A = 45^\circ\) e \(\angle B = 90^\circ\), o triângulo \(\triangle ABC\) é retângulo isósceles:</p>
+          <div class="formula-box">
+            $$AB = BC = m$$
+          </div>
+          <p>Observando os dois ângulos formados no vértice \(B\) pelo segmento \(BD = x\):</p>
+          <ul>
+            <li>Entre \(BC\) e \(BD\): o ângulo é \(\alpha\).</li>
+            <li>Entre \(AB\) e \(BD\): o ângulo é \(90^\circ - \alpha\).</li>
+          </ul>
+
+          <h2>Passo 2: Usar a relação de áreas</h2>
+          <p>A área do triângulo maior é igual à soma das áreas dos dois triângulos menores:</p>
+          <div class="formula-box">
+            $$\text{Área}(\triangle ABC) = \text{Área}(\triangle ABD) + \text{Área}(\triangle DBC)$$
+          </div>
+          <ul>
+            <li><strong>Área de \(\triangle ABC\):</strong> \(\dfrac{AB \cdot BC}{2} = \dfrac{m \cdot m}{2} = \dfrac{m^2}{2}\)</li>
+            <li><strong>Área de \(\triangle ABD\):</strong> \(\dfrac{AB \cdot BD \cdot \operatorname{sen}(90^\circ - \alpha)}{2} = \dfrac{m \cdot x \cdot \cos\alpha}{2}\) <span class="note">(pois \(\operatorname{sen}(90^\circ - \alpha) = \cos\alpha\))</span></li>
+            <li><strong>Área de \(\triangle DBC\):</strong> \(\dfrac{BC \cdot BD \cdot \operatorname{sen}\alpha}{2} = \dfrac{m \cdot x \cdot \operatorname{sen}\alpha}{2}\)</li>
+          </ul>
+
+          <h2>Passo 3: Isolar \(x\)</h2>
+          <p>Substituindo na equação das áreas:</p>
+          <div class="formula-box">
+            $$\frac{m^2}{2} = \frac{m \cdot x \cdot \cos\alpha}{2} + \frac{m \cdot x \cdot \operatorname{sen}\alpha}{2}$$
+          </div>
+          <p>Multiplicando ambos os lados por \(\dfrac{2}{m}\) (com \(m \neq 0\)):</p>
+          <div class="formula-box">
+            $$m = x(\cos\alpha + \operatorname{sen}\alpha)$$
+          </div>
+          <p>Logo:</p>
+          <div class="formula-box">
+            $$x = \frac{m}{\operatorname{sen}\alpha + \cos\alpha}$$
+          </div>
+
+          <div class="answer-box">
+            <strong>Alternativa correta: D)</strong>
           </div>
         </div>
       </section>
