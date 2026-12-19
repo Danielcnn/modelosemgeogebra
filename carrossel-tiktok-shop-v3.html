@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria TikTok Shop</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #f8f9fa;
+    }
+
+    .tt-carousel-wrapper {
+      position: relative;
+      max-width: 390px;
+      margin: 20px auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .tt-carousel-title {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #161823;
+    }
+
+    .tt-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      background: #ffffff;
+      scrollbar-width: none;
+    }
+
+    .tt-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tt-card {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .tt-card-img-wrap {
+      width: 100%;
+      height: 290px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #f1f1f2;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tt-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .tt-card h3 {
+      font-size: 1.05rem;
+      margin: 0 0 6px;
+      color: #161823;
+      line-height: 1.3;
+    }
+
+    .tt-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tt-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fe2c55;
+    }
+
+    .tt-old-price {
+      font-size: 0.9rem;
+      color: #888;
+      text-decoration: line-through;
+    }
+
+    .tt-badge {
+      display: inline-block;
+      background: #fe2c55;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+
+    .tt-meta {
+      font-size: 0.82rem;
+      color: #555;
+      margin: 0 0 14px;
+      line-height: 1.4;
+    }
+
+    .tt-btn {
+      display: block;
+      text-align: center;
+      background: #fe2c55;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .tt-btn:hover {
+      background: #e02448;
+      transform: translateY(-1px);
+    }
+
+    .tt-nav-btn {
+      position: absolute;
+      top: 38%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #ddd;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #161823;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    .tt-prev { left: 8px; }
+    .tt-next { right: 8px; }
+
+    .tt-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .tt-dot.active {
+      background: #fe2c55;
+      transform: scale(1.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tt-carousel-wrapper">
+    <div class="tt-carousel-title">Destaques TikTok Shop</div>
+
+    <button class="tt-nav-btn tt-prev" aria-label="Anterior" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="tt-nav-btn tt-next" aria-label="Próximo" onclick="moveSlide(1)">&#10095;</button>
+
+    <div class="tt-carousel" id="ttCarousel">
+      
+      <!-- PRODUTO 1: APOSTILAS PARA ENEM -->
+      <div class="tt-card">
+        <div class="tt-card-img-wrap">
+          <img src="enem2027.jpg" alt="Apostilas para Enem 2016 a 2025">
+        </div>
+        <h3>Apostila ENEM 2016-2025: 10 Anos de Provas e Gabaritos</h3>
+        <div class="tt-price-row">
+          <span class="tt-price">R$ 75,89</span>
+        </div>
+        <p class="tt-meta">
+          &#11088; 4.8 (331) &bull; 2921 vendidos<br>
+          12x R$ 7,42 com desconto de 13% de juros
+        </p>
+        <a class="tt-btn" href="https://vt.tiktok.com/ZS9auBn4pfy9g-Swy0o/" target="_blank" rel="noopener noreferrer">
+          Ver no TikTok Shop
+        </a>
+      </div>
+
+      <!-- PRODUTO 2: PROJETOR DE VÍDEO -->
+      <div class="tt-card">
+        <div class="tt-card-img-wrap">
+          <img src="projetor.jpg" alt="Projetor de Vídeo 4K HD HY300 Magcubic">
+        </div>
+        <h3>Projetor 4K HD 150&quot; HY300 Magcubic (Wifi 6)</h3>
+        <div class="tt-price-row">
+          <span class="tt-badge">-33%</span>
+          <span class="tt-price">R$ 200,00</span>
+          <span class="tt-old-price">R$ 300,00</span>
+        </div>
+        <p class="tt-meta">
+          3x R$ 66,66 sem juros &bull; Android e Wi-Fi 6
+        </p>
+        <a class="tt-btn" href="https://vt.tiktok.com/ZS9auBcsycXB4-e2JNh" target="_blank" rel="noopener noreferrer">
+          Ver no TikTok Shop
+        </a>
+      </div>
+
+    </div>
+
+    <div class="tt-dots" id="ttDots"></div>
+  </div>
+
+  <script>
+    const carousel = document.getElementById('ttCarousel');
+    const cards = carousel.querySelectorAll('.tt-card');
+    const dotsContainer = document.getElementById('ttDots');
+    let currentIndex = 0;
+
+    cards.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = 'tt-dot' + (index === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Ir para produto ${index + 1}`);
+      dot.onclick = () => goToSlide(index);
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.tt-dot');
+
+    function updateDots(index) {
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+
+    function goToSlide(index) {
+      currentIndex = (index + cards.length) % cards.length;
+      carousel.scrollTo({
+        left: carousel.clientWidth * currentIndex,
+        behavior: 'smooth'
+      });
+      updateDots(currentIndex);
+    }
+
+    function moveSlide(step) {
+      goToSlide(currentIndex + step);
+    }
+
+    carousel.addEventListener('scroll', () => {
+      const newIndex = Math.round(carousel.scrollLeft / carousel.clientWidth);
+      if (newIndex !== currentIndex) {
+        currentIndex = newIndex;
+        updateDots(currentIndex);
+      }
+    });
+  </script>
+
+</body>
+</html>
