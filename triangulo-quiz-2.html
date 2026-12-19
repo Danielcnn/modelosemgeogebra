@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applet GeoGebra (cwm4xrdt) — Exploração Interativa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* Cabeçalho */
+    .site-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: #4f46e5;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .id-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+    }
+
+    .page-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Botões sociais lado a lado (sem rótulo) */
+    .social-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .social-row.centered {
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+      filter: brightness(1.06);
+    }
+
+    .social-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .social-tiktok {
+      background-color: #09090b;
+      color: #ffffff;
+      border: 1px solid #27272a;
+    }
+
+    .social-telegram {
+      background-color: #229ED9;
+      color: #ffffff;
+    }
+
+    .social-amazon {
+      background-color: #232F3E;
+      color: #FF9900;
+    }
+
+    /* Conteúdo principal */
+    .main-content {
+      flex: 1 0 auto;
+      padding-top: 20px;
+      padding-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .controls-bar {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-right: 2px;
+    }
+
+    .divider {
+      color: #cbd5e1;
+      margin: 0 4px;
+      user-select: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .btn-dark-active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    .btn-ghost:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-outline-indigo {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+
+    .btn-outline-indigo:hover {
+      background-color: #e0e7ff;
+    }
+
+    .btn-save {
+      background-color: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-download {
+      background-color: #059669;
+      color: #ffffff;
+    }
+
+    .btn-download:hover {
+      background-color: #047857;
+    }
+
+    /* Palco do Applet */
+    .stage-card {
+      overflow: hidden;
+    }
+
+    .ggb-stage {
+      position: relative;
+      width: 100%;
+      height: 700px;
+      background-color: #ffffff;
+      transition: height 0.2s ease;
+    }
+
+    .ggb-stage.tall {
+      height: 850px;
+    }
+
+    .ggb-stage.pseudo-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+      border-radius: 0 !important;
+    }
+
+    .ggb-stage:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      background-color: #ffffff;
+    }
+
+    .ggb-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Guia pedagógico */
+    .guide-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .guide-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .guide-heading {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .guide-desc {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .ggb-stage {
+        height: 560px;
+      }
+      .ggb-stage.tall {
+        height: 700px;
+      }
+    }
+
+    .note-box {
+      padding: 16px;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .note-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .note-body {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed #4f46e5;
+      outline-offset: 4px;
+      border-radius: 6px;
+      background-color: #eef2ff;
+    }
+
+    /* Rodapé */
+    .site-footer {
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 16px;
+    }
+
+    .footer-inner {
+      padding-top: 18px;
+      padding-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-text {
+      margin: 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* Segunda Página: Resolução Passo a Passo */
+    .resolution-wrapper {
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 28px 20px;
+      border-radius: 16px;
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    .resolution-card {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .resolution-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      color: #38bdf8;
+    }
+
+    .resolution-card .subtitle {
+      margin: 0 0 24px;
+      color: #94a3b8;
+      font-size: 0.98rem;
+    }
+
+    .resolution-card h2 {
+      margin: 26px 0 10px;
+      font-size: 1.2rem;
+      border-left: 4px solid #38bdf8;
+      padding-left: 12px;
+      color: #f1f5f9;
+    }
+
+    .resolution-card ul {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    .resolution-card li {
+      margin-bottom: 6px;
+    }
+
+    .resolution-card .formula-box {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .resolution-card .answer-box {
+      margin-top: 24px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 1.08rem;
+    }
+
+    .resolution-card .answer-box strong {
+      color: #86efac;
+    }
+
+    .resolution-card .note {
+      color: #94a3b8;
+      font-size: 0.92rem;
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Cabeçalho -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <div class="brand-badge">G</div>
+          <div>
+            <div class="title-row">
+              <h1 id="page-title" class="page-title" data-editable="true">
+                Exploração Interativa — Applet GeoGebra
+              </h1>
+              <span class="id-pill">ID: cwm4xrdt</span>
+            </div>
+            <p id="page-subtitle" class="page-subtitle" data-editable="true">
+              Manipule os elementos geométricos e algébricos diretamente na construção interativa.
+            </p>
+          </div>
+        </div>
+
+        <!-- Botões Sociais Lado a Lado (Sem Rótulo) -->
+        <div class="social-row" aria-label="Links externos">
+          <a
+            href="https://www.tiktok.com/@oprofessordematematica"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok"
+            title="TikTok"
+            class="social-btn social-tiktok"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://t.me/tribute/app?startapp=s1dwo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Telegram"
+            title="Telegram"
+            class="social-btn social-telegram"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://link.amazon/B071dB5zD"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Amazon"
+            title="Amazon"
+            class="social-btn social-amazon"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.93 17.09c-.25.22-.61.24-.88.06-1.25-1.04-1.47-1.52-2.16-2.5-2.06 2.1-3.52 2.73-6.19 2.73-3.16 0-5.62-1.95-5.62-5.85 0-3.05 1.65-5.12 4-6.15 2.05-.9 4.91-1.06 7.1-1.31v-.49c0-.9.07-1.97-.46-2.75-.46-.7-1.34-.99-2.11-.99-1.43 0-2.71.73-3.02 2.26-.06.34-.31.67-.65.69l-3.64-.39c-.31-.07-.65-.32-.56-.79C5.19 1.65 8.15.6 10.82.6c1.37 0 3.16.36 4.24 1.4 1.37 1.28 1.24 2.99 1.24 4.85v4.39c0 1.32.55 1.9 1.06 2.61.18.25.22.55-.01.73l-1.42 1.91zm-3.23-5.2v-.76c-2.66 0-5.38.55-5.38 3.47 0 1.48.75 2.48 2.04 2.48.94 0 1.78-.59 2.31-1.54.64-1.15 1.03-2.3 1.03-3.65zM21.84 18.88c-2.64 1.95-6.47 2.99-9.78 2.99-4.63 0-8.8-1.71-11.95-4.56-.25-.22-.03-.53.27-.35 3.4 1.98 7.6 3.17 11.94 3.17 2.93 0 6.15-.61 9.11-1.86.45-.19.82.29.41.61zM22.95 17.61c-.34-.43-2.23-.2-3.08-.1-.26.03-.3-.19-.07-.36 1.51-1.06 3.99-.76 4.28-.4.29.36-.08 2.84-1.49 4.02-.22.18-.43.08-.33-.16.32-.8 1.03-2.6.69-3.03z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container main-content">
+
+      <!-- Barra de Controles -->
+      <section class="card controls-bar">
+        <div class="controls-group">
+          <span class="control-label">Modo:</span>
+          <button id="btn-mode-iframe" type="button" onclick="setRenderMode('iframe')" class="btn btn-active">
+            Embed Oficial
+          </button>
+          <button id="btn-mode-api" type="button" onclick="setRenderMode('api')" class="btn btn-ghost">
+            Script API
+          </button>
+
+          <span class="divider">|</span>
+
+          <span class="control-label">Altura:</span>
+          <button id="btn-height-700" type="button" onclick="setStageHeight('700')" class="btn btn-dark-active">
+            700px
+          </button>
+          <button id="btn-height-850" type="button" onclick="setStageHeight('850')" class="btn btn-ghost">
+            850px
+          </button>
+        </div>
+
+        <div class="controls-group">
+          <button type="button" onclick="reloadApplet()" class="btn btn-ghost">
+            Recarregar
+          </button>
+          <button id="btn-fullscreen" type="button" onclick="toggleStageFullscreen()" class="btn btn-ghost">
+            Tela Cheia
+          </button>
+          <a
+            href="https://www.geogebra.org/m/cwm4xrdt"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-indigo"
+          >
+            Abrir no GeoGebra
+          </a>
+        </div>
+      </section>
+
+      <!-- Palco do Applet GeoGebra -->
+      <section class="card stage-card">
+        <div id="ggb-stage" class="ggb-stage">
+          <iframe
+            id="ggb-iframe"
+            src="https://www.geogebra.org/material/iframe/id/cwm4xrdt"
+            class="ggb-frame"
+            allow="fullscreen"
+            allowfullscreen
+            title="Applet GeoGebra cwm4xrdt"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- Botões Sociais Lado a Lado (Sem Rótulo) -->
+      <section class="social-row centered" aria-label="Redes e links">
+        <a
+          href="https://www.tiktok.com/@oprofessordematematica"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="TikTok"
+          title="TikTok"
+          class="social-btn social-tiktok"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+        </a>
+
+        <a
+          href="https://t.me/tribute/app?startapp=s1dwo"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Telegram"
+          title="Telegram"
+          class="social-btn social-telegram"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+        </a>
+
+        <a
+          href="https://link.amazon/B071dB5zD"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Amazon"
+          title="Amazon"
+          class="social-btn social-amazon"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M15.93 17.09c-.25.22-.61.24-.88.06-1.25-1.04-1.47-1.52-2.16-2.5-2.06 2.1-3.52 2.73-6.19 2.73-3.16 0-5.62-1.95-5.62-5.85 0-3.05 1.65-5.12 4-6.15 2.05-.9 4.91-1.06 7.1-1.31v-.49c0-.9.07-1.97-.46-2.75-.46-.7-1.34-.99-2.11-.99-1.43 0-2.71.73-3.02 2.26-.06.34-.31.67-.65.69l-3.64-.39c-.31-.07-.65-.32-.56-.79C5.19 1.65 8.15.6 10.82.6c1.37 0 3.16.36 4.24 1.4 1.37 1.28 1.24 2.99 1.24 4.85v4.39c0 1.32.55 1.9 1.06 2.61.18.25.22.55-.01.73l-1.42 1.91zm-3.23-5.2v-.76c-2.66 0-5.38.55-5.38 3.47 0 1.48.75 2.48 2.04 2.48.94 0 1.78-.59 2.31-1.54.64-1.15 1.03-2.3 1.03-3.65zM21.84 18.88c-2.64 1.95-6.47 2.99-9.78 2.99-4.63 0-8.8-1.71-11.95-4.56-.25-.22-.03-.53.27-.35 3.4 1.98 7.6 3.17 11.94 3.17 2.93 0 6.15-.61 9.11-1.86.45-.19.82.29.41.61zM22.95 17.61c-.34-.43-2.23-.2-3.08-.1-.26.03-.3-.19-.07-.36 1.51-1.06 3.99-.76 4.28-.4.29.36-.08 2.84-1.49 4.02-.22.18-.43.08-.33-.16.32-.8 1.03-2.6.69-3.03z"/>
+          </svg>
+        </a>
+      </section>
+
+      <!-- Guia Pedagógico Editável -->
+      <section class="card guide-card">
+        <div class="guide-header">
+          <div>
+            <h2 id="guide-heading" class="guide-heading" data-editable="true">
+              Guia de Exploração e Atividade
+            </h2>
+            <p id="guide-desc" class="guide-desc" data-editable="true">
+              Clique em "Editar Texto" para personalizar as orientações da aula ou baixar uma cópia atualizada em HTML.
+            </p>
+          </div>
+
+          <div class="controls-group">
+            <button id="btn-edit-toggle" type="button" onclick="toggleEditMode()" class="btn btn-active">
+              Editar Texto
+            </button>
+            <button type="button" onclick="exportHtmlFile()" class="btn btn-download">
+              Baixar HTML
+            </button>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="note-box">
+            <h3 id="card-1-title" class="note-title" data-editable="true">
+              1. Passos de Investigação
+            </h3>
+            <p id="card-1-body" class="note-body" data-editable="true">
+              Arraste os pontos livres e ajuste os controles deslizantes disponíveis na construção. Observe quais propriedades permanecem constantes e quais mudam conforme os parâmetros são alterados.
+            </p>
+          </div>
+
+          <div class="note-box">
+            <h3 id="card-2-title" class="note-title" data-editable="true">
+              2. Registro de Conclusões
+            </h3>
+            <p id="card-2-body" class="note-body" data-editable="true">
+              Anote suas conjecturas, escreva relações algébricas ou geométricas observadas durante a exploração e valide os resultados testando casos particulares no applet.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Segunda Página: Resolução Passo a Passo -->
+      <section class="resolution-wrapper" id="resolucao">
+        <div class="resolution-card">
+          <h1>Resolução Passo a Passo</h1>
+          <p class="subtitle">Determinação de \(x\) em termos de \(\alpha\) e \(m\) por relação de áreas.</p>
+
+          <h2>Passo 1: Identificar os ângulos entre os lados</h2>
+          <p>Considere os vértices do triângulo:</p>
+          <ul>
+            <li>\(A\): vértice superior (\(\angle A = 45^\circ\)).</li>
+            <li>\(B\): vértice do ângulo reto (\(\angle B = 90^\circ\)).</li>
+            <li>\(C\): vértice inferior direito (\(\angle C = 45^\circ\)).</li>
+            <li>\(D\): ponto na hipotenusa \(AC\) onde o segmento \(x\) toca (\(BD = x\)).</li>
+          </ul>
+          <p>Como \(\angle A = 45^\circ\) e \(\angle B = 90^\circ\), o triângulo \(\triangle ABC\) é retângulo isósceles:</p>
+          <div class="formula-box">
+            $$AB = BC = m$$
+          </div>
+          <p>Observando os dois ângulos formados no vértice \(B\) pelo segmento \(BD = x\):</p>
+          <ul>
+            <li>Entre \(BC\) e \(BD\): o ângulo é \(\alpha\).</li>
+            <li>Entre \(AB\) e \(BD\): o ângulo é \(90^\circ - \alpha\).</li>
+          </ul>
+
+          <h2>Passo 2: Usar a relação de áreas</h2>
+          <p>A área do triângulo maior é igual à soma das áreas dos dois triângulos menores:</p>
+          <div class="formula-box">
+            $$\text{Área}(\triangle ABC) = \text{Área}(\triangle ABD) + \text{Área}(\triangle DBC)$$
+          </div>
+          <ul>
+            <li><strong>Área de \(\triangle ABC\):</strong> \(\dfrac{AB \cdot BC}{2} = \dfrac{m \cdot m}{2} = \dfrac{m^2}{2}\)</li>
+            <li><strong>Área de \(\triangle ABD\):</strong> \(\dfrac{AB \cdot BD \cdot \operatorname{sen}(90^\circ - \alpha)}{2} = \dfrac{m \cdot x \cdot \cos\alpha}{2}\) <span class="note">(pois \(\operatorname{sen}(90^\circ - \alpha) = \cos\alpha\))</span></li>
+            <li><strong>Área de \(\triangle DBC\):</strong> \(\dfrac{BC \cdot BD \cdot \operatorname{sen}\alpha}{2} = \dfrac{m \cdot x \cdot \operatorname{sen}\alpha}{2}\)</li>
+          </ul>
+
+          <h2>Passo 3: Isolar \(x\)</h2>
+          <p>Substituindo na equação das áreas:</p>
+          <div class="formula-box">
+            $$\frac{m^2}{2} = \frac{m \cdot x \cdot \cos\alpha}{2} + \frac{m \cdot x \cdot \operatorname{sen}\alpha}{2}$$
+          </div>
+          <p>Multiplicando ambos os lados por \(\dfrac{2}{m}\) (com \(m \neq 0\)):</p>
+          <div class="formula-box">
+            $$m = x(\cos\alpha + \operatorname{sen}\alpha)$$
+          </div>
+          <p>Logo:</p>
+          <div class="formula-box">
+            $$x = \frac{m}{\operatorname{sen}\alpha + \cos\alpha}$$
+          </div>
+
+          <div class="answer-box">
+            <strong>Alternativa correta: D)</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p id="footer-text" class="footer-text" data-editable="true">
+          Recurso interativo baseado no applet GeoGebra cwm4xrdt.
+        </p>
+
+        <div class="social-row" aria-label="Links sociais no rodapé">
+          <a
+            href="https://www.tiktok.com/@oprofessordematematica"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok"
+            title="TikTok"
+            class="social-btn social-tiktok"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://t.me/tribute/app?startapp=s1dwo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Telegram"
+            title="Telegram"
+            class="social-btn social-telegram"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://link.amazon/B071dB5zD"
+            target="_blank"
+            rel="noopener noreferrer"
+            
