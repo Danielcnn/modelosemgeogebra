@@ -1,672 +1,140 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vestibular — Modelos em GeoGebra</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+    }
 
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
 
+    .page-header {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
 
-  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu de Navegação</title>
-    <style>
-        /* CSS Básico para simular um menu de navegação simples */
-        nav {
-            background-color: white; /* ⬅️ ALTERADO: Fundo branco */
-            padding: 10px 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Opcional: Adiciona uma leve sombra para destacar o menu branco */
-        }
+    .page-header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      color: #0f172a;
+    }
 
-        .menu-principal {
-            list-style: none; /* Remove os marcadores de lista */
-            margin: 0;
-            padding: 0;
-            /* Se quiser que os itens do menu fiquem lado a lado no desktop: */
-            display: flex; 
-            justify-content: flex-start; /* Alinha os itens à esquerda */
-        }
+    .page-header p {
+      margin: 0;
+      color: #475569;
+    }
 
-        .menu-principal li {
-            position: relative; /* Necessário para o submenu */
-        }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
 
-        .menu-principal a {
-            display: block;
-            padding: 10px 20px;
-            color: #333; /* ⬅️ ALTERADO: Cor do texto para preto/cinza escuro */
-            text-decoration: none;
-            transition: background-color 0.3s;
-        }
+    .questao-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
 
-        .menu-principal a:hover {
-            background-color: #f0f0f0; /* ⬅️ ALTERADO: Um cinza claro para o hover */
-        }
+    .questao-card:hover {
+      transform: translateY(-2px);
+      border-color: #1d4ed8;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.1);
+    }
 
-        /* Estilização específica para o submenu (Dropdown) */
-        .submenu {
-            display: none; /* Esconde o submenu por padrão */
-            position: absolute;
-            top: 100%; /* Posiciona abaixo do item principal */
-            left: 0;
-            background-color: white; /* Cor de fundo do submenu (mantido branco para consistência) */
-            min-width: 200px;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-            z-index: 1;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
 
-        .submenu a {
-            color: #333; /* Cor do texto no submenu (mantido preto) */
-            padding: 12px 16px;
-        }
+    .questao-card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.2rem;
+    }
 
-        .submenu a:hover {
-            background-color: #ddd; /* Um cinza um pouco mais escuro para o hover do submenu */
-        }
+    .questao-card p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.95rem;
+    }
 
-        /* Mostra o submenu quando o mouse passar por cima do item principal */
-        .menu-principal li:hover > .submenu {
-            display: block;
-        }
+    .btn-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.7rem 1.15rem;
+      border-radius: 8px;
+      transition: filter 0.15s ease;
+    }
 
-        /* Para simular a estrutura móvel (Mantido o mobile original branco/texto escuro) */
-        @media (max-width: 768px) {
-            nav {
-                background-color: white; 
-                box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
-            }
-            
-            /* Remove o display: flex para que os itens voltem a empilhar */
-            .menu-principal {
-                display: block;
-            }
+    .btn-link:hover {
+      filter: brightness(0.92);
+    }
 
-            .menu-principal li {
-                border-bottom: 1px solid #eee;
-            }
-
-            .menu-principal a {
-                color: #333; 
-                padding: 15px 20px;
-            }
-
-            .menu-principal a:hover {
-                background-color: #f0f0f0;
-            }
-
-            .submenu {
-                position: static; 
-                box-shadow: none;
-                background-color: #f2f2f2;
-                border-top: 1px solid #eee;
-            }
-
-            .submenu a {
-                 padding-left: 40px; 
-            }
-        }
-
-    </style>
+    .page-footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Vestibular</h1>
+      <p>Selecione uma questão resolvida para acessar o enunciado, a figura e a resolução comentada.</p>
+    </header>
 
-    <nav>
-        <ul class="menu-principal">
-            <li>
-                           <a href="#">
-  <img src="menu2.jpg" alt="" class="menu-icon">
-</a>
-                
-                <ul class="submenu">
-                  <li><a href="https://danielcnn.github.io/modelosemgeogebra">Página inicial</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/hotmart2">Geogebra ebooks</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/vestibular">Vestibular</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/quiz">Quiz</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/atividades">Atividades</a></li>
-                    <li><a href="https://danielcnn.github.io/modelosemgeogebra/fme">Fundamentos de Matemática Elementar</a></li>
-                     
-                </ul>
-            </li>
-            <li><a href="#">   ⬅️</a></li>
-             
-        </ul>
-    </nav>
-
-
-
-
-
-
-
-
-
-
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ebooks para Aprender Geogebra</title>
-    <style>
-        /* Estilos Globais */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f9f9f9;
-            margin: 0;
-            padding: 20px;
-            color: #333;
-        }
-
-        /* Título Principal da Página */
-        .page-title {
-            text-align: center;
-            margin-bottom: 30px;
-            color: #1a1a1a;
-        }
-
-        /* Container Principal do Produto */
-        .product-container {
-            max-width: 900px; /* Largura máxima do conteúdo */
-            margin: 0 auto; /* Centraliza o container */
-            padding: 20px;
-            background-color: #ffffff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        /* Layout de Duas Colunas (Imagem + Texto) usando Flexbox */
-        .product-content {
-            display: flex;
-            gap: 20px; /* Espaçamento entre a imagem e o texto */
-            align-items: flex-start; /* Alinha o conteúdo ao topo */
-        }
-
-        /* Estilo da Imagem */
-        .product-image {
-            flex-shrink: 0; /* Impede que a imagem encolha */
-            width: 250px; /* Largura fixa para a imagem */
-            max-width: 40%;
-            height: auto;
-            border: 1px solid #eee;
-            border-radius: 4px;
-        }
-
-        /* Estilo do Bloco de Texto */
-        .product-text {
-            flex-grow: 1; /* Permite que o texto ocupe o espaço restante */
-        }
-
-        /* Título do Produto (dentro do bloco de texto) */
-        .product-text h2 {
-            margin-top: 0;
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #007bff; /* Cor para destacar o título */
-        }
-
-        /* Estilo do Botão */
-        .product-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 10px 20px;
-            font-size: 1em;
-            text-decoration: none;
-            color: #333; /* Cor do texto do botão */
-            background-color: #ffffff; /* Fundo branco, como no exemplo */
-            border: 1px solid #333; /* Borda preta/cinza, como no exemplo */
-            border-radius: 20px;
-            transition: background-color 0.3s, border-color 0.3s;
-        }
-
-        .product-button:hover {
-            background-color: #f0f0f0;
-            border-color: #000;
-        }
-
-        /* Media Query para telas menores (Responsividade) */
-        @media (max-width: 600px) {
-            .product-content {
-                flex-direction: column; /* Coloca a imagem e o texto em pilha */
-                align-items: center;
-            }
-
-            .product-image {
-                width: 70%; /* Imagem maior em telas pequenas */
-                max-width: 300px;
-            }
-
-            .product-text h2 {
-                text-align: center;
-            }
-
-            .product-text {
-                text-align: justify;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <h1 class="page-title">Vestibular: Questões Resolvidas</h1>
-
-    <div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="sirio2026-15.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Triângulos - Sirio Libanês 2026</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Questão resolvida
-                </p>
-
- 
-
-                <a 
-                    href="http://danielcnn.github.io/modelosemgeogebra/sirio-triangulos2026" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Atividade
-                </a>
-            </div>
-
+    <main class="cards-grid">
+      <article class="questao-card">
+        <div>
+          <span class="badge">FAMEMA · Nov/2026</span>
+          <h2>Geometria Plana</h2>
+          <p>Classificação do triângulo AME inscrito em um quadrado ABCD de lado 10 cm, com resolução passo a passo.</p>
         </div>
-    </div>
+        <a class="btn-link" href="https://danielcnn.github.io/modelosemgeogebra/famema2027_20.html">Acessar resolução</a>
+      </article>
+    </main>
 
+    <footer class="page-footer">
+      Seção de Vestibular · Modelos em GeoGebra
+    </footer>
+  </div>
 </body>
-
-
-
-  <div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="uni2024.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Arco e Circunferência</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Questão resolvida
-                </p>
-
- 
-
-                <a 
-                    href="http://danielcnn.github.io/modelosemgeogebra/arcodacircunferencia" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Atividade
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-</body>
-
-
-
-  
-
-
-  <div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="sistv.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Sistema de Coordenadas</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Questão resolvida
-                </p>
-
- 
-
-                <a 
-                    href="http://danielcnn.github.io/modelosemgeogebra/sistemadecoordenadas01" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Atividade
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-</body>
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  <div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="pg01.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Progressões Aritméticas</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Exercicio dinâmico, usando Progressões Aritméticas.
-                </p>
-
- 
-
-                <a 
-                    href="https://danielcnn.github.io/modelosemgeogebra/pasoma2" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Atividade
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-
-
-
-
-
-  
-
-  <div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="Quadrilateroinscrito.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Quadrilátero inscrito</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Questão adaptada, usando o geogebra. Vestibular da Fuvest 2002.
-                </p>
-
- 
-
-                <a 
-                    href="https://danielcnn.github.io/modelosemgeogebra/Quadrilateroinscrito" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Atividade adaptada
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-
-
-
-<div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="fuvesttriangulos2002.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Triângulo equilátero [Fuvest 2002]</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Questão adaptada, resolução algébrica e usando o geogebra. Vestibular da Fuvest 2002.
-                </p>
-
- 
-
-                <a 
-                    href="https://danielcnn.github.io/modelosemgeogebra/triangulosfuvest2022" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Exercício resolvido
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-
-
-
-<div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="tangente01.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Reta Tangente [Mackenzie 2025]</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Problema de vestibular referente a reta tangente.
-                </p>
-
- 
-
-                <a 
-                    href="https://danielcnn.github.io/modelosemgeogebra/tangente01.html" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Exercício resolvido
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-
-  
-
-
-<div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="exfamema.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Função exponencial[Famema 2025]</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Quiz sobre função exponencial, questão da Famema 2024.
-                </p>
-
- 
-
-                <a 
-                    href="https://danielcnn.github.io/modelosemgeogebra/exfamema2.html" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Exercício resolvido
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-
-
-
-
-
-<div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="angulomaximo.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Ângulo maximo[Fuvest 2022]</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Questão sobre ângulo máximo, exame Fuvest 2022.
-                </p>
-
- 
-
-                <a 
-                    href="https://danielcnn.github.io/modelosemgeogebra/angulomaximo.html" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Exercício resolvido
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-
-
-  
-
-  
-
-  <div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="guia01.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Guia Prático De Matemática Para Enem E Vestibulares</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Este material tem por finalidade revisar os principais tópicos em matemática exigidos para o Exame Nacional do Ensino Médio (ENEM) e principais vestibulares.
-                </p>
-
- 
-
-                <a 
-                    href="https://amzn.to/44IxcDw" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Saber mais sobre o ebook
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-
-
-
-
-
-
-
-
-
-  
-  <div class="product-container">
-        <div class="product-content">
-            
-            <img 
-                src="guia02.jpg" 
-                alt="" 
-                class="product-image"
-            >
-
-            <div class="product-text">
-                <h2>Matemática no Vestibular PAES UEMA</h2>
-                
-                
-                    <p class="texto-justificado">
-                   Matemática no Vestibular PAES UEMA é uma obra destinada a estudantes e professores do Ensino Médio e de cursos pré-vestibulares. Reúne todas as questões de Matemática das provas de 2011 a 2025 do PAES/UEMA, acompanhadas de soluções. Além disso, as questões estão organizadas por temáticas, de modo a permitir que o estudante (ou professor) identifique com mais clareza os conteúdos mais recorrentes nas provas. O PAES é a principal forma de ingresso nos cursos da Universidade Estadual do Maranhão, com destaque para os cursos de Formação de Oficiais (Polícia Militar e Bombeiro Militar) e de Medicina. Este último, o mais concorrido, seguido do CFO. A preparação para o vestibular da UEMA, bem como as estratégias de resolução de provas, difere significativamente do ENEM. O vestibular tradicional apresenta características próprias quanto ao nível de dificuldade das questões, ao formato dos enunciados e às temáticas mais cobradas pelas bancas. Este livro permitirá a você, estudante, conhecer melhor o PAES em sua atualidade e reconhecer os padrões de questões das últimas 15 edições. O vestibular da UEMA pode parecer um verdadeiro “bicho-papão” para quem não está familiarizado com sua dinâmica, mas pode se tornar uma grande oportunidade para aqueles que compreendem como ele funciona. E, para estes, a tão desejada APROVAÇÃO estará mais próxima.
-                </p>
-
- 
-
-                <a 
-                    href="https://amzn.to/4qjDBgD" 
-                    class="product-button" 
-                    target="_blank"
-                >
-                    Saber mais sobre o ebook
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-
-  
-
-  
-  
-
-</body>
-
-
-
-
-
-    
-    
-    
 </html>
