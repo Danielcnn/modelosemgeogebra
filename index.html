@@ -55,12 +55,34 @@
         ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
         .math-grid-bg {
-            background-image: radial-gradient(rgba(0, 120, 215, 0.12) 1px, transparent 1px);
-            background-size: 24px 24px;
+            background-color: #f8fafc;
+            background-image:
+                /* Círculos e curvas geométricas em SVG */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Ccircle cx='700' cy='310' r='165' stroke='%2394a3b8' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='320' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='510' stroke='%2394a3b8' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='180' r='360' stroke='%2394a3b8' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cline x1='0' y1='310' x2='1440' y2='310' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1'/%3E%3Cline x1='700' y1='0' x2='700' y2='600' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1'/%3E%3Cline x1='240' y1='600' x2='680' y2='0' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E"),
+                /* Malha quadriculada fina */
+                linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+                /* Gradiente suave azul/cinza do fundo */
+                radial-gradient(circle at 80% 25%, rgba(224, 242, 254, 0.65), transparent 55%),
+                linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            background-size: cover, 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+            background-position: center, center, center, center, center;
+            background-repeat: no-repeat, repeat, repeat, no-repeat, no-repeat;
         }
         .dark .math-grid-bg {
-            background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
-            background-size: 24px 24px;
+            background-color: #0f172a;
+            background-image:
+                /* Círculos e curvas geométricas em SVG (modo escuro) */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Ccircle cx='700' cy='310' r='165' stroke='%2338bdf8' stroke-opacity='0.18' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='320' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='510' stroke='%2338bdf8' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='180' r='360' stroke='%2338bdf8' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Cline x1='0' y1='310' x2='1440' y2='310' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='700' y1='0' x2='700' y2='600' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='240' y1='600' x2='680' y2='0' stroke='%2338bdf8' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E"),
+                /* Malha quadriculada fina */
+                linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                /* Gradiente suave escuro */
+                radial-gradient(circle at 80% 25%, rgba(14, 165, 233, 0.12), transparent 55%),
+                linear-gradient(135deg, #0f172a 0%, #020617 100%);
+            background-size: cover, 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+            background-position: center, center, center, center, center;
+            background-repeat: no-repeat, repeat, repeat, no-repeat, no-repeat;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
@@ -194,8 +216,15 @@
     <header class="sticky top-0 z-40 w-full border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-sm">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
             <a href="#" class="flex items-center gap-3 group shrink-0">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm group-hover:border-geogebra-500 transition-colors">
-                    <img src="menu2.jpg" alt="Logo Matemática Dinâmica" class="h-full w-full object-cover" onerror="handleOriginalImageError(this, 'menu2.jpg')">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm group-hover:border-geogebra-500 transition-colors p-1.5">
+                    <svg viewBox="0 0 100 100" class="h-full w-full" aria-label="Símbolo do GeoGebra" role="img">
+                        <ellipse cx="50" cy="52" rx="34" ry="30" transform="rotate(-22 50 52)" fill="none" stroke="#666666" stroke-width="5" class="dark:stroke-slate-300"/>
+                        <circle cx="51" cy="21" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                        <circle cx="80" cy="40" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                        <circle cx="71" cy="75" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                        <circle cx="31" cy="77" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                        <circle cx="19" cy="44" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                    </svg>
                 </div>
                 <div>
                     <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
@@ -640,7 +669,16 @@
     <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2.5">
-                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-geogebra-500 text-white font-bold">∑</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1">
+                    <svg viewBox="0 0 100 100" class="h-full w-full" aria-hidden="true">
+                        <ellipse cx="50" cy="52" rx="34" ry="30" transform="rotate(-22 50 52)" fill="none" stroke="#666666" stroke-width="6" class="dark:stroke-slate-300"/>
+                        <circle cx="51" cy="21" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                        <circle cx="80" cy="40" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                        <circle cx="71" cy="75" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                        <circle cx="31" cy="77" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                        <circle cx="19" cy="44" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
+                    </svg>
+                </span>
                 <span class="font-bold text-slate-800 dark:text-white">Matemática Dinâmica &bull; GeoGebra</span>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-5">
