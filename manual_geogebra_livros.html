@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual do GeoGebra — Construção de Exercícios Passo a Passo</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #16a34a;
+      --border: #e5e7eb;
+      --surface: #f8fafc;
+      --code-bg: #f1f5f9;
+      --cover-bg: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f3f4f6;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 24px auto;
+      background: var(--bg);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    /* Capa */
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 72px 48px;
+      text-align: center;
+      position: relative;
+    }
+
+    .cover .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-size: 2.6rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .cover .subtitle {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .cover .author {
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-block;
+      min-width: 240px;
+    }
+
+    /* Barra de Engajamento (Likes e Visualizações) */
+    .engagement-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 48px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .views-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .like-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .like-btn.liked {
+      color: #be123c;
+      background: #fff1f2;
+      border-color: #fda4af;
+    }
+
+    .like-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      transition: transform 0.2s ease;
+    }
+
+    .like-btn.liked svg {
+      transform: scale(1.15);
+    }
+
+    .content {
+      padding: 48px;
+    }
+
+    /* Sumário */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 24px 28px;
+      border-radius: 4px;
+      margin-bottom: 40px;
+    }
+
+    .toc h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      border: none;
+      padding: 0;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 24px;
+    }
+
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .toc a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Capítulos */
+    section.chapter {
+      margin-bottom: 44px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.chapter:last-of-type {
+      border-bottom: none;
+    }
+
+    .chapter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      color: #0f172a;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    p {
+      text-align: justify;
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      background: var(--code-bg);
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.92em;
+    }
+
+    .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      margin: 18px 0;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout strong {
+      color: var(--primary-dark);
+    }
+
+    /* Quadros didáticos / mockups */
+    figure.diagram {
+      margin: 22px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 18px;
+      text-align: center;
+    }
+
+    figure.diagram figcaption {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      text-align: center;
+    }
+
+    .ggb-mock {
+      max-width: 520px;
+      margin: 0 auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      text-align: left;
+      font-family: Arial, sans-serif;
+    }
+
+    .ggb-titlebar {
+      background: #f1f5f9;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ggb-body {
+      padding: 16px;
+    }
+
+    .ggb-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .ggb-input {
+      display: inline-block;
+      min-width: 110px;
+      padding: 5px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: #ffffff;
+      font-family: "Times New Roman", serif;
+      font-size: 1rem;
+    }
+
+    .ggb-input.yellow {
+      background: #fef08a;
+      border-color: #ca8a04;
+    }
+
+    .ggb-input.green {
+      background: #bef264;
+      border-color: #65a30d;
+      min-width: 54px;
+    }
+
+    .ggb-input.pink {
+      background: #fecdd3;
+      border-color: #e11d48;
+      min-width: 54px;
+    }
+
+    .ggb-dialog {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .ggb-dialog h4 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .ggb-field {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .ggb-field span {
+      display: block;
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .check-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      color: #16a34a;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-left: 6px;
+    }
+
+    /* Tabela resumo */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .cover {
+        padding: 48px 20px;
+      }
+      .cover h1 {
+        font-size: 1.9rem;
+      }
+      .engagement-bar {
+        padding: 14px 20px;
+      }
+      .content {
+        padding: 24px 18px;
+      }
+      .container {
+        margin: 0;
+        border-radius: 0;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .container {
+        box-shadow: none;
+        margin: 0;
+        max-width: 100%;
+      }
+      .cover {
+        page-break-after: always;
+      }
+      .engagement-bar {
+        display: none;
+      }
+      figure.diagram {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- CAPA -->
+    <header class="cover">
+      <div class="badge">Edição Didática • GeoGebra Classic</div>
+      <h1>Manual do GeoGebra</h1>
+      <p class="subtitle">Construção de Exercícios Interativos Passo a Passo: Criação de um Quiz de Avaliação de Funções</p>
+      <div class="author">
+        <strong>Daniel Alves de Brito</strong><br>
+        Matemática Dinâmica
+      </div>
+    </header>
+
+    <!-- BARRA DE LIKES E VISUALIZAÇÕES -->
+    <div class="engagement-bar" aria-label="Interações da página">
+      <div class="views-info" title="Total de visualizações">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span id="views-count">142</span> visualizações
+      </div>
+
+      <button type="button" id="like-btn" class="like-btn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span id="like-label">Curtir</span>
+        <span id="likes-count">28</span>
+      </button>
+    </div>
+
+    <main class="content">
+      <!-- SUMÁRIO -->
+      <nav class="toc" aria-label="Sumário">
+        <h2>Sumário</h2>
+        <ol>
+          <li><a href="#cap1">1. Objetivo do Projeto</a></li>
+          <li><a href="#cap2">2. Criando a Função na Caixa de Entrada</a></li>
+          <li><a href="#cap3">3. Campo de Entrada Vinculado à Função</a></li>
+          <li><a href="#cap4">4. Criando o Controle Deslizante e o Cálculo de f(a)</a></li>
+          <li><a href="#cap5">5. Vinculando o Ponto a um Campo de Entrada</a></li>
+          <li><a href="#cap6">6. Variáveis de Controle e Campo de Resposta</a></li>
+          <li><a href="#cap7">7. Verificação Automática com Imagem Condicional</a></li>
+          <li><a href="#cap8">8. Ocultando o Controle e Acabamento Final</a></li>
+          <li><a href="#apendice">Apêndice: Quadro-Resumo de Comandos e Objetos</a></li>
+        </ol>
+      </nav>
+
+      <!-- CAPÍTULO 1 -->
+      <section class="chapter" id="cap1">
+        <span class="chapter-label">Capítulo 1</span>
+        <h2>Objetivo do Projeto</h2>
+        <p>Nosso objetivo é construir um <strong>quiz interativo no GeoGebra Classic</strong> no qual o estudante deve calcular o valor numérico de uma função em um determinado ponto. Quando a resposta digitada estiver correta, o aplicativo exibirá automaticamente um sinal de verificação ao lado do campo de resposta.</p>
+        <p>No exemplo modelo, dada a função quadrática <code>f(x) = -4x² - 2x + 1</code>, pede-se o valor de <code>f(1)</code>. Ao inserir <code>-5</code>, a verificação confirma o acerto e o ponto <code>(1, -5)</code> é destacado sobre o gráfico.</p>
+
+        <figure class="diagram">
+          <div class="ggb-mock">
+            <div class="ggb-titlebar">
+              <span>GeoGebra Classic — Modelo do Quiz</span>
+              <span>f(1) = -5</span>
+            </div>
+            <div class="ggb-body">
+              <div class="ggb-row"><strong>f(x) =</strong> <span class="ggb-input yellow">-4x² - 2x + 1</span></div>
+              <div class="ggb-row"><strong>x =</strong> <span class="ggb-input green">1</span></div>
+              <div class="ggb-row"><strong>f(x) =</strong> <span class="ggb-input pink">-5</span> <span class="check-badge">✓</span></div>
+            </div>
+          </div>
+          <figcaption>Figura 1 — Modelo de apresentação final do quiz, com destaque para os campos de função, ponto e resposta com verificação.</figcaption>
+        </figure>
+      </section>
+
+      <!-- CAPÍTULO 2 -->
+      <section class="chapter" id="cap2">
+        <span class="chapter-label">Capítulo 2</span>
+        <h2>Criando a Função na Caixa de Entrada</h2>
+        <p>O primeiro passo prático consiste em definir, na <strong>Caixa de Entrada</strong> do GeoGebra Classic, uma função qualquer — de preferência uma função quadrática, para tornar a visualização gráfica mais rica e intuitiva para o aluno.</p>
+        <p>No exemplo da construção, digitamos:</p>
+        <div class="callout">
+          <strong>Comando na Caixa de Entrada:</strong> <code>f(x) = 4x^2 - 2x + 1</code>
+        </div>
+        <p>Assim que pressionar <em>Enter</em>, o GeoGebra exibirá a parábola correspondente na janela de visualização gráfica.</p>
+      </section>
+
+      <!-- CAPÍTULO 3 -->
+      <section class="chapter" id="cap3">
+        <span class="chapter-label">Capítulo 3</span>
+        <h2>Campo de Entrada Vinculado à Função</h2>
+        <p>Em seguida, selecione a ferramenta <strong>Campo de Entrada</strong> (ícone <code>a=1</code> na barra de ferramentas) e clique em uma área livre da janela de visualização para posicioná-lo.</p>
+        <p>Na janela de configuração que se abrir, preencha a legenda como <code>f(x) =</code> e vincule o objeto à função criada (<code>f(x) = 4x² - 2x + 1</code>). Esse vínculo é essencial porque permite alterar a função facilmente no futuro sem precisar reconstruir todo o exercício.</p>
+
+        <figure class="diagram">
+          <div class="ggb-dialog">
+            <h4>Campo de Entrada</h4>
+            <div class="ggb-field"><span>Legenda</span>f(x) =</div>
+            <div class="ggb-field"><span>Objeto Vinculado</span>f(x) = 4x² - 2x + 1 ▾</div>
+          </div>
+          <figcaption>Figura 2 — Configuração do Campo de Entrada vinculado à função quadrática f(x).</figcaption>
+        </figure>
+      </section>
+
+      <!-- CAPÍTULO 4 -->
+      <section class="chapter" id="cap4">
+        <span class="chapter-label">Capítulo 4</span>
+        <h2>Criando o Controle Deslizante e o Cálculo de f(a)</h2>
+        <p>Agora crie um <strong>Controle Deslizante</strong> (ícone <code>a=2</code>) com o tipo <strong>Número</strong>, nome <code>a</code>, e intervalo definido entre <code>min = -5</code> e <code>max = 5</code>.</p>
+        <p>Em seguida, digite <code>f(a)</code> na Caixa de Entrada. O GeoGebra criará automaticamente a variável <code>b = f(a)</code>, que armazena o valor exato da função no ponto definido por <code>a</code>. Por exemplo, quando <code>a = 5</code>, obtemos <code>b = f(5) = 91</code>; quando <code>a = 2</code>, temos <code>b = 13</code>.</p>
+
+        <figure class="diagram">
+          <div class="ggb-dialog">
+            <h4>Controle Deslizante</h4>
+            <div class="ggb-field"><span>Nome / Tipo</span>a (Número)</div>
+            <div class="ggb-field"><span>Intervalo</span>min: -5 &nbsp;|&nbsp; max: 5</div>
+          </div>
+          <figcaption>Figura 3 — Parâmetros do controle deslizante <code>a</code> que servirá como abscissa do ponto avaliado.</figcaption>
+        </figure>
+      </section>
+
+      <!-- CAPÍTULO 5 -->
+      <section class="chapter" id="cap5">
+        <span class="chapter-label">Capítulo 5</span>
+        <h2>Vinculando o Ponto a um Campo de Entrada</h2>
+        <p>Para que o aluno (ou o professor) possa digitar diretamente o valor do ponto em vez de arrastar o controle deslizante, crie um novo <strong>Campo de Entrada</strong> com legenda <code>n =</code> e vincule-o ao controle deslizante <code>a</code>.</p>
+        <p>Observe que o valor exibido no controle deslizante é sempre idêntico ao da caixa <code>n =</code>. Mais adiante, vamos ocultar o controle deslizante para deixar a interface mais limpa durante a apresentação do exercício.</p>
+
+        <figure class="diagram">
+          <div class="ggb-dialog">
+            <h4>Campo de Entrada</h4>
+            <div class="ggb-field"><span>Legenda</span>n =</div>
+            <div class="ggb-field"><span>Objeto Vinculado</span>a ▾</div>
+          </div>
+          <figcaption>Figura 4 — Segundo Campo de Entrada vinculado diretamente ao controle deslizante <code>a</code>.</figcaption>
+        </figure>
+      </section>
+
+      <!-- CAPÍTULO 6 -->
+      <section class="chapter" id="cap6">
+        <span class="chapter-label">Capítulo 6</span>
+        <h2>Variáveis de Controle e Campo de Resposta</h2>
+        <p>Na Caixa de Entrada, crie duas variáveis auxiliares que fazem parte da lógica de correção do quiz:</p>
+        <div class="callout">
+          <strong>Variáveis auxiliares:</strong><br>
+          <code>v = true</code> (variável booleana de ativação da verificação)<br>
+          <code>resp1 = 1</code> (armazena a resposta digitada pelo estudante)
+        </div>
+        <p>Em seguida, crie um terceiro <strong>Campo de Entrada</strong> com a legenda <code>f(n) =</code> e vincule-o ao objeto <code>resp1</code>. É nesse campo que o aluno digitará o resultado do cálculo.</p>
+
+        <figure class="diagram">
+          <div class="ggb-dialog">
+            <h4>Campo de Entrada</h4>
+            <div class="ggb-field"><span>Legenda</span>f(n) =</div>
+            <div class="ggb-field"><span>Objeto Vinculado</span>resp1 = 1 ▾</div>
+          </div>
+          <figcaption>Figura 5 — Campo de resposta vinculado à variável <code>resp1</code>.</figcaption>
+        </figure>
+      </section>
+
+      <!-- CAPÍTULO 7 -->
+      <section class="chapter" id="cap7">
+        <span class="chapter-label">Capítulo 7</span>
+        <h2>Verificação Automática com Imagem Condicional</h2>
+        <p>Insira na tela uma imagem de confirmação (por exemplo, um ícone de <em>check</em> verde) e posicione-a ao lado do campo de resposta <code>f(n) =</code>. Clique com o botão direito sobre a imagem, acesse <strong>Configurações</strong> e vá até a aba <strong>Avançado</strong>.</p>
+        <p>No campo <strong>Condição para Exibir Objeto(s)</strong>, digite a expressão lógica:</p>
+        <div class="callout">
+          <code>v ∧ abs(resp1 - b) &lt;= 0.01</code>
+        </div>
+        <p>Essa condição garante que a imagem só aparecerá quando a verificação estiver ativa (<code>v = true</code>) e a diferença absoluta entre a resposta digitada (<code>resp1</code>) e o valor correto (<code>b</code>) for menor ou igual a <code>0.01</code> — evitando problemas com arredondamentos decimais.</p>
+      </section>
+
+      <!-- CAPÍTULO 8 -->
+      <section class="chapter" id="cap8">
+        <span class="chapter-label">Capítulo 8</span>
+        <h2>Ocultando o Controle e Acabamento Final</h2>
+        <p>Para finalizar a parte funcional, clique com o botão direito sobre o controle deslizante <code>a</code> e desmarque a opção <strong>Exibir Objeto</strong>. Mesmo oculto, ele mantém toda a sua funcionalidade e continua vinculado ao campo de entrada.</p>
+        <p>Após alguns ajustes visuais de cores, rótulos e enquadramento do gráfico (como colorir as caixas de entrada de amarelo, verde e rosa), o exercício ficará pronto para uso em sala de aula ou compartilhamento on-line.</p>
+
+        <figure class="diagram">
+          <div class="ggb-mock">
+            <div class="ggb-titlebar">
+              <span>Valor do ponto de uma função — Resultado Final</span>
+              <span>f(2) = 13</span>
+            </div>
+            <div class="ggb-body">
+              <div class="ggb-row"><strong>f(x) =</strong> <span class="ggb-input yellow">4x² - 2x + 1</span></div>
+              <div class="ggb-row"><strong>x =</strong> <span class="ggb-input green">2</span></div>
+              <div class="ggb-row"><strong>f(x) =</strong> <span class="ggb-input pink">13</span> <span class="check-badge">✓</span></div>
+            </div>
+          </div>
+          <figcaption>Figura 6 — Apresentação final do exercício após ocultar o controle deslizante e aplicar a estilização visual.</figcaption>
+        </figure>
+      </section>
+
+      <!-- APÊNDICE -->
+      <section class="chapter" id="apendice">
+        <span class="chapter-label">Apêndice</span>
+        <h2>Quadro-Resumo de Comandos e Objetos</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Objeto / Comando</th>
+              <th>Tipo</th>
+              <th>Função no Quiz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>f(x) = 4x^2 - 2x + 1</code></td>
+              <td>Função</td>
+              <td>Define a lei de formação exibida no gráfico e vinculada ao primeiro campo.</td>
+            </tr>
+            <tr>
+              <td><code>a</code></td>
+              <td>Controle Deslizante</td>
+              <td>Armazena a abscissa (ponto) no intervalo de -5 a 5; ocultado ao final.</td>
+            </tr>
+            <tr>
+              <td><code>b = f(a)</code></td>
+              <td>Número</td>
+              <td>Calcula automaticamente o gabarito (valor real da função em <code>a</code>).</td>
+            </tr>
+            <tr>
+              <td><code>v = true</code></td>
+              <td>Booleano</td>
+              <td>Habilita a exibição da verificação automática.</td>
+            </tr>
+            <tr>
+              <td><code>resp1 = 1</code></td>
+              <td>Número</td>
+              <td>Recebe a resposta digitada pelo estudante no campo <code>f(n) =</code>.</td>
+            </tr>
+            <tr>
+              <td><code>v ∧ abs(resp1 - b) &lt;= 0.01</code></td>
+              <td>Condição Lógica</td>
+              <td>Exibe o ícone de acerto apenas quando a resposta coincide com <code>b</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      Manual do GeoGebra — Construção de Exercícios Passo a Passo • Edição em HTML
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        views: 'manual_geogebra_views',
+        likes: 'manual_geogebra_likes',
+        liked: 'manual_geogebra_user_liked'
+      };
+
+      const viewsEl = document.getElementById('views-count');
+      const likeBtn = document.getElementById('like-btn');
+      const likeLabel = document.getElementById('like-label');
+      const likesEl = document.getElementById('likes-count');
+
+      // Valores iniciais aproximados
+      let views = parseInt(localStorage.getItem(STORAGE_KEYS.views), 10);
+      if (isNaN(views)) views = 141;
+      views += 1;
+      localStorage.setItem(STORAGE_KEYS.views, views);
+      viewsEl.textContent = views.toLocaleString('pt-BR');
+
+      let likes = parseInt(localStorage.getItem(STORAGE_KEYS.likes), 10);
+      if (isNaN(likes)) likes = 28;
+      let isLiked = localStorage.getItem(STORAGE_KEYS.liked) === 'true';
+
+      function renderLikeState() {
+        likesEl.textContent = likes.toLocaleString('pt-BR');
+        likeBtn.classList.toggle('liked', isLiked);
+        likeBtn.setAttribute('aria-pressed', String(isLiked));
+        likeLabel.textContent = isLiked ? 'Curtido' : 'Curtir';
+      }
+
+      likeBtn.addEventListener('click', function () {
+        isLiked = !isLiked;
+        likes += isLiked ? 1 : -1;
+        localStorage.setItem(STORAGE_KEYS.likes, likes);
+        localStorage.setItem(STORAGE_KEYS.liked, String(isLiked));
+        renderLikeState();
+      });
+
+      renderLikeState();
+    })();
+  </script>
+</body>
+</html>
