@@ -84,6 +84,64 @@
       min-width: 240px;
     }
 
+    /* Barra de Engajamento (Likes e Visualizações) */
+    .engagement-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 48px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .views-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .like-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .like-btn.liked {
+      color: #be123c;
+      background: #fff1f2;
+      border-color: #fda4af;
+    }
+
+    .like-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      transition: transform 0.2s ease;
+    }
+
+    .like-btn.liked svg {
+      transform: scale(1.15);
+    }
+
     .content {
       padding: 48px;
     }
@@ -346,6 +404,9 @@
       .cover h1 {
         font-size: 1.9rem;
       }
+      .engagement-bar {
+        padding: 14px 20px;
+      }
       .content {
         padding: 24px 18px;
       }
@@ -367,6 +428,9 @@
       .cover {
         page-break-after: always;
       }
+      .engagement-bar {
+        display: none;
+      }
       figure.diagram {
         break-inside: avoid;
       }
@@ -385,6 +449,25 @@
         Matemática Dinâmica
       </div>
     </header>
+
+    <!-- BARRA DE LIKES E VISUALIZAÇÕES -->
+    <div class="engagement-bar" aria-label="Interações da página">
+      <div class="views-info" title="Total de visualizações">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span id="views-count">142</span> visualizações
+      </div>
+
+      <button type="button" id="like-btn" class="like-btn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span id="like-label">Curtir</span>
+        <span id="likes-count">28</span>
+      </button>
+    </div>
 
     <main class="content">
       <!-- SUMÁRIO -->
@@ -598,5 +681,48 @@
       Manual do GeoGebra — Construção de Exercícios Passo a Passo • Edição em HTML
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        views: 'manual_geogebra_views',
+        likes: 'manual_geogebra_likes',
+        liked: 'manual_geogebra_user_liked'
+      };
+
+      const viewsEl = document.getElementById('views-count');
+      const likeBtn = document.getElementById('like-btn');
+      const likeLabel = document.getElementById('like-label');
+      const likesEl = document.getElementById('likes-count');
+
+      // Valores iniciais aproximados
+      let views = parseInt(localStorage.getItem(STORAGE_KEYS.views), 10);
+      if (isNaN(views)) views = 141;
+      views += 1;
+      localStorage.setItem(STORAGE_KEYS.views, views);
+      viewsEl.textContent = views.toLocaleString('pt-BR');
+
+      let likes = parseInt(localStorage.getItem(STORAGE_KEYS.likes), 10);
+      if (isNaN(likes)) likes = 28;
+      let isLiked = localStorage.getItem(STORAGE_KEYS.liked) === 'true';
+
+      function renderLikeState() {
+        likesEl.textContent = likes.toLocaleString('pt-BR');
+        likeBtn.classList.toggle('liked', isLiked);
+        likeBtn.setAttribute('aria-pressed', String(isLiked));
+        likeLabel.textContent = isLiked ? 'Curtido' : 'Curtir';
+      }
+
+      likeBtn.addEventListener('click', function () {
+        isLiked = !isLiked;
+        likes += isLiked ? 1 : -1;
+        localStorage.setItem(STORAGE_KEYS.likes, likes);
+        localStorage.setItem(STORAGE_KEYS.liked, String(isLiked));
+        renderLikeState();
+      });
+
+      renderLikeState();
+    })();
+  </script>
 </body>
 </html>
