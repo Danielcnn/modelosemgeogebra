@@ -57,12 +57,9 @@
         .math-grid-bg {
             background-color: #f8fafc;
             background-image:
-                /* Círculos e curvas geométricas em SVG */
                 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Ccircle cx='700' cy='310' r='165' stroke='%2394a3b8' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='320' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='510' stroke='%2394a3b8' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='180' r='360' stroke='%2394a3b8' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cline x1='0' y1='310' x2='1440' y2='310' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1'/%3E%3Cline x1='700' y1='0' x2='700' y2='600' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1'/%3E%3Cline x1='240' y1='600' x2='680' y2='0' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E"),
-                /* Malha quadriculada fina */
                 linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-                /* Gradiente suave azul/cinza do fundo */
                 radial-gradient(circle at 80% 25%, rgba(224, 242, 254, 0.65), transparent 55%),
                 linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
             background-size: cover, 48px 48px, 48px 48px, 100% 100%, 100% 100%;
@@ -72,12 +69,9 @@
         .dark .math-grid-bg {
             background-color: #0f172a;
             background-image:
-                /* Círculos e curvas geométricas em SVG (modo escuro) */
                 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Ccircle cx='700' cy='310' r='165' stroke='%2338bdf8' stroke-opacity='0.18' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='320' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='510' stroke='%2338bdf8' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='180' r='360' stroke='%2338bdf8' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Cline x1='0' y1='310' x2='1440' y2='310' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='700' y1='0' x2='700' y2='600' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='240' y1='600' x2='680' y2='0' stroke='%2338bdf8' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E"),
-                /* Malha quadriculada fina */
                 linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-                /* Gradiente suave escuro */
                 radial-gradient(circle at 80% 25%, rgba(14, 165, 233, 0.12), transparent 55%),
                 linear-gradient(135deg, #0f172a 0%, #020617 100%);
             background-size: cover, 48px 48px, 48px 48px, 100% 100%, 100% 100%;
@@ -266,6 +260,7 @@
             <a href="#galeria-applets" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Modelos em GeoGebra</a>
             <a href="#laboratorio-ggb" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 text-geogebra-600 dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800">GeoGebra Classic Online</a>
             <a href="#indice-licoes" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Lições e Quizzes</a>
+            <a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 bg-amber-500 text-slate-950 hover:bg-amber-600 transition-colors">Projeto Geogebra 2027 ↗</a>
             <a href="https://danielcnn.github.io/modelosemgeogebra/vestibular.html" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 bg-purple-600 text-white hover:bg-purple-700 transition-colors">Vestibular ↗</a>
             <a href="#sigma-os" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Sigma OS (Linux)</a>
             <a href="#livros-amazon" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Livros e eBooks</a>
@@ -298,6 +293,10 @@
                         </a>
                         <a href="#laboratorio-ggb" class="inline-flex items-center gap-2 rounded-xl border border-geogebra-500/40 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 px-5 py-3 text-sm font-bold text-geogebra-600 dark:text-emerald-400 transition-all">
                             Abrir GeoGebra Classic
+                        </a>
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-5 py-3 text-sm font-bold text-slate-950 shadow-md shadow-amber-500/20 transition-all">
+                            <span>Projeto Geogebra 2027</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         </a>
                         <a href="https://danielcnn.github.io/modelosemgeogebra/vestibular.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-purple-600 hover:bg-purple-700 px-5 py-3 text-sm font-bold text-white shadow-md shadow-purple-600/20 transition-all">
                             <span>Vestibular</span>
@@ -415,7 +414,6 @@
                 </div>
             </div>
 
-            <!-- Contêiner onde o GeoGebra Classic será montado apenas ao clicar -->
             <div id="ggb-classic-wrapper" class="hidden mt-5 pt-5 border-t border-slate-200 dark:border-slate-800">
                 <div id="ggb-loading" class="py-12 text-center text-sm font-semibold text-slate-500 dark:text-slate-400">
                     Carregando GeoGebra Classic...
@@ -548,7 +546,6 @@
                         <button class="tt-nav-btn tt-next bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white shadow-md hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" aria-label="Próximo" onclick="moveSlide(1)">&#10095;</button>
 
                         <div class="tt-carousel bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-lg" id="ttCarousel">
-                            <!-- PRODUTO 1: APOSTILAS PARA ENEM -->
                             <div class="tt-card">
                                 <div class="tt-card-img-wrap bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
                                     <img src="enem2027.jpg" alt="Apostilas para Enem 2016 a 2025" onerror="handleOriginalImageError(this, 'enem2027.jpg')">
@@ -568,7 +565,6 @@
                                 </a>
                             </div>
 
-                            <!-- PRODUTO 2: PROJETOR DE VÍDEO -->
                             <div class="tt-card">
                                 <div class="tt-card-img-wrap bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
                                     <img src="projetor.jpg" alt="Projetor de Vídeo 4K HD HY300 Magcubic" onerror="handleOriginalImageError(this, 'projetor.jpg')">
@@ -618,6 +614,7 @@
                     <div>
                         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Aulas &amp; Materiais</h3>
                         <ul class="space-y-2">
+                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:underline font-medium">Projeto Geogebra 2027</a></li>
                             <li><a href="https://danielcnn.github.io/modelosemgeogebra/indicelicoes.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-sky-400 hover:underline font-medium">Índice de Lições (Quizzes)</a></li>
                             <li><a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Novos Modelos 2027</a></li>
                             <li><a href="#laboratorio-ggb" class="text-geogebra-600 dark:text-emerald-400 hover:underline font-medium">GeoGebra Classic Online</a></li>
@@ -734,7 +731,7 @@
                 card.innerHTML = `
                     <div>
                         <div class="relative h-56 w-full bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 p-2.5 flex items-center justify-center overflow-hidden">
-                            <img src="${applet.img}" alt="${applet.title}" class="max-h-full max-w-full w-auto h-auto rounded-lg border border-brand-500/30 object-contain cursor-zoom-in" onclick="abrirLightbox('${applet.img}', '${applet.title.replace(/'/g, "\\'")}', '${applet.category}', '${applet.description.replace(/'/g, "\\'")}', '${applet.url}')" onerror="handleOriginalImageError(this, '${applet.img}')">
+                            <img src="${applet.img}" alt="${applet.title}" class="max-h-full max-w-full w-auto h-auto rounded-lg border border-brand-500/30 object-contain cursor-zoom-in" onclick="abrirLightbox('${applet.img}', '${applet.title.replace(/'/g, "\'")}', '${applet.category}', '${applet.description.replace(/'/g, "\'")}', '${applet.url}')" onerror="handleOriginalImageError(this, '${applet.img}')">
                             <span class="pointer-events-none absolute top-3 left-3 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-[11px] font-bold text-brand-500 shadow-sm">${applet.category}</span>
                         </div>
                         <div class="p-5">
@@ -790,7 +787,6 @@
             renderApplets();
         }
 
-        // GeoGebra Classic sob demanda
         let ggbLoaded = false;
         function toggleGeoGebraClassic() {
             const wrapper = document.getElementById('ggb-classic-wrapper');
@@ -873,7 +869,6 @@
         function toggleMobileMenu() { mobileMenu.classList.toggle('hidden'); }
         mobileMenuBtn.addEventListener('click', toggleMobileMenu);
 
-        // Carrossel TikTok Shop
         const ttCarousel = document.getElementById('ttCarousel');
         const ttCards = ttCarousel ? ttCarousel.querySelectorAll('.tt-card') : [];
         const ttDotsContainer = document.getElementById('ttDots');
