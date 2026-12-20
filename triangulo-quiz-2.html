@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Applet GeoGebra (cwm4xrdt) — Exploração Interativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -15,7 +29,11 @@
       min-height: 100vh;
       background-color: #f8fafc;
       color: #0f172a;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    code, pre {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .page-shell {
@@ -28,8 +46,7 @@
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding-left: 16px;
-      padding-right: 16px;
+      padding: 0 16px;
     }
 
     /* Cabeçalho */
@@ -41,9 +58,14 @@
       z-index: 30;
     }
 
+    .top-accent {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6, #3b82f6);
+    }
+
     .header-inner {
-      padding-top: 12px;
-      padding-bottom: 12px;
+      padding: 12px 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -88,7 +110,7 @@
     }
 
     .id-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 12px;
       padding: 2px 8px;
       border-radius: 6px;
@@ -103,7 +125,7 @@
       color: #64748b;
     }
 
-    /* Botões sociais lado a lado (sem rótulo) */
+    /* Botões sociais lado a lado */
     .social-row {
       display: flex;
       flex-direction: row;
@@ -121,8 +143,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       text-decoration: none;
       transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
@@ -160,8 +182,7 @@
     /* Conteúdo principal */
     .main-content {
       flex: 1 0 auto;
-      padding-top: 20px;
-      padding-bottom: 24px;
+      padding: 20px 0 32px;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -174,6 +195,7 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
+    /* Barra de controles */
     .controls-bar {
       padding: 12px 16px;
       display: flex;
@@ -246,11 +268,6 @@
 
     .btn-outline-indigo:hover {
       background-color: #e0e7ff;
-    }
-
-    .btn-save {
-      background-color: #d97706;
-      color: #ffffff;
     }
 
     .btn-download {
@@ -335,19 +352,7 @@
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    @media (max-width: 768px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-      .ggb-stage {
-        height: 560px;
-      }
-      .ggb-stage.tall {
-        height: 700px;
-      }
+      gap: 16px;
     }
 
     .note-box {
@@ -378,37 +383,13 @@
       background-color: #eef2ff;
     }
 
-    /* Rodapé */
-    .site-footer {
-      background-color: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      margin-top: 16px;
-    }
-
-    .footer-inner {
-      padding-top: 18px;
-      padding-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .footer-text {
-      margin: 0;
-      font-size: 13px;
-      color: #64748b;
-    }
-
-    /* Segunda Página: Resolução Passo a Passo */
+    /* Seção: Resolução Passo a Passo */
     .resolution-wrapper {
       background: #0f172a;
       color: #f1f5f9;
       padding: 28px 20px;
       border-radius: 16px;
       line-height: 1.65;
-      margin-top: 8px;
     }
 
     .resolution-card {
@@ -421,10 +402,12 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
 
-    .resolution-card h1 {
+    .resolution-card h2.res-title {
       margin: 0 0 8px;
       font-size: 1.6rem;
       color: #38bdf8;
+      border: none;
+      padding: 0;
     }
 
     .resolution-card .subtitle {
@@ -433,9 +416,9 @@
       font-size: 0.98rem;
     }
 
-    .resolution-card h2 {
+    .resolution-card h3 {
       margin: 26px 0 10px;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       border-left: 4px solid #38bdf8;
       padding-left: 12px;
       color: #f1f5f9;
@@ -476,22 +459,382 @@
       color: #94a3b8;
       font-size: 0.92rem;
     }
-  </style>
-  <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+
+    /* Seção: Dica I (Botão Novo Exercício no GeoGebra) */
+    .tip-card {
+      overflow: hidden;
+    }
+
+    .tip-header {
+      padding: 24px 24px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .tip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+      color: #4338ca;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .tip-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .tip-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .tip-meta-bar {
+      padding: 14px 24px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tip-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .view-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .view-icon-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .like-btn:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #4338ca;
+    }
+
+    .like-btn.liked {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .like-btn.liked:hover {
+      background: #4338ca;
+      color: #ffffff;
+    }
+
+    .like-count-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .like-btn.liked .like-count-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .local-note {
+      margin: 0;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .tip-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tip-callout {
+      border-radius: 12px;
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .tip-callout-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #4f46e5;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tip-callout h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #312e81;
+    }
+
+    .tip-callout p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .code-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .dot-indigo { background: #6366f1; }
+    .dot-blue { background: #3b82f6; }
+
+    .tag-muted {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #eef2ff;
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+
+    .copy-btn.copied {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .code-window {
+      border-radius: 12px;
+      background: #0f172a;
+      color: #f1f5f9;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+    }
+
+    .code-window-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+
+    .win-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+    }
+
+    .code-window-bar span.bar-label {
+      margin-left: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .code-window pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .code-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4338ca;
+      background: #eef2ff;
+      border: 1px solid #e0e7ff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tip-warning {
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .tip-warning h4 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .tip-warning p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #92400e;
+    }
+
+    .tip-warning code {
+      background: #fef3c7;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: heartPop 0.35s ease-in-out;
+    }
+
+    /* Rodapé */
+    .site-footer {
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      padding: 18px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-text {
+      margin: 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
       }
-    };
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+      .ggb-stage {
+        height: 540px;
+      }
+      .ggb-stage.tall {
+        height: 680px;
+      }
+      .resolution-card {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="page-shell">
 
     <!-- Cabeçalho -->
     <header class="site-header">
+      <div class="top-accent"></div>
       <div class="container header-inner">
         <div class="brand-group">
           <div class="brand-badge">G</div>
@@ -508,42 +851,18 @@
           </div>
         </div>
 
-        <!-- Botões Sociais Lado a Lado (Sem Rótulo) -->
         <div class="social-row" aria-label="Links externos">
-          <a
-            href="https://www.tiktok.com/@oprofessordematematica"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="TikTok"
-            title="TikTok"
-            class="social-btn social-tiktok"
-          >
+          <a href="https://www.tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" class="social-btn social-tiktok">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
             </svg>
           </a>
-
-          <a
-            href="https://t.me/tribute/app?startapp=s1dwo"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Telegram"
-            title="Telegram"
-            class="social-btn social-telegram"
-          >
+          <a href="https://t.me/tribute/app?startapp=s1dwo" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" class="social-btn social-telegram">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
             </svg>
           </a>
-
-          <a
-            href="https://link.amazon/B071dB5zD"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Amazon"
-            title="Amazon"
-            class="social-btn social-amazon"
-          >
+          <a href="https://link.amazon/B071dB5zD" target="_blank" rel="noopener noreferrer" aria-label="Amazon" title="Amazon" class="social-btn social-amazon">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M15.93 17.09c-.25.22-.61.24-.88.06-1.25-1.04-1.47-1.52-2.16-2.5-2.06 2.1-3.52 2.73-6.19 2.73-3.16 0-5.62-1.95-5.62-5.85 0-3.05 1.65-5.12 4-6.15 2.05-.9 4.91-1.06 7.1-1.31v-.49c0-.9.07-1.97-.46-2.75-.46-.7-1.34-.99-2.11-.99-1.43 0-2.71.73-3.02 2.26-.06.34-.31.67-.65.69l-3.64-.39c-.31-.07-.65-.32-.56-.79C5.19 1.65 8.15.6 10.82.6c1.37 0 3.16.36 4.24 1.4 1.37 1.28 1.24 2.99 1.24 4.85v4.39c0 1.32.55 1.9 1.06 2.61.18.25.22.55-.01.73l-1.42 1.91zm-3.23-5.2v-.76c-2.66 0-5.38.55-5.38 3.47 0 1.48.75 2.48 2.04 2.48.94 0 1.78-.59 2.31-1.54.64-1.15 1.03-2.3 1.03-3.65zM21.84 18.88c-2.64 1.95-6.47 2.99-9.78 2.99-4.63 0-8.8-1.71-11.95-4.56-.25-.22-.03-.53.27-.35 3.4 1.98 7.6 3.17 11.94 3.17 2.93 0 6.15-.61 9.11-1.86.45-.19.82.29.41.61zM22.95 17.61c-.34-.43-2.23-.2-3.08-.1-.26.03-.3-.19-.07-.36 1.51-1.06 3.99-.76 4.28-.4.29.36-.08 2.84-1.49 4.02-.22.18-.43.08-.33-.16.32-.8 1.03-2.6.69-3.03z"/>
             </svg>
@@ -584,12 +903,7 @@
           <button id="btn-fullscreen" type="button" onclick="toggleStageFullscreen()" class="btn btn-ghost">
             Tela Cheia
           </button>
-          <a
-            href="https://www.geogebra.org/m/cwm4xrdt"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline-indigo"
-          >
+          <a href="https://www.geogebra.org/m/cwm4xrdt" target="_blank" rel="noopener noreferrer" class="btn btn-outline-indigo">
             Abrir no GeoGebra
           </a>
         </div>
@@ -609,42 +923,19 @@
         </div>
       </section>
 
-      <!-- Botões Sociais Lado a Lado (Sem Rótulo) -->
+      <!-- Links Sociais Centralizados -->
       <section class="social-row centered" aria-label="Redes e links">
-        <a
-          href="https://www.tiktok.com/@oprofessordematematica"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="TikTok"
-          title="TikTok"
-          class="social-btn social-tiktok"
-        >
+        <a href="https://www.tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" class="social-btn social-tiktok">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
           </svg>
         </a>
-
-        <a
-          href="https://t.me/tribute/app?startapp=s1dwo"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Telegram"
-          title="Telegram"
-          class="social-btn social-telegram"
-        >
+        <a href="https://t.me/tribute/app?startapp=s1dwo" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" class="social-btn social-telegram">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
           </svg>
         </a>
-
-        <a
-          href="https://link.amazon/B071dB5zD"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Amazon"
-          title="Amazon"
-          class="social-btn social-amazon"
-        >
+        <a href="https://link.amazon/B071dB5zD" target="_blank" rel="noopener noreferrer" aria-label="Amazon" title="Amazon" class="social-btn social-amazon">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M15.93 17.09c-.25.22-.61.24-.88.06-1.25-1.04-1.47-1.52-2.16-2.5-2.06 2.1-3.52 2.73-6.19 2.73-3.16 0-5.62-1.95-5.62-5.85 0-3.05 1.65-5.12 4-6.15 2.05-.9 4.91-1.06 7.1-1.31v-.49c0-.9.07-1.97-.46-2.75-.46-.7-1.34-.99-2.11-.99-1.43 0-2.71.73-3.02 2.26-.06.34-.31.67-.65.69l-3.64-.39c-.31-.07-.65-.32-.56-.79C5.19 1.65 8.15.6 10.82.6c1.37 0 3.16.36 4.24 1.4 1.37 1.28 1.24 2.99 1.24 4.85v4.39c0 1.32.55 1.9 1.06 2.61.18.25.22.55-.01.73l-1.42 1.91zm-3.23-5.2v-.76c-2.66 0-5.38.55-5.38 3.47 0 1.48.75 2.48 2.04 2.48.94 0 1.78-.59 2.31-1.54.64-1.15 1.03-2.3 1.03-3.65zM21.84 18.88c-2.64 1.95-6.47 2.99-9.78 2.99-4.63 0-8.8-1.71-11.95-4.56-.25-.22-.03-.53.27-.35 3.4 1.98 7.6 3.17 11.94 3.17 2.93 0 6.15-.61 9.11-1.86.45-.19.82.29.41.61zM22.95 17.61c-.34-.43-2.23-.2-3.08-.1-.26.03-.3-.19-.07-.36 1.51-1.06 3.99-.76 4.28-.4.29.36-.08 2.84-1.49 4.02-.22.18-.43.08-.33-.16.32-.8 1.03-2.6.69-3.03z"/>
           </svg>
@@ -694,13 +985,13 @@
         </div>
       </section>
 
-      <!-- Segunda Página: Resolução Passo a Passo -->
+      <!-- Resolução Passo a Passo -->
       <section class="resolution-wrapper" id="resolucao">
         <div class="resolution-card">
-          <h1>Resolução Passo a Passo</h1>
+          <h2 class="res-title">Resolução Passo a Passo</h2>
           <p class="subtitle">Determinação de \(x\) em termos de \(\alpha\) e \(m\) por relação de áreas.</p>
 
-          <h2>Passo 1: Identificar os ângulos entre os lados</h2>
+          <h3>Passo 1: Identificar os ângulos entre os lados</h3>
           <p>Considere os vértices do triângulo:</p>
           <ul>
             <li>\(A\): vértice superior (\(\angle A = 45^\circ\)).</li>
@@ -718,7 +1009,7 @@
             <li>Entre \(AB\) e \(BD\): o ângulo é \(90^\circ - \alpha\).</li>
           </ul>
 
-          <h2>Passo 2: Usar a relação de áreas</h2>
+          <h3>Passo 2: Usar a relação de áreas</h3>
           <p>A área do triângulo maior é igual à soma das áreas dos dois triângulos menores:</p>
           <div class="formula-box">
             $$\text{Área}(\triangle ABC) = \text{Área}(\triangle ABD) + \text{Área}(\triangle DBC)$$
@@ -729,7 +1020,7 @@
             <li><strong>Área de \(\triangle DBC\):</strong> \(\dfrac{BC \cdot BD \cdot \operatorname{sen}\alpha}{2} = \dfrac{m \cdot x \cdot \operatorname{sen}\alpha}{2}\)</li>
           </ul>
 
-          <h2>Passo 3: Isolar \(x\)</h2>
+          <h3>Passo 3: Isolar \(x\)</h3>
           <p>Substituindo na equação das áreas:</p>
           <div class="formula-box">
             $$\frac{m^2}{2} = \frac{m \cdot x \cdot \cos\alpha}{2} + \frac{m \cdot x \cdot \operatorname{sen}\alpha}{2}$$
@@ -748,6 +1039,129 @@
           </div>
         </div>
       </section>
+
+      <!-- Dica I: Botão Novo Exercício no GeoGebra -->
+      <section class="card tip-card" id="dica-novo-exercicio">
+        <div class="tip-header">
+          <div class="tip-badge">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            GeoGebra • Dica Rápida
+          </div>
+          <h2 class="tip-title">Dica I: Botão Novo Exercício no GeoGebra</h2>
+          <p class="tip-subtitle">
+            Entenda como sortear ângulos usando um controle deslizante e limpar a resposta automaticamente.
+          </p>
+        </div>
+
+        <div class="tip-meta-bar">
+          <div class="tip-meta-row">
+            <div class="view-stat" title="Visualizações desta dica">
+              <span class="view-icon-circle">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </span>
+              <span><strong id="view-count">0</strong> visualizações</span>
+            </div>
+
+            <button id="like-button" type="button" aria-pressed="false" class="like-btn">
+              <svg id="like-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+              <span id="like-label">Curtir</span>
+              <span id="like-count" class="like-count-pill">0</span>
+            </button>
+          </div>
+          <p class="local-note">
+            * Os contadores são salvos localmente no seu navegador.
+          </p>
+        </div>
+
+        <div class="tip-body">
+          <div class="tip-callout">
+            <div class="tip-callout-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Como funciona na prática</h3>
+              <p>
+                <strong>Dica I:</strong> O botão <strong>Novo Exercício</strong> sorteia um novo valor para o controle deslizante <code>α</code> (entre 10° e 80°, exceto 20°) e limpa o campo de resposta anterior.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="code-section-header">
+              <h3 class="section-heading">
+                <span class="dot dot-indigo"></span>
+                Código GeoGebra <span class="tag-muted">Ao Clicar</span>
+              </h3>
+              <button id="copy-button" type="button" class="copy-btn">
+                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                <span id="copy-text">Copiar código</span>
+              </button>
+            </div>
+
+            <div class="code-window">
+              <div class="code-window-bar">
+                <span class="win-dot" style="background:#fb7185;"></span>
+                <span class="win-dot" style="background:#fbbf24;"></span>
+                <span class="win-dot" style="background:#34d399;"></span>
+                <span class="bar-label">Programação • Ao Clicar</span>
+              </div>
+              <pre><code id="geogebra-code">lista = { 10°, 30°, 40°, 50°, 60°, 70°, 80°}
+novo = Elemento(lista, RandomBetween(1, Comprimento(lista)))
+DefinirValor(α, novo)
+DefinirValor(resp, "")</code></pre>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-heading" style="margin-bottom: 12px;">
+              <span class="dot dot-blue"></span>
+              Como funciona cada linha
+            </h3>
+            <div class="cards-grid">
+              <div class="note-box">
+                <code class="code-pill">lista = { ... }</code>
+                <p class="note-body">Define os possíveis ângulos que podem ser sorteados quando o botão é clicado.</p>
+              </div>
+              <div class="note-box">
+                <code class="code-pill">novo = Elemento(...)</code>
+                <p class="note-body">Escolhe aleatoriamente um dos valores da lista usando a posição sorteada.</p>
+              </div>
+              <div class="note-box">
+                <code class="code-pill">DefinirValor(α, novo)</code>
+                <p class="note-body">Atualiza o controle deslizante <strong>α</strong> com o novo ângulo sorteado.</p>
+              </div>
+              <div class="note-box">
+                <code class="code-pill">DefinirValor(resp, "")</code>
+                <p class="note-body">Limpa o campo de texto da resposta anterior para preparar o próximo exercício.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-warning">
+            <svg width="20" height="20" fill="none" stroke="#d97706" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0; margin-top:2px;">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            <div>
+              <h4>Dica técnica sobre comentários</h4>
+              <p>
+                No editor de <strong>Código GeoGebra</strong> (aba <em>Ao Clicar</em>), linhas de comentário iniciadas com <code>#</code> podem gerar erro de sintaxe. Caso isso aconteça ao salvar o script, basta remover a linha do comentário.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- Rodapé -->
@@ -758,378 +1172,224 @@
         </p>
 
         <div class="social-row" aria-label="Links sociais no rodapé">
-          <a
-            href="https://www.tiktok.com/@oprofessordematematica"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="TikTok"
-            title="TikTok"
-            class="social-btn social-tiktok"
-          >
+          <a href="https://www.tiktok.com/@oprofessordematematica" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" class="social-btn social-tiktok">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
             </svg>
           </a>
-
-          <a
-            href="https://t.me/tribute/app?startapp=s1dwo"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Telegram"
-            title="Telegram"
-            class="social-btn social-telegram"
-          >
+          <a href="https://t.me/tribute/app?startapp=s1dwo" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" class="social-btn social-telegram">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
             </svg>
           </a>
-
-          <a
-            href="https://link.amazon/B071dB5zD"
-            target="_blank"
-            rel="noopener noreferrer"
-            
-
-
-
-
-
-
-            <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dica I: Botão Novo Exercício no GeoGebra</title>
-    <!-- Carregamento do Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fonte Inter para excelente legibilidade -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        geogebra: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            500: '#6366f1',
-                            600: '#5b5ce6',
-                            700: '#4f46e5',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Animação sutil para o botão de curtir */
-        @keyframes heartPop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.28); }
-            100% { transform: scale(1); }
-        }
-        .animate-pop {
-            animation: heartPop 0.35s ease-in-out;
-        }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
-
-    <!-- Faixa decorativa superior em roxo/azul (remetendo ao botão do GeoGebra) -->
-    <div class="h-1.5 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-blue-500"></div>
-
-    <!-- Container principal -->
-    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-
-        <!-- Cabeçalho -->
-        <header class="mb-8 text-center sm:text-left">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold tracking-wide uppercase mb-4">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-                GeoGebra • Dica Rápida
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Dica I: Botão Novo Exercício no GeoGebra
-            </h1>
-            <p class="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
-                Entenda como sortear ângulos usando um controle deslizante e limpar a resposta automaticamente.
-            </p>
-        </header>
-
-        <!-- Cartão Principal -->
-        <article class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-
-            <!-- Barra de interação discreta (Visualizações + Curtir) -->
-            <div class="px-5 sm:px-8 py-4 bg-slate-50/70 border-b border-slate-100 flex flex-col gap-2">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <!-- Contador de Visualizações -->
-                    <div class="inline-flex items-center gap-2 text-sm font-medium text-slate-600" title="Visualizações desta dica">
-                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 shadow-xs">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                            </svg>
-                        </span>
-                        <span><strong id="view-count" class="text-slate-800 font-semibold">0</strong> visualizações</span>
-                    </div>
-
-                    <!-- Botão de Curtir (Like) -->
-                    <button id="like-button" type="button" aria-pressed="false"
-                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 bg-white text-slate-700 border-slate-200 hover:bg-indigo-50 hover:border-indigo-200 hover:text-indigo-700">
-                        <svg id="like-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-                        </svg>
-                        <span id="like-label">Curtir</span>
-                        <span id="like-count" class="ml-0.5 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600 transition-colors">0</span>
-                    </button>
-                </div>
-
-                <!-- Nota discreta sobre persistência local -->
-                <p class="text-[11px] text-slate-400">
-                    * Os contadores são salvos localmente no seu navegador (para contagem global entre vários usuários, podem ser conectados ao Firebase).
-                </p>
-            </div>
-
-            <!-- Conteúdo do Cartão -->
-            <div class="p-5 sm:p-8 space-y-8">
-
-                <!-- 1. Explicação Clara -->
-                <section aria-labelledby="resumo-titulo">
-                    <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 p-4 sm:p-5 flex items-start gap-3.5">
-                        <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-sm mt-0.5">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 id="resumo-titulo" class="text-sm font-bold text-indigo-900 uppercase tracking-wider mb-1">
-                                Como funciona na prática
-                            </h2>
-                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-                                <strong class="font-semibold text-slate-900">Dica I:</strong> O botão <span class="font-semibold text-indigo-700">Novo Exercício</span> sorteia um novo valor para o controle deslizante <strong class="font-mono text-indigo-700">α</strong> (entre 10° e 80°, exceto 20°) e limpa o campo de resposta anterior.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 2. Bloco de Código GeoGebra -->
-                <section aria-labelledby="codigo-titulo">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 id="codigo-titulo" class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
-                            Código GeoGebra <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">Ao Clicar</span>
-                        </h2>
-                        <button id="copy-button" type="button"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-100 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition-colors cursor-pointer">
-                            <svg id="copy-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                            </svg>
-                            <span id="copy-text">Copiar código</span>
-                        </button>
-                    </div>
-
-                    <div class="rounded-xl bg-slate-900 text-slate-100 shadow-inner border border-slate-800 overflow-hidden">
-                        <!-- Barra de título estilo editor -->
-                        <div class="flex items-center gap-1.5 px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/80">
-                            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                            <span class="ml-2 text-xs text-slate-400 font-mono">Programação • Ao Clicar</span>
-                        </div>
-                        <!-- Código -->
-                        <pre class="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed"><code id="geogebra-code">lista = { 10°, 30°, 40°, 50°, 60°, 70°, 80°}
-novo = Elemento(lista, RandomBetween(1, Comprimento(lista)))
-DefinirValor(α, novo)
-DefinirValor(resp, "")</code></pre>
-                    </div>
-                </section>
-
-                <!-- 3. Explicação linha por linha -->
-                <section aria-labelledby="linhas-titulo">
-                    <h2 id="linhas-titulo" class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                        Como funciona cada linha
-                    </h2>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- Card 1 -->
-                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/20 transition-colors">
-                            <code class="inline-block text-xs font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-md mb-2">
-                                lista = { ... }
-                            </code>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Define os possíveis ângulos que podem ser sorteados quando o botão é clicado.
-                            </p>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/20 transition-colors">
-                            <code class="inline-block text-xs font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-md mb-2">
-                                novo = Elemento(...)
-                            </code>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Escolhe aleatoriamente um dos valores da lista usando a posição sorteada.
-                            </p>
-                        </div>
-
-                        <!-- Card 3 -->
-                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/20 transition-colors">
-                            <code class="inline-block text-xs font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-md mb-2">
-                                DefinirValor(α, novo)
-                            </code>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Atualiza o controle deslizante <strong>α</strong> com o novo ângulo sorteado.
-                            </p>
-                        </div>
-
-                        <!-- Card 4 -->
-                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/20 transition-colors">
-                            <code class="inline-block text-xs font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-md mb-2">
-                                DefinirValor(resp, "")
-                            </code>
-                            <p class="text-sm text-slate-600 leading-relaxed">
-                                Limpa o campo de texto da resposta anterior para preparar o próximo exercício.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. Aviso / Dica Técnica -->
-                <section aria-labelledby="aviso-titulo">
-                    <div class="rounded-xl bg-amber-50 border border-amber-200/80 p-4 flex items-start gap-3">
-                        <div class="flex-shrink-0 text-amber-600 mt-0.5">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 id="aviso-titulo" class="text-sm font-bold text-amber-900 mb-0.5">
-                                Dica técnica sobre comentários
-                            </h3>
-                            <p class="text-xs sm:text-sm text-amber-800 leading-relaxed">
-                                No editor de <strong>Código GeoGebra</strong> (aba <em>Ao Clicar</em>), linhas de comentário iniciadas com <code class="font-mono font-semibold bg-amber-100 px-1 py-0.5 rounded">#</code> podem gerar erro de sintaxe. Caso isso aconteça ao salvar o script, basta remover a linha do comentário.
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-        </article>
-    </main>
-
-    <!-- Rodapé simples e elegante -->
-    <footer class="border-t border-slate-200 bg-white/60 py-6 mt-4">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500">
-            <p>Material de apoio didático • GeoGebra Script (Botão <strong>Novo Exercício</strong>)</p>
+          <a href="https://link.amazon/B071dB5zD" target="_blank" rel="noopener noreferrer" aria-label="Amazon" title="Amazon" class="social-btn social-amazon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.93 17.09c-.25.22-.61.24-.88.06-1.25-1.04-1.47-1.52-2.16-2.5-2.06 2.1-3.52 2.73-6.19 2.73-3.16 0-5.62-1.95-5.62-5.85 0-3.05 1.65-5.12 4-6.15 2.05-.9 4.91-1.06 7.1-1.31v-.49c0-.9.07-1.97-.46-2.75-.46-.7-1.34-.99-2.11-.99-1.43 0-2.71.73-3.02 2.26-.06.34-.31.67-.65.69l-3.64-.39c-.31-.07-.65-.32-.56-.79C5.19 1.65 8.15.6 10.82.6c1.37 0 3.16.36 4.24 1.4 1.37 1.28 1.24 2.99 1.24 4.85v4.39c0 1.32.55 1.9 1.06 2.61.18.25.22.55-.01.73l-1.42 1.91zm-3.23-5.2v-.76c-2.66 0-5.38.55-5.38 3.47 0 1.48.75 2.48 2.04 2.48.94 0 1.78-.59 2.31-1.54.64-1.15 1.03-2.3 1.03-3.65zM21.84 18.88c-2.64 1.95-6.47 2.99-9.78 2.99-4.63 0-8.8-1.71-11.95-4.56-.25-.22-.03-.53.27-.35 3.4 1.98 7.6 3.17 11.94 3.17 2.93 0 6.15-.61 9.11-1.86.45-.19.82.29.41.61zM22.95 17.61c-.34-.43-2.23-.2-3.08-.1-.26.03-.3-.19-.07-.36 1.51-1.06 3.99-.76 4.28-.4.29.36-.08 2.84-1.49 4.02-.22.18-.43.08-.33-.16.32-.8 1.03-2.6.69-3.03z"/>
+            </svg>
+          </a>
         </div>
+      </div>
     </footer>
 
-    <!-- Lógica JavaScript para Visualizações, Curtir e Copiar Código -->
-    <script>
-        (function () {
-            // Chaves únicas no localStorage para esta dica
-            const STORAGE_VIEWS_KEY = 'geogebra_dica1_views';
-            const STORAGE_LIKES_KEY = 'geogebra_dica1_likes';
-            const STORAGE_LIKED_KEY = 'geogebra_dica1_user_liked';
+  </div>
 
-            // Elementos da interface
-            const viewCountEl = document.getElementById('view-count');
-            const likeButton = document.getElementById('like-button');
-            const likeIcon = document.getElementById('like-icon');
-            const likeLabel = document.getElementById('like-label');
-            const likeCountEl = document.getElementById('like-count');
-            const copyButton = document.getElementById('copy-button');
-            const copyText = document.getElementById('copy-text');
-            const codeEl = document.getElementById('geogebra-code');
+  <!-- Scripts do Applet GeoGebra e Controles -->
+  <script>
+    const MATERIAL_ID = 'cwm4xrdt';
+    let currentMode = 'iframe';
+    let isEditing = false;
 
-            // 1. Contador de visualizações (incrementa a cada carregamento)
-            let views = parseInt(localStorage.getItem(STORAGE_VIEWS_KEY) || '0', 10);
-            views += 1;
-            localStorage.setItem(STORAGE_VIEWS_KEY, String(views));
-            viewCountEl.textContent = views;
+    function setRenderMode(mode) {
+      currentMode = mode;
+      const stage = document.getElementById('ggb-stage');
+      const btnIframe = document.getElementById('btn-mode-iframe');
+      const btnApi = document.getElementById('btn-mode-api');
 
-            // 2. Estado inicial do botão Curtir
-            let likes = parseInt(localStorage.getItem(STORAGE_LIKES_KEY) || '0', 10);
-            let isLiked = localStorage.getItem(STORAGE_LIKED_KEY) === 'true';
+      btnIframe.className = mode === 'iframe' ? 'btn btn-active' : 'btn btn-ghost';
+      btnApi.className = mode === 'api' ? 'btn btn-active' : 'btn btn-ghost';
 
-            function renderLikeState() {
-                likeCountEl.textContent = likes;
-                likeButton.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+      stage.innerHTML = '';
 
-                if (isLiked) {
-                    likeButton.classList.remove('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-indigo-50', 'hover:border-indigo-200', 'hover:text-indigo-700');
-                    likeButton.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'hover:bg-indigo-700', 'shadow-sm');
-                    likeIcon.setAttribute('fill', 'currentColor');
-                    likeLabel.textContent = 'Curtido';
-                    likeCountEl.classList.remove('bg-slate-100', 'text-slate-600');
-                    likeCountEl.classList.add('bg-white/20', 'text-white');
-                } else {
-                    likeButton.classList.add('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-indigo-50', 'hover:border-indigo-200', 'hover:text-indigo-700');
-                    likeButton.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'hover:bg-indigo-700', 'shadow-sm');
-                    likeIcon.setAttribute('fill', 'none');
-                    likeLabel.textContent = 'Curtir';
-                    likeCountEl.classList.add('bg-slate-100', 'text-slate-600');
-                    likeCountEl.classList.remove('bg-white/20', 'text-white');
-                }
-            }
+      if (mode === 'iframe') {
+        const iframe = document.createElement('iframe');
+        iframe.id = 'ggb-iframe';
+        iframe.src = `https://www.geogebra.org/material/iframe/id/${MATERIAL_ID}`;
+        iframe.className = 'ggb-frame';
+        iframe.setAttribute('allow', 'fullscreen');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.title = `Applet GeoGebra ${MATERIAL_ID}`;
+        stage.appendChild(iframe);
+      } else {
+        const container = document.createElement('div');
+        container.id = 'ggb-element';
+        container.style.width = '100%';
+        container.style.height = '100%';
+        stage.appendChild(container);
 
-            renderLikeState();
+        const loadAndInject = () => {
+          const params = {
+            material_id: MATERIAL_ID,
+            width: stage.clientWidth || 1200,
+            height: stage.clientHeight || 700,
+            showToolBar: true,
+            showAlgebraInput: true,
+            showMenuBar: false
+          };
+          const applet = new GGBApplet(params, true);
+          applet.inject('ggb-element');
+        };
 
-            // Evento de clique no botão Curtir
-            likeButton.addEventListener('click', function () {
-                isLiked = !isLiked;
-                if (isLiked) {
-                    likes += 1;
-                    likeIcon.classList.remove('animate-pop');
-                    void likeIcon.offsetWidth; // Reinicia a animação
-                    likeIcon.classList.add('animate-pop');
-                } else {
-                    likes = Math.max(0, likes - 1);
-                }
-                localStorage.setItem(STORAGE_LIKES_KEY, String(likes));
-                localStorage.setItem(STORAGE_LIKED_KEY, String(isLiked));
-                renderLikeState();
-            });
+        if (typeof GGBApplet === 'undefined') {
+          const script = document.createElement('script');
+          script.src = 'https://www.geogebra.org/apps/deployggb.js';
+          script.onload = loadAndInject;
+          document.head.appendChild(script);
+        } else {
+          loadAndInject();
+        }
+      }
+    }
 
-            // 3. Botão de Copiar Código (usando execCommand para compatibilidade em iframes)
-            copyButton.addEventListener('click', function () {
-                const textToCopy = codeEl.textContent;
-                const tempTextarea = document.createElement('textarea');
-                tempTextarea.value = textToCopy;
-                tempTextarea.setAttribute('readonly', '');
-                tempTextarea.style.position = 'absolute';
-                tempTextarea.style.left = '-9999px';
-                document.body.appendChild(tempTextarea);
-                tempTextarea.select();
+    function setStageHeight(height) {
+      const stage = document.getElementById('ggb-stage');
+      const btn700 = document.getElementById('btn-height-700');
+      const btn850 = document.getElementById('btn-height-850');
 
-                try {
-                    document.execCommand('copy');
-                    const originalLabel = copyText.textContent;
-                    copyText.textContent = 'Copiado!';
-                    copyButton.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
-                    copyButton.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+      if (height === '850') {
+        stage.classList.add('tall');
+        btn700.className = 'btn btn-ghost';
+        btn850.className = 'btn btn-dark-active';
+      } else {
+        stage.classList.remove('tall');
+        btn700.className = 'btn btn-dark-active';
+        btn850.className = 'btn btn-ghost';
+      }
+    }
 
-                    setTimeout(function () {
-                        copyText.textContent = originalLabel;
-                        copyButton.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
-                        copyButton.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
-                    }, 2000);
-                } catch (err) {
-                    copyText.textContent = 'Erro ao copiar';
-                } finally {
-                    document.body.removeChild(tempTextarea);
-                }
-            });
-        })();
-    </script>
+    function reloadApplet() {
+      setRenderMode(currentMode);
+    }
+
+    function toggleStageFullscreen() {
+      const stage = document.getElementById('ggb-stage');
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => stage.classList.toggle('pseudo-fullscreen'));
+      } else {
+        stage.classList.toggle('pseudo-fullscreen');
+      }
+    }
+
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('btn-edit-toggle');
+      const editables = document.querySelectorAll('[data-editable="true"]');
+
+      editables.forEach(el => {
+        el.contentEditable = isEditing ? 'true' : 'false';
+      });
+
+      btn.textContent = isEditing ? 'Concluir Edição' : 'Editar Texto';
+      btn.className = isEditing ? 'btn btn-dark-active' : 'btn btn-active';
+    }
+
+    function exportHtmlFile() {
+      if (isEditing) toggleEditMode();
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `triangulo-quiz-${MATERIAL_ID}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Dica I: Visualizações, Curtir e Copiar Código
+    (function () {
+      const STORAGE_VIEWS_KEY = 'geogebra_dica1_views';
+      const STORAGE_LIKES_KEY = 'geogebra_dica1_likes';
+      const STORAGE_LIKED_KEY = 'geogebra_dica1_user_liked';
+
+      const viewCountEl = document.getElementById('view-count');
+      const likeButton = document.getElementById('like-button');
+      const likeIcon = document.getElementById('like-icon');
+      const likeLabel = document.getElementById('like-label');
+      const likeCountEl = document.getElementById('like-count');
+      const copyButton = document.getElementById('copy-button');
+      const copyText = document.getElementById('copy-text');
+      const codeEl = document.getElementById('geogebra-code');
+
+      let views = parseInt(localStorage.getItem(STORAGE_VIEWS_KEY) || '0', 10) + 1;
+      localStorage.setItem(STORAGE_VIEWS_KEY, String(views));
+      viewCountEl.textContent = views;
+
+      let likes = parseInt(localStorage.getItem(STORAGE_LIKES_KEY) || '0', 10);
+      let isLiked = localStorage.getItem(STORAGE_LIKED_KEY) === 'true';
+
+      function renderLikeState() {
+        likeCountEl.textContent = likes;
+        likeButton.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+        likeButton.classList.toggle('liked', isLiked);
+        likeIcon.setAttribute('fill', isLiked ? 'currentColor' : 'none');
+        likeLabel.textContent = isLiked ? 'Curtido' : 'Curtir';
+      }
+
+      renderLikeState();
+
+      likeButton.addEventListener('click', function () {
+        isLiked = !isLiked;
+        if (isLiked) {
+          likes += 1;
+          likeIcon.classList.remove('animate-pop');
+          void likeIcon.offsetWidth;
+          likeIcon.classList.add('animate-pop');
+        } else {
+          likes = Math.max(0, likes - 1);
+        }
+        localStorage.setItem(STORAGE_LIKES_KEY, String(likes));
+        localStorage.setItem(STORAGE_LIKED_KEY, String(isLiked));
+        renderLikeState();
+      });
+
+      copyButton.addEventListener('click', function () {
+        const textToCopy = codeEl.textContent;
+        const done = () => {
+          copyText.textContent = 'Copiado!';
+          copyButton.classList.add('copied');
+          setTimeout(() => {
+            copyText.textContent = 'Copiar código';
+            copyButton.classList.remove('copied');
+          }, 2000);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(done).catch(() => fallbackCopy(textToCopy, done));
+        } else {
+          fallbackCopy(textToCopy, done);
+        }
+      });
+
+      function fallbackCopy(text, callback) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          callback();
+        } catch (err) {
+          copyText.textContent = 'Erro ao copiar';
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
