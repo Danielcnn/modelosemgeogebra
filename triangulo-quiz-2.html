@@ -789,3 +789,347 @@
             target="_blank"
             rel="noopener noreferrer"
             
+
+
+
+
+
+
+            <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dica I: Botão Novo Exercício no GeoGebra</title>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter para excelente legibilidade -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        geogebra: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            500: '#6366f1',
+                            600: '#5b5ce6',
+                            700: '#4f46e5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animação sutil para o botão de curtir */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.28); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: heartPop 0.35s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Faixa decorativa superior em roxo/azul (remetendo ao botão do GeoGebra) -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-blue-500"></div>
+
+    <!-- Container principal -->
+    <main class="flex-grow max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- Cabeçalho -->
+        <header class="mb-8 text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold tracking-wide uppercase mb-4">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                GeoGebra • Dica Rápida
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Dica I: Botão Novo Exercício no GeoGebra
+            </h1>
+            <p class="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
+                Entenda como sortear ângulos usando um controle deslizante e limpar a resposta automaticamente.
+            </p>
+        </header>
+
+        <!-- Cartão Principal -->
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+
+            <!-- Barra de interação discreta (Visualizações + Curtir) -->
+            <div class="px-5 sm:px-8 py-4 bg-slate-50/70 border-b border-slate-100 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <!-- Contador de Visualizações -->
+                    <div class="inline-flex items-center gap-2 text-sm font-medium text-slate-600" title="Visualizações desta dica">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 shadow-xs">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        </span>
+                        <span><strong id="view-count" class="text-slate-800 font-semibold">0</strong> visualizações</span>
+                    </div>
+
+                    <!-- Botão de Curtir (Like) -->
+                    <button id="like-button" type="button" aria-pressed="false"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 bg-white text-slate-700 border-slate-200 hover:bg-indigo-50 hover:border-indigo-200 hover:text-indigo-700">
+                        <svg id="like-icon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        <span id="like-label">Curtir</span>
+                        <span id="like-count" class="ml-0.5 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600 transition-colors">0</span>
+                    </button>
+                </div>
+
+                <!-- Nota discreta sobre persistência local -->
+                <p class="text-[11px] text-slate-400">
+                    * Os contadores são salvos localmente no seu navegador (para contagem global entre vários usuários, podem ser conectados ao Firebase).
+                </p>
+            </div>
+
+            <!-- Conteúdo do Cartão -->
+            <div class="p-5 sm:p-8 space-y-8">
+
+                <!-- 1. Explicação Clara -->
+                <section aria-labelledby="resumo-titulo">
+                    <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 p-4 sm:p-5 flex items-start gap-3.5">
+                        <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-sm mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 id="resumo-titulo" class="text-sm font-bold text-indigo-900 uppercase tracking-wider mb-1">
+                                Como funciona na prática
+                            </h2>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                                <strong class="font-semibold text-slate-900">Dica I:</strong> O botão <span class="font-semibold text-indigo-700">Novo Exercício</span> sorteia um novo valor para o controle deslizante <strong class="font-mono text-indigo-700">α</strong> (entre 10° e 80°, exceto 20°) e limpa o campo de resposta anterior.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Bloco de Código GeoGebra -->
+                <section aria-labelledby="codigo-titulo">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 id="codigo-titulo" class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                            Código GeoGebra <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">Ao Clicar</span>
+                        </h2>
+                        <button id="copy-button" type="button"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-100 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition-colors cursor-pointer">
+                            <svg id="copy-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span id="copy-text">Copiar código</span>
+                        </button>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-900 text-slate-100 shadow-inner border border-slate-800 overflow-hidden">
+                        <!-- Barra de título estilo editor -->
+                        <div class="flex items-center gap-1.5 px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/80">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span class="ml-2 text-xs text-slate-400 font-mono">Programação • Ao Clicar</span>
+                        </div>
+                        <!-- Código -->
+                        <pre class="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed"><code id="geogebra-code">lista = { 10°, 30°, 40°, 50°, 60°, 70°, 80°}
+novo = Elemento(lista, RandomBetween(1, Comprimento(lista)))
+DefinirValor(α, novo)
+DefinirValor(resp, "")</code></pre>
+                    </div>
+                </section>
+
+                <!-- 3. Explicação linha por linha -->
+                <section aria-labelledby="linhas-titulo">
+                    <h2 id="linhas-titulo" class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        Como funciona cada linha
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Card 1 -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/20 transition-colors">
+                            <code class="inline-block text-xs font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-md mb-2">
+                                lista = { ... }
+                            </code>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Define os possíveis ângulos que podem ser sorteados quando o botão é clicado.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/20 transition-colors">
+                            <code class="inline-block text-xs font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-md mb-2">
+                                novo = Elemento(...)
+                            </code>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Escolhe aleatoriamente um dos valores da lista usando a posição sorteada.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/20 transition-colors">
+                            <code class="inline-block text-xs font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-md mb-2">
+                                DefinirValor(α, novo)
+                            </code>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Atualiza o controle deslizante <strong>α</strong> com o novo ângulo sorteado.
+                            </p>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/20 transition-colors">
+                            <code class="inline-block text-xs font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-1 rounded-md mb-2">
+                                DefinirValor(resp, "")
+                            </code>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Limpa o campo de texto da resposta anterior para preparar o próximo exercício.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Aviso / Dica Técnica -->
+                <section aria-labelledby="aviso-titulo">
+                    <div class="rounded-xl bg-amber-50 border border-amber-200/80 p-4 flex items-start gap-3">
+                        <div class="flex-shrink-0 text-amber-600 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 id="aviso-titulo" class="text-sm font-bold text-amber-900 mb-0.5">
+                                Dica técnica sobre comentários
+                            </h3>
+                            <p class="text-xs sm:text-sm text-amber-800 leading-relaxed">
+                                No editor de <strong>Código GeoGebra</strong> (aba <em>Ao Clicar</em>), linhas de comentário iniciadas com <code class="font-mono font-semibold bg-amber-100 px-1 py-0.5 rounded">#</code> podem gerar erro de sintaxe. Caso isso aconteça ao salvar o script, basta remover a linha do comentário.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </article>
+    </main>
+
+    <!-- Rodapé simples e elegante -->
+    <footer class="border-t border-slate-200 bg-white/60 py-6 mt-4">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500">
+            <p>Material de apoio didático • GeoGebra Script (Botão <strong>Novo Exercício</strong>)</p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript para Visualizações, Curtir e Copiar Código -->
+    <script>
+        (function () {
+            // Chaves únicas no localStorage para esta dica
+            const STORAGE_VIEWS_KEY = 'geogebra_dica1_views';
+            const STORAGE_LIKES_KEY = 'geogebra_dica1_likes';
+            const STORAGE_LIKED_KEY = 'geogebra_dica1_user_liked';
+
+            // Elementos da interface
+            const viewCountEl = document.getElementById('view-count');
+            const likeButton = document.getElementById('like-button');
+            const likeIcon = document.getElementById('like-icon');
+            const likeLabel = document.getElementById('like-label');
+            const likeCountEl = document.getElementById('like-count');
+            const copyButton = document.getElementById('copy-button');
+            const copyText = document.getElementById('copy-text');
+            const codeEl = document.getElementById('geogebra-code');
+
+            // 1. Contador de visualizações (incrementa a cada carregamento)
+            let views = parseInt(localStorage.getItem(STORAGE_VIEWS_KEY) || '0', 10);
+            views += 1;
+            localStorage.setItem(STORAGE_VIEWS_KEY, String(views));
+            viewCountEl.textContent = views;
+
+            // 2. Estado inicial do botão Curtir
+            let likes = parseInt(localStorage.getItem(STORAGE_LIKES_KEY) || '0', 10);
+            let isLiked = localStorage.getItem(STORAGE_LIKED_KEY) === 'true';
+
+            function renderLikeState() {
+                likeCountEl.textContent = likes;
+                likeButton.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+
+                if (isLiked) {
+                    likeButton.classList.remove('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-indigo-50', 'hover:border-indigo-200', 'hover:text-indigo-700');
+                    likeButton.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'hover:bg-indigo-700', 'shadow-sm');
+                    likeIcon.setAttribute('fill', 'currentColor');
+                    likeLabel.textContent = 'Curtido';
+                    likeCountEl.classList.remove('bg-slate-100', 'text-slate-600');
+                    likeCountEl.classList.add('bg-white/20', 'text-white');
+                } else {
+                    likeButton.classList.add('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-indigo-50', 'hover:border-indigo-200', 'hover:text-indigo-700');
+                    likeButton.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'hover:bg-indigo-700', 'shadow-sm');
+                    likeIcon.setAttribute('fill', 'none');
+                    likeLabel.textContent = 'Curtir';
+                    likeCountEl.classList.add('bg-slate-100', 'text-slate-600');
+                    likeCountEl.classList.remove('bg-white/20', 'text-white');
+                }
+            }
+
+            renderLikeState();
+
+            // Evento de clique no botão Curtir
+            likeButton.addEventListener('click', function () {
+                isLiked = !isLiked;
+                if (isLiked) {
+                    likes += 1;
+                    likeIcon.classList.remove('animate-pop');
+                    void likeIcon.offsetWidth; // Reinicia a animação
+                    likeIcon.classList.add('animate-pop');
+                } else {
+                    likes = Math.max(0, likes - 1);
+                }
+                localStorage.setItem(STORAGE_LIKES_KEY, String(likes));
+                localStorage.setItem(STORAGE_LIKED_KEY, String(isLiked));
+                renderLikeState();
+            });
+
+            // 3. Botão de Copiar Código (usando execCommand para compatibilidade em iframes)
+            copyButton.addEventListener('click', function () {
+                const textToCopy = codeEl.textContent;
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = textToCopy;
+                tempTextarea.setAttribute('readonly', '');
+                tempTextarea.style.position = 'absolute';
+                tempTextarea.style.left = '-9999px';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+
+                try {
+                    document.execCommand('copy');
+                    const originalLabel = copyText.textContent;
+                    copyText.textContent = 'Copiado!';
+                    copyButton.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+                    copyButton.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+
+                    setTimeout(function () {
+                        copyText.textContent = originalLabel;
+                        copyButton.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+                        copyButton.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+                    }, 2000);
+                } catch (err) {
+                    copyText.textContent = 'Erro ao copiar';
+                } finally {
+                    document.body.removeChild(tempTextarea);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
