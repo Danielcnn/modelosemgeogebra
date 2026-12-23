@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gazeta Matemática — Laboratório Interativo GeoGebra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fffdf9;
+      --ink: #1a1a1a;
+      --muted: #5a564e;
+      --line: #d4cdc0;
+      --accent: #b22222;
+      --accent-dark: #8b1a1a;
+      --blue: #1e4b7a;
+      --badge-bg: #ede7db;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* Top utility strip */
+    .top-bar {
+      background: var(--ink);
+      color: #f4f1ea;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 0.5rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-bar a {
+      color: #ffd166;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Masthead / Newspaper Header */
+    .masthead {
+      text-align: center;
+      padding: 2rem 0 1.25rem;
+      border-bottom: 4px double var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .masthead .edition {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .masthead h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .masthead .tagline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Navigation & Search Bar */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+
+    .tags-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .tag-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tag-btn:hover {
+      border-color: var(--ink);
+      background: var(--badge-bg);
+    }
+
+    .tag-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      min-width: 260px;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.9rem;
+      width: 100%;
+      color: var(--ink);
+      padding: 0.2rem 0.4rem;
+    }
+
+    .search-box span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Quick Index (Sumário) */
+    .quick-index {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-index h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .index-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.45rem 1.2rem;
+      list-style: none;
+    }
+
+    .index-links a {
+      text-decoration: none;
+      color: var(--blue);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .index-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Main Newspaper Layout */
+    .newspaper-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+    }
+
+    .applet-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 1.6rem 1.8rem;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .applet-card:hover {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.09);
+    }
+
+    .card-header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 0.22rem 0.6rem;
+      border-radius: 3px;
+    }
+
+    .section-tag.geometria { background: #1e4b7a; }
+    .section-tag.calculo { background: #2c6e49; }
+    .section-tag.algebra { background: #b22222; }
+    .section-tag.numerico { background: #6b3fa0; }
+    .section-tag.curiosidades { background: #b5651d; }
+
+    .article-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card-header h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-header p.lead {
+      font-size: 1rem;
+      color: #3a3731;
+    }
+
+    /* GeoGebra Embed Container */
+    .embed-wrapper {
+      width: 100%;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #f0ece3;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .embed-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Card Footer: Actions, Views, Likes, Tags */
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .metrics {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--badge-bg);
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1.5px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      padding: 0.36rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .like-btn:hover {
+      background: #fdf2f2;
+    }
+
+    .like-btn.liked {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .open-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      border: 1px solid var(--blue);
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .open-link:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--paper);
+      border: 1px dashed var(--line);
+      display: none;
+    }
+
+    .no-results h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 3px double var(--ink);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .applet-card {
+        padding: 1.15rem 1.1rem;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .embed-wrapper {
+        padding-bottom: 72%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>Edição Digital Interativa • Matemática Dinâmica com GeoGebra</span>
+    <a href="#busca-rapida">Ir para a procura ↗</a>
+  </div>
+
+  <div class="container">
+    <header class="masthead">
+      <div class="edition" id="data-edicao">Edição Especial • Laboratório Didático</div>
+      <h1>Gazeta Matemática</h1>
+      <p class="tagline">Visualizações interativas em GeoGebra para Álgebra, Geometria, Cálculo e Métodos Numéricos</p>
+    </header>
+
+    <section class="nav-strip" id="busca-rapida">
+      <div class="tags-bar" role="tablist" aria-label="Marcadores de categoria">
+        <button class="tag-btn active" data-filter="todos">Todos (8)</button>
+        <button class="tag-btn" data-filter="algebra">Álgebra</button>
+        <button class="tag-btn" data-filter="geometria">Geometria</button>
+        <button class="tag-btn" data-filter="calculo">Cálculo</button>
+        <button class="tag-btn" data-filter="numerico">Métodos Numéricos</button>
+        <button class="tag-btn" data-filter="curiosidades">Curiosidades</button>
+      </div>
+
+      <label class="search-box" aria-label="Procurar applet">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Procurar matéria ou tema..." />
+      </label>
+    </section>
+
+    <nav class="quick-index" aria-label="Índice das seções">
+      <h2>
+        <span>Neste Exemplar</span>
+        <span style="font-size: 0.8rem; font-family: 'Inter', sans-serif; color: var(--muted); font-weight: 500;" id="counterText">Exibindo 8 de 8 seções</span>
+      </h2>
+      <ul class="index-links" id="indexLinks"></ul>
+    </nav>
+
+    <main class="newspaper-grid" id="articlesContainer"></main>
+
+    <div class="no-results" id="noResults">
+      <h3>Nenhuma matéria encontrada</h3>
+      <p>Tente outro termo de busca ou limpe os marcadores para ver todos os applets.</p>
+    </div>
+
+    <footer class="site-footer">
+      <p><strong>Gazeta Matemática</strong> — Acervo didático interativo desenvolvido com applets do GeoGebra.</p>
+      <p style="margin-top: 0.25rem; font-size: 0.8rem;">As curtidas e visualizações ficam salvas localmente no navegador deste dispositivo.</p>
+    </footer>
+  </div>
+
+  <script>
+    const APPLETS = [
+      {
+        id: "dzwt5zht",
+        title: "Sistema de Equações",
+        category: "algebra",
+        categoryLabel: "Álgebra",
+        date: "Caderno de Álgebra • Seção 1",
+        lead: "Explore graficamente a interseção entre retas e compreenda quando um sistema linear possui solução única, infinitas soluções ou nenhuma solução.",
+        url: "https://www.geogebra.org/m/dzwt5zht"
+      },
+      {
+        id: "spc5pcum",
+        title: "Área do Retângulo",
+        category: "geometria",
+        categoryLabel: "Geometria",
+        date: "Caderno de Geometria • Seção 2",
+        lead: "Manipule base e altura em tempo real para visualizar a relação entre as dimensões e o preenchimento da superfície do retângulo.",
+        url: "https://www.geogebra.org/m/spc5pcum"
+      },
+      {
+        id: "fq3svwcz",
+        title: "Área entre Curvas",
+        category: "calculo",
+        categoryLabel: "Cálculo",
+        date: "Caderno de Cálculo • Seção 3",
+        lead: "Visualize o conceito de integral definida como a região delimitada entre duas funções, ideal para aulas introdutórias de Cálculo.",
+        url: "https://www.geogebra.org/m/fq3svwcz"
+      },
+      {
+        id: "memh9zww",
+        title: "Área do Triângulo",
+        category: "geometria",
+        categoryLabel: "Geometria",
+        date: "Caderno de Geometria • Seção 4",
+        lead: "Altere os vértices do triângulo e acompanhe dinamicamente como a base e a altura determinam a área da figura.",
+        url: "https://www.geogebra.org/m/memh9zww"
+      },
+      {
+        id: "xmtqdbxr",
+        title: "Retângulo",
+        category: "geometria",
+        categoryLabel: "Geometria",
+        date: "Caderno de Geometria • Seção 5",
+        lead: "Estude as propriedades fundamentais do retângulo, seus ângulos retos, lados paralelos e diagonais em uma construção interativa.",
+        url: "https://www.geogebra.org/m/xmtqdbxr"
+      },
+      {
+        id: "yyxfhycq",
+        title: "Número Fi (φ)",
+        category: "curiosidades",
+        categoryLabel: "Curiosidades",
+        date: "Caderno Especial • Seção 6",
+        lead: "Descubra a proporção áurea e o número de ouro (φ ≈ 1,618...) por meio de uma representação geométrica clara e cativante.",
+        url: "https://www.geogebra.org/m/yyxfhycq"
+      },
+      {
+        id: "xqb2xjrf",
+        title: "Método de Newton-Raphson",
+        category: "numerico",
+        categoryLabel: "Métodos Numéricos",
+        date: "Caderno de Análise Numérica • Seção 7",
+        lead: "Acompanhe passo a passo como as retas tangentes convergem rapidamente para a raiz de uma função real.",
+        url: "https://www.geogebra.org/m/xqb2xjrf"
+      },
+      {
+        id: "tj4hsdyw",
+        title: "Método da Bisseção",
+        category: "numerico",
+        categoryLabel: "Métodos Numéricos",
+        date: "Caderno de Análise Numérica • Seção 8",
+        lead: "Entenda visualmente a redução sucessiva do intervalo [a, b] até encontrar a aproximação desejada para a raiz da equação.",
+        url: "https://www.geogebra.org/m/tj4hsdyw"
+      }
+    ];
+
+    const STORAGE_KEY = "gazeta_matematica_stats_v1";
+
+    function loadStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStats(stats) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch {}
+    }
+
+    // Initialize default views & likes
+    const stats = loadStats();
+    APPLETS.forEach((item, idx) => {
+      if (!stats[item.id]) {
+        stats[item.id] = {
+          views: 120 + idx * 17,
+          likes: 18 + idx * 5,
+          liked: false
+        };
+      } else {
+        stats[item.id].views += 1;
+      }
+    });
+    saveStats(stats);
+
+    // Format today's date in Portuguese
+    const dateEl = document.getElementById("data-edicao");
+    const today = new Date().toLocaleDateString("pt-BR", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+    dateEl.textContent = `${today} • Edição Digital Interativa`;
+
+    const container = document.getElementById("articlesContainer");
+    const indexLinks = document.getElementById("indexLinks");
+    const searchInput = document.getElementById("searchInput");
+    const tagButtons = document.querySelectorAll(".tag-btn");
+    const noResults = document.getElementById("noResults");
+    const counterText = document.getElementById("counterText");
+
+    let activeFilter = "todos";
+
+    function renderIndex() {
+      indexLinks.innerHTML = APPLETS.map((item, i) => `
+        <li>
+          <a href="#secao-${item.id}">
+            <span>${String(i + 1).padStart(2, "0")}.</span> ${item.title}
+          </a>
+        </li>
+      `).join("");
+    }
+
+    function renderArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = APPLETS.filter(item => {
+        const matchesCat = activeFilter === "todos" || item.category === activeFilter;
+        const matchesSearch =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.lead.toLowerCase().includes(query) ||
+          item.categoryLabel.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      counterText.textContent = `Exibindo ${filtered.length} de ${APPLETS.length} seções`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        noResults.style.display = "block";
+        return;
+      }
+
+      noResults.style.display = "none";
+
+      container.innerHTML = filtered.map(item => {
+        const s = stats[item.id];
+        const embedSrc = `https://www.geogebra.org/material/iframe/id/${item.id}/width/800/height/500/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/false/rc/false/ld/false/sdz/false/ctl/false`;
+        return `
+          <article class="applet-card" id="secao-${item.id}">
+            <div class="card-header">
+              <div class="card-kicker">
+                <span class="section-tag ${item.category}">${item.categoryLabel}</span>
+                <span class="article-date">${item.date}</span>
+              </div>
+              <h3>${item.title}</h3>
+              <p class="lead">${item.lead}</p>
+            </div>
+
+            <div class="embed-wrapper">
+              <iframe
+                src="${embedSrc}"
+                title="${item.title} - GeoGebra"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="card-footer">
+              <div class="metrics">
+                <span class="metric-pill" title="Visualizações">
+                  👁️ <span id="views-${item.id}">${s.views}</span> visualizações
+                </span>
+                <button
+                  class="like-btn ${s.liked ? "liked" : ""}"
+                  data-id="${item.id}"
+                  onclick="toggleLike('${item.id}')"
+                  aria-pressed="${s.liked}">
+                  ${s.liked ? "❤️" : "🤍"} <span id="likes-${item.id}">${s.likes}</span> curtidas
+                </button>
+              </div>
+
+              <div class="card-actions">
+                <a class="open-link" href="${item.url}" target="_blank" rel="noopener noreferrer">
+                  Abrir no GeoGebra ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleLike(id) {
+      const s = stats[id];
+      if (!s) return;
+      s.liked = !s.liked;
+      s.likes += s.liked ? 1 : -1;
+      saveStats(stats);
+
+      const btn = document.querySelector(`.like-btn[data-id="${id}"]`);
+      if (btn) {
+        btn.classList.toggle("liked", s.liked);
+        btn.setAttribute("aria-pressed", String(s.liked));
+        btn.innerHTML = `${s.liked ? "❤️" : "🤍"} <span id="likes-${id}">${s.likes}</span> curtidas`;
+      }
+    }
+
+    tagButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tagButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderArticles();
+      });
+    });
+
+    searchInput.addEventListener("input", renderArticles);
+
+    renderIndex();
+    renderArticles();
+  </script>
+</body>
+</html>
