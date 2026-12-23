@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matemática Dinâmica | Modelos e Lições em GeoGebra</title>
-    <meta name="description" content="Portal interativo com applets de GeoGebra, construções geométricas dinâmicas, algoritmos em MATLAB, lições de quizzes, livros recomendados e o Sigma OS.">
+    <title>Matemática Dinâmica OS | Modelos e Lições em GeoGebra</title>
+    <meta name="description" content="Portal interativo estilo Windows 11 com papel de parede GeoGebra e todos os recursos organizados no Menu Iniciar.">
 
     <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPKBPZM2"></script>
@@ -22,7 +22,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Segoe UI Variable', 'Segoe UI', 'Inter', 'system-ui', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
@@ -44,127 +44,161 @@
         }
     </script>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
-        .dark ::-webkit-scrollbar-thumb { background: #475569; }
-        .math-grid-bg {
-            background-color: #f8fafc;
-            background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Ccircle cx='700' cy='310' r='165' stroke='%2394a3b8' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='320' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='510' stroke='%2394a3b8' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='180' r='360' stroke='%2394a3b8' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cline x1='0' y1='310' x2='1440' y2='310' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1'/%3E%3Cline x1='700' y1='0' x2='700' y2='600' stroke='%2394a3b8' stroke-opacity='0.18' stroke-width='1'/%3E%3Cline x1='240' y1='600' x2='680' y2='0' stroke='%2394a3b8' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E"),
-                linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-                radial-gradient(circle at 80% 25%, rgba(224, 242, 254, 0.65), transparent 55%),
-                linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-            background-size: cover, 48px 48px, 48px 48px, 100% 100%, 100% 100%;
-            background-position: center, center, center, center, center;
-            background-repeat: no-repeat, repeat, repeat, no-repeat, no-repeat;
+        html, body {
+            height: 100dvh;
+            width: 100%;
+            max-width: 100vw;
+            overflow: hidden;
+            user-select: none;
+            -webkit-text-size-adjust: 100%;
         }
-        .dark .math-grid-bg {
-            background-color: #0f172a;
+        input, textarea, .selectable { user-select: text; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+        /* Papel de Parede estilo GeoGebra (Malha quadriculada + eixos + elipse e pontos azuis) */
+        .geogebra-wallpaper {
+            background-color: #ffffff;
             background-image:
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Ccircle cx='700' cy='310' r='165' stroke='%2338bdf8' stroke-opacity='0.18' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='320' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1.2'/%3E%3Ccircle cx='700' cy='310' r='510' stroke='%2338bdf8' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='180' r='360' stroke='%2338bdf8' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Cline x1='0' y1='310' x2='1440' y2='310' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='700' y1='0' x2='700' y2='600' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='240' y1='600' x2='680' y2='0' stroke='%2338bdf8' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3C!-- Eixos Cartesianos --%3E%3Cline x1='0' y1='450' x2='1440' y2='450' stroke='%2364748b' stroke-opacity='0.35' stroke-width='2'/%3E%3Cline x1='720' y1='0' x2='720' y2='900' stroke='%2364748b' stroke-opacity='0.35' stroke-width='2'/%3E%3C!-- Curvas Senoide e Parábola --%3E%3Cpath d='M0 450 Q 180 250 360 450 T 720 450 T 1080 450 T 1440 450' stroke='%2328a745' stroke-opacity='0.35' stroke-width='3' fill='none'/%3E%3Cpath d='M420 50 Q 720 850 1020 50' stroke='%230078D7' stroke-opacity='0.28' stroke-width='2.5' fill='none'/%3E%3C!-- Construção Estilo Logo GeoGebra --%3E%3Cg transform='translate(720,450) rotate(-22)'%3E%3Cellipse cx='0' cy='0' rx='240' ry='210' stroke='%23666666' stroke-opacity='0.26' stroke-width='10' fill='none'/%3E%3Ccircle cx='0' cy='-210' r='22' fill='%236666FF' fill-opacity='0.82' stroke='%231e1b4b' stroke-opacity='0.5' stroke-width='4'/%3E%3Ccircle cx='228' cy='-65' r='22' fill='%236666FF' fill-opacity='0.82' stroke='%231e1b4b' stroke-opacity='0.5' stroke-width='4'/%3E%3Ccircle cx='141' cy='170' r='22' fill='%236666FF' fill-opacity='0.82' stroke='%231e1b4b' stroke-opacity='0.5' stroke-width='4'/%3E%3Ccircle cx='-141' cy='170' r='22' fill='%236666FF' fill-opacity='0.82' stroke='%231e1b4b' stroke-opacity='0.5' stroke-width='4'/%3E%3Ccircle cx='-228' cy='-65' r='22' fill='%236666FF' fill-opacity='0.82' stroke='%231e1b4b' stroke-opacity='0.5' stroke-width='4'/%3E%3C/g%3E%3C!-- Reta tangente auxiliar --%3E%3Cline x1='260' y1='780' x2='1180' y2='120' stroke='%2394a3b8' stroke-opacity='0.3' stroke-width='1.5' stroke-dasharray='8 8'/%3E%3C/svg%3E"),
+                linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+                linear-gradient(to right, rgba(100, 116, 139, 0.30) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(100, 116, 139, 0.30) 1px, transparent 1px);
+            background-size: cover, 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+            background-position: center, center, center, center, center;
+            background-repeat: no-repeat, repeat, repeat, repeat, repeat;
+        }
+        .dark .geogebra-wallpaper {
+            background-color: #0b1120;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Cline x1='0' y1='450' x2='1440' y2='450' stroke='%2338bdf8' stroke-opacity='0.28' stroke-width='2'/%3E%3Cline x1='720' y1='0' x2='720' y2='900' stroke='%2338bdf8' stroke-opacity='0.28' stroke-width='2'/%3E%3Cpath d='M0 450 Q 180 250 360 450 T 720 450 T 1080 450 T 1440 450' stroke='%2334d399' stroke-opacity='0.32' stroke-width='3' fill='none'/%3E%3Cpath d='M420 50 Q 720 850 1020 50' stroke='%2360a5fa' stroke-opacity='0.25' stroke-width='2.5' fill='none'/%3E%3Cg transform='translate(720,450) rotate(-22)'%3E%3Cellipse cx='0' cy='0' rx='240' ry='210' stroke='%2394a3b8' stroke-opacity='0.25' stroke-width='10' fill='none'/%3E%3Ccircle cx='0' cy='-210' r='22' fill='%23818cf8' fill-opacity='0.85' stroke='%23e0e7ff' stroke-opacity='0.45' stroke-width='4'/%3E%3Ccircle cx='228' cy='-65' r='22' fill='%23818cf8' fill-opacity='0.85' stroke='%23e0e7ff' stroke-opacity='0.45' stroke-width='4'/%3E%3Ccircle cx='141' cy='170' r='22' fill='%23818cf8' fill-opacity='0.85' stroke='%23e0e7ff' stroke-opacity='0.45' stroke-width='4'/%3E%3Ccircle cx='-141' cy='170' r='22' fill='%23818cf8' fill-opacity='0.85' stroke='%23e0e7ff' stroke-opacity='0.45' stroke-width='4'/%3E%3Ccircle cx='-228' cy='-65' r='22' fill='%23818cf8' fill-opacity='0.85' stroke='%23e0e7ff' stroke-opacity='0.45' stroke-width='4'/%3E%3C/g%3E%3Cline x1='260' y1='780' x2='1180' y2='120' stroke='%2338bdf8' stroke-opacity='0.18' stroke-width='1.5' stroke-dasharray='8 8'/%3E%3C/svg%3E"),
                 linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-                radial-gradient(circle at 80% 25%, rgba(14, 165, 233, 0.12), transparent 55%),
-                linear-gradient(135deg, #0f172a 0%, #020617 100%);
-            background-size: cover, 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+                linear-gradient(to right, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+            background-size: cover, 24px 24px, 24px 24px, 120px 120px, 120px 120px;
             background-position: center, center, center, center, center;
-            background-repeat: no-repeat, repeat, repeat, no-repeat, no-repeat;
+            background-repeat: no-repeat, repeat, repeat, repeat, repeat;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
 
-        /* Carrossel TikTok Shop */
-        .tt-carousel-wrapper {
-            position: relative;
-            max-width: 390px;
-            margin: 0 auto;
+        .acrylic {
+            background: rgba(248, 250, 252, 0.84);
+            backdrop-filter: blur(24px) saturate(145%);
+            -webkit-backdrop-filter: blur(24px) saturate(145%);
         }
-        .tt-carousel {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            border-radius: 16px;
-            scrollbar-width: none;
+        .dark .acrylic {
+            background: rgba(18, 24, 38, 0.82);
+            backdrop-filter: blur(24px) saturate(145%);
+            -webkit-backdrop-filter: blur(24px) saturate(145%);
         }
-        .tt-carousel::-webkit-scrollbar {
-            display: none;
-        }
-        .tt-card {
-            flex: 0 0 100%;
-            scroll-snap-align: center;
+
+        .win-window {
+            position: absolute;
+            border-radius: 12px;
+            box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255,255,255,0.55);
             display: flex;
             flex-direction: column;
-            text-align: left;
-            padding: 16px;
-            box-sizing: border-box;
-        }
-        .tt-card-img-wrap {
-            width: 100%;
-            height: 270px;
-            border-radius: 12px;
             overflow: hidden;
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
-        .tt-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
+        .dark .win-window {
+            box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255,255,255,0.12);
         }
-        .tt-nav-btn {
-            position: absolute;
-            top: 38%;
-            transform: translateY(-50%);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.05rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
+        .win-window.maximized {
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            max-width: 100vw !important;
+            height: calc(100dvh - 52px) !important;
+            border-radius: 0 !important;
         }
-        .tt-prev { left: 8px; }
-        .tt-next { right: 8px; }
-        .tt-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #cbd5e1;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
+        @media (max-width: 767px) {
+            .win-window {
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                height: calc(100dvh - 52px) !important;
+                border-radius: 0 !important;
+            }
+            #start-menu:not(.hidden) {
+                display: flex !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 52px !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                max-height: calc(100dvh - 52px) !important;
+                transform: none !important;
+                border-radius: 16px 16px 0 0 !important;
+            }
+            #inbox-panel:not(.hidden) {
+                display: flex !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 52px !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                transform: none !important;
+                border-radius: 0 !important;
+            }
+            .desktop-badge {
+                display: none !important;
+            }
         }
-        .dark .tt-dot {
-            background: #475569;
+
+        @keyframes slideUpDesktop {
+            from { opacity: 0; transform: translate(-50%, 16px) scale(0.98); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
         }
-        .tt-dot.active {
-            background: #fe2c55;
-            transform: scale(1.25);
+        @keyframes slideUpMobile {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
+        .animate-start-menu { animation: slideUpDesktop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @media (max-width: 767px) {
+            .animate-start-menu { animation: slideUpMobile 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        }
+
+        @keyframes fadeInWin {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-win { animation: fadeInWin 0.18s ease-out forwards; }
+
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(24px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-slide-left { animation: slideLeft 0.18s ease-out forwards; }
+
+        /* Carrossel TikTok Shop */
+        .tt-carousel-wrapper { position: relative; max-width: 340px; margin: 0 auto; }
+        .tt-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 12px; scrollbar-width: none; }
+        .tt-carousel::-webkit-scrollbar { display: none; }
+        .tt-card { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; padding: 14px; box-sizing: border-box; }
+        .tt-card-img-wrap { width: 100%; height: 220px; border-radius: 10px; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
+        .tt-card img { width: 100%; height: 100%; object-fit: cover; }
+        .tt-nav-btn { position: absolute; top: 38%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; font-weight: bold; }
+        .tt-prev { left: 6px; }
+        .tt-next { right: 6px; }
+        .tt-dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; border: none; padding: 0; cursor: pointer; }
+        .tt-dot.active { background: #fe2c55; transform: scale(1.25); }
     </style>
 
     <script>
         const GITHUB_BASE_URL = 'https://danielcnn.github.io/modelosemgeogebra/';
-
         function handleOriginalImageError(imgEl, filename) {
             if (!imgEl.dataset.triedGithub) {
                 imgEl.dataset.triedGithub = 'true';
@@ -176,565 +210,506 @@
         }
     </script>
 </head>
-<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+<body class="geogebra-wallpaper text-slate-800 dark:text-slate-100 font-sans antialiased">
 
-    <!-- ==================== LIGHTBOX ==================== -->
-    <div id="image-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4" role="dialog" aria-modal="true" onclick="fecharLightbox(event)">
-        <div class="relative max-w-4xl w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-fade-in" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-3.5">
-                <div>
-                    <span id="lightbox-category" class="inline-block rounded-full bg-brand-50 dark:bg-brand-900/50 px-2.5 py-0.5 text-[11px] font-bold text-brand-600 dark:text-brand-300 mb-0.5">Modelo</span>
-                    <h3 id="lightbox-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Título da Construção</h3>
-                </div>
-                <button onclick="fecharLightbox()" aria-label="Fechar ampliação" class="rounded-xl p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-white transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="bg-white dark:bg-slate-950 p-4 flex items-center justify-center max-h-[70vh] overflow-auto">
-                <img id="lightbox-img" src="" alt="Desenho original ampliado" class="max-h-[62vh] w-auto rounded-lg border border-brand-500/30 shadow-md object-contain">
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 px-5 py-3.5">
-                <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl"></p>
-                <div class="flex items-center gap-2 ml-auto">
-                    <button onclick="fecharLightbox()" class="rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">Fechar</button>
-                    <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-geogebra-500 hover:bg-geogebra-600 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-colors">
-                        <span>Acessar no GeoGebra</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- ==================== ÁREA DE TRABALHO LIMPA (TUDO NO MENU INICIAR) ==================== -->
+    <main id="desktop" class="relative w-full h-[calc(100dvh-52px)] overflow-hidden" onclick="handleDesktopClick(event)">
 
-    <!-- ==================== CABEÇALHO ENXUTO ==================== -->
-    <header class="sticky top-0 z-40 w-full border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-sm">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-            <a href="#" class="flex items-center gap-3 group shrink-0">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm group-hover:border-geogebra-500 transition-colors p-1.5">
-                    <svg viewBox="0 0 100 100" class="h-full w-full" aria-label="Símbolo do GeoGebra" role="img">
-                        <ellipse cx="50" cy="52" rx="34" ry="30" transform="rotate(-22 50 52)" fill="none" stroke="#666666" stroke-width="5" class="dark:stroke-slate-300"/>
-                        <circle cx="51" cy="21" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                        <circle cx="80" cy="40" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                        <circle cx="71" cy="75" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                        <circle cx="31" cy="77" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                        <circle cx="19" cy="44" r="8" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                    </svg>
-                </div>
-                <div>
-                    <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
-                        Matemática Dinâmica
-                    </span>
-                    <span class="block text-[11px] font-semibold text-geogebra-500 tracking-wide mt-0.5">
-                        Modelos em GeoGebra
-                    </span>
-                </div>
-            </a>
-
-            <!-- Navegação Principal -->
-            <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-1 text-sm font-semibold">
-                <a href="#galeria-applets" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-geogebra-500 transition-colors">Modelos</a>
-                <a href="#laboratorio-ggb" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-geogebra-500 transition-colors">Classic</a>
-                <a href="#indice-licoes" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-500 transition-colors">Lições</a>
-                <a href="#blog-diario" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#9b2226] transition-colors">Blog</a>
-                <a href="#sigma-os" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-sky-500 transition-colors">Sigma OS</a>
-                <a href="#livros-amazon" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-amber-500 transition-colors">Livros</a>
-                <a href="#tiktok-shop" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#fe2c55] transition-colors">Destaques</a>
-                <a href="#indice-portal" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-geogebra-500 transition-colors">Índice</a>
-                <a href="https://danielcnn.github.io/modelosemgeogebra/vestibular.html" target="_blank" rel="noopener noreferrer" class="ml-1 rounded-lg bg-purple-600 hover:bg-purple-700 px-3.5 py-1.5 text-white shadow-sm transition-colors">Vestibular ↗</a>
-                <a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="ml-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 text-brand-600 dark:text-sky-400 hover:bg-brand-50 dark:hover:bg-slate-800 transition-colors">Comunidade ↗</a>
-            </nav>
-
-            <div class="flex items-center gap-2">
-                <button id="theme-toggle" aria-label="Alternar modo claro/escuro" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
-                    <svg id="theme-icon-sun" class="hidden w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <svg id="theme-icon-moon" class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                </button>
-
-                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                </button>
+        <!-- Selo discreto no canto superior esquerdo -->
+        <div class="desktop-badge pointer-events-none fixed top-4 left-4 flex items-center gap-2.5 px-3.5 py-2 rounded-xl acrylic border border-white/60 dark:border-slate-700/60 shadow-sm">
+            <svg viewBox="0 0 100 100" class="w-6 h-6 shrink-0">
+                <ellipse cx="50" cy="52" rx="34" ry="30" transform="rotate(-22 50 52)" fill="none" stroke="#666666" stroke-width="6" class="dark:stroke-slate-300"/>
+                <circle cx="51" cy="21" r="9" fill="#6666FF"/>
+                <circle cx="80" cy="40" r="9" fill="#6666FF"/>
+                <circle cx="71" cy="75" r="9" fill="#6666FF"/>
+                <circle cx="31" cy="77" r="9" fill="#6666FF"/>
+                <circle cx="19" cy="44" r="9" fill="#6666FF"/>
+            </svg>
+            <div>
+                <div class="text-xs font-extrabold leading-none">Matemática Dinâmica</div>
+                <div class="text-[10px] font-semibold text-geogebra-600 dark:text-emerald-400">Clique no botão Iniciar abaixo</div>
             </div>
         </div>
 
-        <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-1 text-sm font-semibold">
-            <a href="#galeria-applets" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Modelos em GeoGebra</a>
-            <a href="#laboratorio-ggb" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 text-geogebra-600 dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800">GeoGebra Classic Online</a>
-            <a href="#indice-licoes" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Lições e Quizzes</a>
-            <a href="#blog-diario" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 text-[#9b2226] dark:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800">Blog — Diário da Matemática</a>
-            <a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 bg-amber-500 text-slate-950 hover:bg-amber-600 transition-colors">Projeto Geogebra 2027 ↗</a>
-            <a href="https://danielcnn.github.io/modelosemgeogebra/vestibular.html" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 bg-purple-600 text-white hover:bg-purple-700 transition-colors">Vestibular ↗</a>
-            <a href="#sigma-os" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Sigma OS (Linux)</a>
-            <a href="#livros-amazon" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Livros e eBooks</a>
-            <a href="#tiktok-shop" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 text-[#fe2c55] hover:bg-slate-100 dark:hover:bg-slate-800">Destaques TikTok Shop</a>
-            <a href="#indice-portal" onclick="toggleMobileMenu()" class="block rounded-lg px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800">Índice Completo</a>
-            <a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2.5 text-brand-500 hover:bg-slate-100 dark:hover:bg-slate-800">Comunidade no Telegram ↗</a>
-        </div>
-    </header>
-
-    <!-- ==================== HERO ==================== -->
-    <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 math-grid-bg">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7">
-                    <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 px-3.5 py-1 text-xs font-bold text-geogebra-600 dark:text-emerald-400 mb-5">
-                        GeoGebra &bull; Cálculo &bull; Métodos Numéricos &bull; MATLAB
-                    </span>
-
-                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-5">
-                        Matemática <span class="text-geogebra-500">dinâmica</span>
-                    </h1>
-
-                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-7 max-w-2xl">
-                        Applets interativos, tutoriais passo a passo e algoritmos em MATLAB para estudar geometria, álgebra, cálculo e métodos numéricos de forma visual e direta. Feito para professores, estudantes e entusiastas da matemática.
-                    </p>
-
-                    <div class="flex flex-wrap gap-3">
-                        <a href="#galeria-applets" class="inline-flex items-center gap-2 rounded-xl bg-geogebra-500 hover:bg-geogebra-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-geogebra-500/20 transition-all">
-                            Explorar Modelos
-                        </a>
-                        <a href="#laboratorio-ggb" class="inline-flex items-center gap-2 rounded-xl border border-geogebra-500/40 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 px-5 py-3 text-sm font-bold text-geogebra-600 dark:text-emerald-400 transition-all">
-                            Abrir GeoGebra Classic
-                        </a>
-                        <a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-5 py-3 text-sm font-bold text-slate-950 shadow-md shadow-amber-500/20 transition-all">
-                            <span>Projeto Geogebra 2027</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                        </a>
-                        <a href="https://danielcnn.github.io/modelosemgeogebra/vestibular.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-purple-600 hover:bg-purple-700 px-5 py-3 text-sm font-bold text-white shadow-md shadow-purple-600/20 transition-all">
-                            <span>Vestibular</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                        </a>
-                        <a href="#indice-licoes" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 px-5 py-3 text-sm font-bold text-white transition-all">
-                            Ver Lições
-                        </a>
-                        <a href="#indice-portal" class="inline-flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-5 py-3 text-sm font-bold text-slate-800 dark:text-slate-100 transition-all">
-                            Índice Completo
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Destaques Recentes -->
-                <div class="lg:col-span-5">
-                    <div class="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-3">
-                        <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Destaques do Portal</span>
-                        </div>
-
-                        <a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-geogebra-500 transition-colors group">
-                            <div>
-                                <span class="block text-sm font-bold text-slate-900 dark:text-white group-hover:text-geogebra-500">Novos Modelos 2027</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">Construções geométricas recentes</span>
-                            </div>
-                            <span class="rounded-full bg-geogebra-500/15 px-2.5 py-0.5 text-[10px] font-bold text-geogebra-600 dark:text-emerald-400">NOVO</span>
-                        </a>
-
-                        <a href="#blog-diario" class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-[#9b2226] transition-colors group">
-                            <div>
-                                <span class="block text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#9b2226]">Blog — Diário da Matemática</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">Edição 2027 com crônicas e álgebra</span>
-                            </div>
-                            <span class="text-[#9b2226] font-bold">↓</span>
-                        </a>
-
-                        <a href="#sigma-os" class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-sky-500 transition-colors group">
-                            <div>
-                                <span class="block text-sm font-bold text-slate-900 dark:text-white group-hover:text-sky-500">Sigma OS (Linux + GeoGebra)</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">Sistema pronto baseado no LMDE 7</span>
-                            </div>
-                            <span class="text-sky-500 font-bold">↓</span>
-                        </a>
-
-                        <a href="https://www.youtube.com/@GeogebraOficial/community" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-brand-500 transition-colors group">
-                            <div>
-                                <span class="block text-sm font-bold text-slate-900 dark:text-white group-hover:text-brand-500">Comunidade no YouTube</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">Applets e atualizações em vídeo</span>
-                            </div>
-                            <span class="text-brand-500 font-bold">↗</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== GALERIA DE MODELOS ==================== -->
-    <section id="galeria-applets" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Modelos &amp; Desenhos em GeoGebra</h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Clique na imagem para ampliar ou em <strong>Acessar</strong> para abrir o applet interativo.</p>
-                </div>
-
-                <div class="relative w-full md:w-80">
+        <!-- ==================== MENU INICIAR (CENTRAL COM TODOS OS RECURSOS) ==================== -->
+        <div id="start-menu" class="animate-start-menu fixed md:absolute bottom-3 md:left-1/2 md:-translate-x-1/2 w-[94vw] max-w-[680px] max-h-[calc(100dvh-64px)] md:max-h-[calc(100dvh-84px)] flex flex-col rounded-2xl acrylic border border-white/70 dark:border-slate-700/80 shadow-2xl z-[9990] overflow-hidden">
+            <!-- Topo do Menu: Pesquisa -->
+            <div class="p-5 pb-3 shrink-0">
+                <div class="relative">
                     <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </span>
-                    <input id="searchInput" type="text" placeholder="Buscar modelo (ex: Viviani, Bissecção...)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 pl-11 pr-10 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-geogebra-500 focus:ring-2 focus:ring-geogebra-500/20 focus:outline-none transition-all">
-                    <button id="clearSearchBtn" onclick="limparBusca()" class="hidden absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Limpar busca">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
+                    <input id="startSearchInput" type="text" placeholder="Pesquisar modelos, lições, Jornal, Blog, Sigma OS ou links..." class="w-full rounded-full bg-white/90 dark:bg-slate-900/90 border border-slate-300/80 dark:border-slate-700 pl-10 pr-9 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" oninput="syncSearch(this.value)">
+                    <button id="clearSearchBtn" onclick="limparBusca()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs">✕</button>
                 </div>
             </div>
 
-            <div class="flex flex-wrap gap-2" id="filter-buttons">
-                <button data-filter="Todos" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold bg-geogebra-500 text-white shadow-sm transition-all">Todos</button>
-                <button data-filter="Geometria" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Geometria</button>
-                <button data-filter="Funções & Álgebra" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Funções &amp; Álgebra</button>
-                <button data-filter="Métodos Numéricos" class="filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Métodos Numéricos</button>
-            </div>
-        </div>
-
-        <div class="mt-4 flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1">
-            <span id="results-counter"></span>
-        </div>
-
-        <div id="applets-grid" class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-        <div id="empty-applets-msg" class="hidden mt-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center bg-white dark:bg-slate-900">
-            <p class="text-base font-bold text-slate-700 dark:text-slate-200">Nenhum modelo encontrado para esta pesquisa.</p>
-            <button onclick="limparBusca()" class="mt-4 rounded-xl bg-geogebra-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-geogebra-600 transition-colors">Mostrar todos os modelos</button>
-        </div>
-    </section>
-
-    <!-- ==================== LABORATÓRIO GEOGEBRA CLASSIC (SOB DEMANDA) ==================== -->
-    <section id="laboratorio-ggb" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/30 p-5 sm:p-6 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Conteúdo rolável do Menu Iniciar -->
+            <div class="px-5 pb-5 overflow-y-auto flex-1 space-y-5">
+                <!-- Seção: Fixados (Principais Apps) -->
                 <div>
-                    <span class="inline-block rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 px-3 py-0.5 text-xs font-bold text-geogebra-600 dark:text-emerald-400 mb-1.5">
-                        Calculadora &amp; Construção Livre
-                    </span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
-                        GeoGebra Classic Online
-                    </h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                        Experimente funções, geometria e cálculo sem sair do portal (carrega sob demanda para manter o site leve) ou abra em tela cheia.
-                    </p>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">Fixados</span>
+                        <button onclick="openWindow('win-indice'); toggleStartMenu(false);" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-white/70 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-colors">Índice completo ›</button>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                        <button onclick="openWindow('win-modelos'); toggleStartMenu(false);" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center p-1.5 mb-1.5">
+                                <svg viewBox="0 0 100 100" class="w-full h-full">
+                                    <ellipse cx="50" cy="52" rx="34" ry="30" transform="rotate(-22 50 52)" fill="none" stroke="#666666" stroke-width="6" class="dark:stroke-slate-300"/>
+                                    <circle cx="51" cy="21" r="9" fill="#6666FF"/>
+                                    <circle cx="80" cy="40" r="9" fill="#6666FF"/>
+                                    <circle cx="71" cy="75" r="9" fill="#6666FF"/>
+                                    <circle cx="31" cy="77" r="9" fill="#6666FF"/>
+                                    <circle cx="19" cy="44" r="9" fill="#6666FF"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Modelos GeoGebra</span>
+                        </button>
+
+                        <button onclick="openWindow('win-classic'); toggleStartMenu(false);" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-geogebra-500 text-white shadow-sm flex items-center justify-center text-xl font-bold mb-1.5">ƒ</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">GeoGebra Classic</span>
+                        </button>
+
+                        <button onclick="openWindow('win-licoes'); toggleStartMenu(false);" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">📘</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Lições &amp; Quizzes</span>
+                        </button>
+
+                        <button onclick="openWindow('win-blog'); toggleStartMenu(false);" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">✍️</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Blog &amp; Revista</span>
+                        </button>
+
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/jornal-geogebra.html" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-rose-600 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">📰</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Jornal GeoGebra</span>
+                        </a>
+
+                        <button onclick="openWindow('win-sigma'); toggleStartMenu(false);" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-purple-600 text-white shadow-sm flex items-center justify-center text-xl font-extrabold mb-1.5">Σ</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Sigma OS (Linux)</span>
+                        </button>
+
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 shadow-sm flex items-center justify-center text-xl mb-1.5">⭐</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Projeto 2027</span>
+                        </a>
+
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/vestibular.html" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-purple-600 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">🎓</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Vestibular</span>
+                        </a>
+
+                        <button onclick="openWindow('win-loja'); toggleStartMenu(false);" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-[#fe2c55] text-white shadow-sm flex items-center justify-center text-xl mb-1.5">🛍️</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Destaques &amp; Livros</span>
+                        </button>
+
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">✨</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Novos 2027</span>
+                        </a>
+
+                        <a href="https://link.amazon/B0bhQ34xP" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">📚</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Livros Amazon</span>
+                        </a>
+
+                        <a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">💬</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Telegram</span>
+                        </a>
+
+                        <a href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-red-600 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">▶️</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">YouTube</span>
+                        </a>
+
+                        <button onclick="openWindow('win-indice'); toggleStartMenu(false);" class="flex flex-col items-center p-2.5 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-slate-700 text-white shadow-sm flex items-center justify-center text-xl mb-1.5">📂</div>
+                            <span class="text-[11px] font-semibold text-center leading-tight">Índice Completo</span>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <button id="btn-toggle-ggb" onclick="toggleGeoGebraClassic()" class="inline-flex items-center gap-2 rounded-xl bg-geogebra-500 hover:bg-geogebra-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors">
-                        <span id="btn-toggle-ggb-text">Abrir GeoGebra Classic aqui</span>
-                    </button>
-                    <a href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors">
-                        <span>Tela cheia</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <!-- Seção: Recomendados (Acesso rápido aos applets) -->
+                <div>
+                    <div class="text-xs font-extrabold text-slate-700 dark:text-slate-200 mb-2">Applets em Destaque</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="start-recommended-list"></div>
+                </div>
+            </div>
+
+            <!-- Rodapé do Menu Iniciar -->
+            <div class="px-5 py-3 bg-white/50 dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between text-xs shrink-0">
+                <div class="flex items-center gap-2 font-bold">
+                    <span class="w-7 h-7 rounded-full bg-geogebra-500 text-white flex items-center justify-center text-xs">M</span>
+                    <span>Matemática Dinâmica</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleTheme()" class="px-3 py-1 rounded-lg bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 font-semibold transition-colors">Alternar Tema</button>
+                    <button onclick="toggleStartMenu(false)" class="px-3 py-1 rounded-lg hover:bg-slate-200/80 dark:hover:bg-slate-700 font-semibold" title="Fechar Menu Iniciar">Recolher</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== JANELA 1: EXPLORADOR DE MODELOS ==================== -->
+        <div id="win-modelos" class="win-window acrylic hidden" style="top: 32px; left: 120px; width: 920px; height: 590px;" onmousedown="focusWindow('win-modelos')">
+            <div class="win-titlebar flex items-center justify-between px-3 h-10 bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/80 dark:border-slate-700/80 cursor-move shrink-0">
+                <div class="flex items-center gap-2 text-xs font-bold">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-geogebra-500"></span>
+                    <span>Explorador de Modelos &mdash; Matemática Dinâmica</span>
+                </div>
+                <div class="flex items-center">
+                    <button onclick="toggleMaximize('win-modelos')" class="w-10 h-10 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-xs">☐</button>
+                    <button onclick="closeWindow('win-modelos')" class="w-10 h-10 flex items-center justify-center hover:bg-red-500 hover:text-white text-sm">✕</button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-white/40 dark:bg-slate-800/40 border-b border-slate-200/70 dark:border-slate-700/70 shrink-0">
+                <div class="flex flex-wrap gap-1.5" id="filter-buttons">
+                    <button data-filter="Todos" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-geogebra-500 text-white">Todos</button>
+                    <button data-filter="Geometria" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-white/80 dark:bg-slate-800">Geometria</button>
+                    <button data-filter="Funções & Álgebra" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-white/80 dark:bg-slate-800">Funções &amp; Álgebra</button>
+                    <button data-filter="Métodos Numéricos" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-white/80 dark:bg-slate-800">Métodos Numéricos</button>
+                </div>
+                <span id="results-counter" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400"></span>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 bg-white/50 dark:bg-slate-950/40 selectable">
+                <div id="applets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                <div id="empty-applets-msg" class="hidden mt-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+                    <p class="text-sm font-bold">Nenhum modelo encontrado.</p>
+                    <button onclick="limparBusca()" class="mt-3 rounded-lg bg-geogebra-500 px-4 py-2 text-xs font-bold text-white">Mostrar todos</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== JANELA 2: GEOGEBRA CLASSIC ==================== -->
+        <div id="win-classic" class="win-window acrylic hidden" style="top: 44px; left: 150px; width: 940px; height: 600px;" onmousedown="focusWindow('win-classic')">
+            <div class="win-titlebar flex items-center justify-between px-3 h-10 bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/80 dark:border-slate-700/80 cursor-move shrink-0">
+                <div class="flex items-center gap-2 text-xs font-bold">
+                    <span class="px-1.5 py-0.5 rounded bg-geogebra-500 text-white text-[10px]">ƒ</span>
+                    <span>GeoGebra Classic Online</span>
+                </div>
+                <div class="flex items-center">
+                    <a href="https://www.geogebra.org/classic" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 mr-1 rounded text-[11px] font-semibold bg-emerald-500/15 text-geogebra-600 dark:text-emerald-400">Tela cheia ↗</a>
+                    <button onclick="toggleMaximize('win-classic')" class="w-10 h-10 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-xs">☐</button>
+                    <button onclick="closeWindow('win-classic')" class="w-10 h-10 flex items-center justify-center hover:bg-red-500 hover:text-white text-sm">✕</button>
+                </div>
+            </div>
+            <div class="flex-1 bg-white dark:bg-slate-950 overflow-hidden relative">
+                <div id="ggb-loading" class="absolute inset-0 flex items-center justify-center text-sm font-semibold text-slate-500">Carregando GeoGebra Classic...</div>
+                <div id="ggb-element" class="w-full h-full"></div>
+            </div>
+        </div>
+
+        <!-- ==================== JANELA 3: LIÇÕES & QUIZZES ==================== -->
+        <div id="win-licoes" class="win-window acrylic hidden" style="top: 66px; left: 210px; width: 620px; height: 400px;" onmousedown="focusWindow('win-licoes')">
+            <div class="win-titlebar flex items-center justify-between px-3 h-10 bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/80 dark:border-slate-700/80 cursor-move shrink-0">
+                <div class="flex items-center gap-2 text-xs font-bold"><span>📘</span><span>Lições &amp; Quizzes no GeoGebra</span></div>
+                <div class="flex items-center">
+                    <button onclick="toggleMaximize('win-licoes')" class="w-10 h-10 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-xs">☐</button>
+                    <button onclick="closeWindow('win-licoes')" class="w-10 h-10 flex items-center justify-center hover:bg-red-500 hover:text-white text-sm">✕</button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 bg-white/60 dark:bg-slate-900/60 selectable space-y-4">
+                <div>
+                    <span class="inline-block rounded-full bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 px-3 py-0.5 text-[11px] font-bold text-brand-600 dark:text-sky-300 mb-2">Lições Interativas</span>
+                    <h2 class="text-2xl font-extrabold">Como fazer quizzes no GeoGebra</h2>
+                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Aprenda na prática a montar atividades avaliativas interativas. Comece pela lição disponível abaixo.</p>
+                </div>
+                <article class="rounded-xl border border-emerald-500/40 bg-emerald-50/60 dark:bg-emerald-950/30 p-5">
+                    <span class="font-mono text-xs font-extrabold text-geogebra-600 dark:text-emerald-400">LIÇÃO 01</span>
+                    <h3 class="text-lg font-extrabold mt-1">Teorema de Pitágoras</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 mb-4">Quiz interativo passo a passo no GeoGebra.</p>
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/indicelicoes.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-geogebra-500 hover:bg-geogebra-600 px-5 py-2 text-sm font-bold text-white">Abrir lição →</a>
+                </article>
+            </div>
+        </div>
+
+        <!-- ==================== JANELA 4: SIGMA OS ==================== -->
+        <div id="win-sigma" class="win-window hidden bg-[#0b1020] text-white" style="top: 56px; left: 190px; width: 780px; height: 470px;" onmousedown="focusWindow('win-sigma')">
+            <div class="win-titlebar flex items-center justify-between px-3 h-10 bg-slate-900/90 border-b border-sky-500/20 cursor-move shrink-0">
+                <div class="flex items-center gap-2 text-xs font-bold text-sky-300"><span>Σ</span><span>Sigma OS &mdash; Linux + GeoGebra</span></div>
+                <div class="flex items-center">
+                    <button onclick="toggleMaximize('win-sigma')" class="w-10 h-10 flex items-center justify-center hover:bg-slate-800 text-xs">☐</button>
+                    <button onclick="closeWindow('win-sigma')" class="w-10 h-10 flex items-center justify-center hover:bg-red-500 hover:text-white text-sm">✕</button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center selectable">
+                <div class="md:col-span-7 space-y-3">
+                    <span class="inline-flex rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-0.5 text-xs font-bold text-sky-300">Linux &bull; LMDE 7</span>
+                    <h2 class="text-3xl font-extrabold bg-gradient-to-r from-sky-400 to-purple-400 bg-clip-text text-transparent">Sigma OS</h2>
+                    <p class="text-sm font-bold text-slate-200">Sistema Linux pronto com GeoGebra e Wine</p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Baseado no <strong>Linux Mint Debian Edition 7 (LMDE)</strong>, já vem configurado com GeoGebra e suporte ao Wine. Roda em modo Live direto pelo pendrive.</p>
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/sigma.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 px-5 py-2.5 text-sm font-extrabold text-slate-950">Acessar Página do Sigma OS ↗</a>
+                </div>
+                <div class="md:col-span-5">
+                    <a href="https://danielcnn.github.io/modelosemgeogebra/sigma.html" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-xl border border-sky-400/30 shadow-xl">
+                        <img src="01.jpg" alt="Área de trabalho do Sigma OS" class="w-full h-auto object-cover" onerror="handleOriginalImageError(this, '01.jpg')">
                     </a>
                 </div>
             </div>
+        </div>
 
-            <div id="ggb-classic-wrapper" class="hidden mt-5 pt-5 border-t border-slate-200 dark:border-slate-800">
-                <div id="ggb-loading" class="py-12 text-center text-sm font-semibold text-slate-500 dark:text-slate-400">
-                    Carregando GeoGebra Classic...
+        <!-- ==================== JANELA 5: DESTAQUES & LIVROS ==================== -->
+        <div id="win-loja" class="win-window acrylic hidden" style="top: 50px; left: 250px; width: 760px; height: 530px;" onmousedown="focusWindow('win-loja')">
+            <div class="win-titlebar flex items-center justify-between px-3 h-10 bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/80 dark:border-slate-700/80 cursor-move shrink-0">
+                <div class="flex items-center gap-2 text-xs font-bold"><span>🛍️</span><span>Destaques &amp; Biblioteca Recomendada</span></div>
+                <div class="flex items-center">
+                    <button onclick="toggleMaximize('win-loja')" class="w-10 h-10 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-xs">☐</button>
+                    <button onclick="closeWindow('win-loja')" class="w-10 h-10 flex items-center justify-center hover:bg-red-500 hover:text-white text-sm">✕</button>
                 </div>
-                <div id="ggb-element" class="w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700"></div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-5 bg-white/60 dark:bg-slate-950/50 space-y-5 selectable">
+                <div class="rounded-xl bg-white dark:bg-slate-900 border border-amber-500/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400">BIBLIOTECA RECOMENDADA</span>
+                        <h3 class="text-lg font-extrabold">Livros e eBooks sobre GeoGebra na Amazon</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Guias práticos para construções geométricas, cálculo e quizzes interativos.</p>
+                    </div>
+                    <a href="https://link.amazon/B0bhQ34xP" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-xs font-bold text-slate-950">Ver livros na Amazon ↗</a>
+                </div>
+                <div class="rounded-xl bg-white dark:bg-slate-900 border border-[#fe2c55]/30 p-4">
+                    <div class="text-center mb-3">
+                        <span class="text-[11px] font-bold text-[#fe2c55]">RECOMENDADOS &bull; TIKTOK SHOP</span>
+                        <h3 class="text-base font-extrabold">Destaques para Estudos e Aulas</h3>
+                    </div>
+                    <div class="tt-carousel-wrapper">
+                        <button class="tt-nav-btn tt-prev bg-white/95 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow" onclick="moveSlide(-1)">&#10094;</button>
+                        <button class="tt-nav-btn tt-next bg-white/95 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow" onclick="moveSlide(1)">&#10095;</button>
+                        <div class="tt-carousel bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800" id="ttCarousel">
+                            <div class="tt-card">
+                                <div class="tt-card-img-wrap bg-white dark:bg-slate-900"><img src="enem2027.jpg" alt="Apostilas ENEM" onerror="handleOriginalImageError(this, 'enem2027.jpg')"></div>
+                                <h4 class="text-sm font-extrabold mb-1 leading-snug">Apostila ENEM 2016-2025: 10 Anos de Provas e Gabaritos</h4>
+                                <span class="text-lg font-extrabold text-[#fe2c55]">R$ 75,89</span>
+                                <p class="text-[11px] text-slate-500 mb-3">&#11088; 4.8 (331) &bull; 2921 vendidos</p>
+                                <a class="block text-center rounded-lg bg-[#fe2c55] hover:bg-[#e02448] px-3 py-2 text-xs font-bold text-white" href="https://vt.tiktok.com/ZS9auBn4pfy9g-Swy0o/" target="_blank" rel="noopener noreferrer">Ver no TikTok Shop ↗</a>
+                            </div>
+                            <div class="tt-card">
+                                <div class="tt-card-img-wrap bg-white dark:bg-slate-900"><img src="projetor.jpg" alt="Projetor HY300" onerror="handleOriginalImageError(this, 'projetor.jpg')"></div>
+                                <h4 class="text-sm font-extrabold mb-1 leading-snug">Projetor 4K HD 150&quot; HY300 Magcubic (Wifi 6)</h4>
+                                <div class="flex items-baseline gap-2"><span class="rounded bg-[#fe2c55] px-1 py-0.5 text-[10px] font-bold text-white">-33%</span><span class="text-lg font-extrabold text-[#fe2c55]">R$ 200,00</span><span class="text-[11px] text-slate-400 line-through">R$ 300,00</span></div>
+                                <p class="text-[11px] text-slate-500 mb-3">3x R$ 66,66 sem juros &bull; Android e Wi-Fi 6</p>
+                                <a class="block text-center rounded-lg bg-[#fe2c55] hover:bg-[#e02448] px-3 py-2 text-xs font-bold text-white" href="https://vt.tiktok.com/ZS9auBcsycXB4-e2JNh" target="_blank" rel="noopener noreferrer">Ver no TikTok Shop ↗</a>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-2 mt-2" id="ttDots"></div>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
 
-    <!-- ==================== SEÇÃO: LIÇÕES DE QUIZZES ==================== -->
-    <section id="indice-licoes" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-brand-500/30 p-6 sm:p-8 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-8">
-                    <span class="inline-block rounded-full bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 px-3 py-1 text-xs font-bold text-brand-600 dark:text-sky-300 mb-3">
-                        Lições Interativas
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                        Como fazer quizzes no GeoGebra
-                    </h2>
-                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                        Aprenda na prática a montar atividades avaliativas interativas. Comece pela lição disponível abaixo — novas lições serão publicadas nesta página.
-                    </p>
+        <!-- ==================== JANELA 6: ÍNDICE COMPLETO ==================== -->
+        <div id="win-indice" class="win-window acrylic hidden" style="top: 76px; left: 180px; width: 820px; height: 430px;" onmousedown="focusWindow('win-indice')">
+            <div class="win-titlebar flex items-center justify-between px-3 h-10 bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/80 dark:border-slate-700/80 cursor-move shrink-0">
+                <div class="flex items-center gap-2 text-xs font-bold"><span>📂</span><span>Índice Completo do Site</span></div>
+                <div class="flex items-center">
+                    <button onclick="toggleMaximize('win-indice')" class="w-10 h-10 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-xs">☐</button>
+                    <button onclick="closeWindow('win-indice')" class="w-10 h-10 flex items-center justify-center hover:bg-red-500 hover:text-white text-sm">✕</button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 bg-white/65 dark:bg-slate-900/65 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs selectable">
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Aulas &amp; Materiais</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:underline font-medium">Projeto Geogebra 2027</a></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/indicelicoes.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-sky-400 hover:underline font-medium">Índice de Lições (Quizzes)</a></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Novos Modelos 2027</a></li>
+                        <li><button onclick="openWindow('win-classic')" class="text-geogebra-600 dark:text-emerald-400 hover:underline font-medium">GeoGebra Classic Online</button></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/vestibular.html" target="_blank" rel="noopener noreferrer" class="text-purple-600 dark:text-purple-400 hover:underline font-medium">Vestibular</a></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/quiz" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Quiz</a></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/atividades" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Atividades</a></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/fme" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Fundamentos de Mat. Elementar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Applets em Destaque</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/raio2" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Relação entre catetos e raio</a></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/quadrado" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Área do Quadrado (PROFMAT)</a></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/2" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Calculadora de raízes — Bissecção</a></li>
+                        <li><button onclick="openWindow('win-modelos')" class="hover:text-geogebra-500 hover:underline">Gráfico de funções</button></li>
+                        <li><button onclick="openWindow('win-modelos')" class="hover:text-geogebra-500 hover:underline">A proporção perfeita ϕ</button></li>
+                        <li><button onclick="openWindow('win-modelos')" class="hover:text-geogebra-500 hover:underline">Teorema de Viviani</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Publicações &amp; Sistema</h3>
+                    <ul class="space-y-2">
+                        <li><button onclick="openWindow('win-sigma')" class="text-sky-600 dark:text-sky-400 hover:underline font-medium">Sigma OS (Linux + GeoGebra)</button></li>
+                        <li><button onclick="openWindow('win-blog')" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Blog &amp; Revista (Janela)</button></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/jornal-geogebra.html" target="_blank" rel="noopener noreferrer" class="text-rose-600 dark:text-rose-400 hover:underline font-medium">Jornal GeoGebra</a></li>
+                        <li><a href="https://link.amazon/B0bhQ34xP" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:underline font-medium">Livros na Amazon</a></li>
+                        <li><button onclick="openWindow('win-loja')" class="text-[#fe2c55] hover:underline font-medium">Destaques TikTok Shop</button></li>
+                        <li><a href="https://danielcnn.github.io/modelosemgeogebra/3" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Coletânea de artigos</a></li>
+                        <li><a href="https://revistametematicainterativa.blogspot.com" target="_blank" rel="noopener noreferrer" class="hover:text-geogebra-500 hover:underline">Revista Matemática Interativa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Redes &amp; Comunidade</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 hover:underline">Telegram — Biblioteca Virtual</a></li>
+                        <li><a href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 hover:underline">YouTube</a></li>
+                        <li><a href="https://www.instagram.com/soseconectar" target="_blank" rel="noopener noreferrer" class="hover:text-pink-500 hover:underline">Instagram</a></li>
+                        <li><a href="https://www.tiktok.com/@geogebra25" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white hover:underline">TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== JANELA 7: FOTOS (LIGHTBOX) ==================== -->
+        <div id="win-fotos" class="win-window acrylic hidden" style="top: 60px; left: 230px; width: 720px; height: 510px;" onmousedown="focusWindow('win-fotos')">
+            <div class="win-titlebar flex items-center justify-between px-3 h-10 bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/80 dark:border-slate-700/80 cursor-move shrink-0">
+                <div class="flex items-center gap-2 text-xs font-bold"><span>🖼️</span><span id="lightbox-title">Visualizador de Fotos</span></div>
+                <div class="flex items-center">
+                    <button onclick="toggleMaximize('win-fotos')" class="w-10 h-10 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-xs">☐</button>
+                    <button onclick="closeWindow('win-fotos')" class="w-10 h-10 flex items-center justify-center hover:bg-red-500 hover:text-white text-sm">✕</button>
+                </div>
+            </div>
+            <div class="flex-1 bg-slate-950/90 p-4 flex items-center justify-center overflow-auto">
+                <img id="lightbox-img" src="" alt="Visualização ampliada" class="max-h-full max-w-full rounded-lg border border-white/10 object-contain">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-white/75 dark:bg-slate-900/80 border-t border-slate-200/70 dark:border-slate-700/70 shrink-0">
+                <div>
+                    <span id="lightbox-category" class="text-[10px] font-bold uppercase text-brand-500"></span>
+                    <p id="lightbox-desc" class="text-xs text-slate-700 dark:text-slate-300"></p>
+                </div>
+                <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-geogebra-500 hover:bg-geogebra-600 px-4 py-2 text-xs font-bold text-white">Acessar no GeoGebra ↗</a>
+            </div>
+        </div>
+
+        <!-- ==================== JANELA 8: BLOG & REVISTA ==================== -->
+        <div id="win-blog" class="win-window acrylic hidden" style="top: 48px; left: 165px; width: 860px; height: 540px;" onmousedown="focusWindow('win-blog')">
+            <div class="win-titlebar flex items-center justify-between px-3 h-10 bg-white/70 dark:bg-slate-900/70 border-b border-slate-200/80 dark:border-slate-700/80 cursor-move shrink-0">
+                <div class="flex items-center gap-2 text-xs font-bold"><span>✍️</span><span>Blog &amp; Publicações &mdash; Matemática Dinâmica</span></div>
+                <div class="flex items-center">
+                    <button onclick="toggleMaximize('win-blog')" class="w-10 h-10 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-xs">☐</button>
+                    <button onclick="closeWindow('win-blog')" class="w-10 h-10 flex items-center justify-center hover:bg-red-500 hover:text-white text-sm">✕</button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 bg-white/65 dark:bg-slate-950/50 space-y-5 selectable">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-4">
+                    <div>
+                        <span class="inline-block rounded-full bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 px-3 py-0.5 text-[11px] font-bold text-brand-600 dark:text-sky-300 mb-1.5">Blog &amp; Revista</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold">Artigos, Revista e Notas de Estudo</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">Textos, sequências didáticas, métodos numéricos e leituras complementares.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0"><a href="https://danielcnn.github.io/modelosemgeogebra/jornal-geogebra.html" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-rose-600 hover:bg-rose-700 px-4 py-2 text-xs font-bold text-white">Abrir Jornal ↗</a><a href="https://revistametematicainterativa.blogspot.com" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-brand-500 hover:bg-brand-600 px-4 py-2 text-xs font-bold text-white">Abrir Blogger ↗</a></div>
                 </div>
 
-                <div class="lg:col-span-4">
-                    <article class="rounded-2xl border border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/20 p-5">
-                        <span class="font-mono text-xs font-extrabold text-geogebra-600 dark:text-emerald-400">LIÇÃO 01</span>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 mb-1.5">
-                            Teorema de Pitágoras
-                        </h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
-                            Quiz interativo passo a passo no GeoGebra.
-                        </p>
-                        <a href="https://danielcnn.github.io/modelosemgeogebra/indicelicoes.html" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-geogebra-500 hover:bg-geogebra-600 px-4 py-2.5 text-sm font-bold text-white transition-colors">
-                            <span>Abrir lição</span>
-                            <span>→</span>
-                        </a>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <article class="rounded-xl border border-rose-500/40 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold text-rose-600 dark:text-rose-400">JORNAL</span>
+                            <h3 class="text-sm font-extrabold mt-1 mb-1.5">Jornal GeoGebra</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Edições jornalísticas, novidades, destaques de construções e cobertura matemática do portal.</p>
+                        </div>
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/jornal-geogebra.html" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">Abrir jornal →</a>
+                    </article>
+
+                    <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold text-geogebra-600 dark:text-emerald-400">REVISTA</span>
+                            <h3 class="text-sm font-extrabold mt-1 mb-1.5">Revista Matemática Interativa</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Postagens sobre geometria dinâmica, exploração visual de teoremas e ideias de atividades com o GeoGebra.</p>
+                        </div>
+                        <a href="https://revistametematicainterativa.blogspot.com" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-xs font-bold text-brand-600 dark:text-sky-400 hover:underline">Ler artigos →</a>
+                    </article>
+
+                    <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold text-brand-600 dark:text-sky-400">COLETÂNEA</span>
+                            <h3 class="text-sm font-extrabold mt-1 mb-1.5">Coletânea de Artigos &amp; Notas</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Compilado de materiais de apoio, demonstrações comentadas e referências para graduação e ensino básico.</p>
+                        </div>
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/3" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-xs font-bold text-brand-600 dark:text-sky-400 hover:underline">Acessar coletânea →</a>
+                    </article>
+
+                    <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="font-mono text-[10px] font-bold text-amber-600 dark:text-amber-400">GUIA 2027</span>
+                            <h3 class="text-sm font-extrabold mt-1 mb-1.5">Projeto GeoGebra &amp; Quizzes</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Roteiros práticos para estruturar avaliações interativas, gráficos e lições guiadas em sala de aula.</p>
+                        </div>
+                        <a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline">Ver manual →</a>
                     </article>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- ==================== SEÇÃO: BLOG DIÁRIO DA MATEMÁTICA ==================== -->
-    <section id="blog-diario" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-rose-500/30 p-6 sm:p-8 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-8 space-y-3">
-                    <span class="inline-flex items-center gap-2 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-3 py-1 text-xs font-bold text-[#9b2226] dark:text-rose-300">
-                        Blog &bull; Edição 2027
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                        Jornal da Matemática — Blog
-                    </h2>
-                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                        Este espaço reúne as edições do <strong>Jornal da Matemática</strong> em formato de jornal e caderno de estudos, comentando demonstrações visuais, resolução de sistemas lineares e aplicações diretas dos applets do GeoGebra em sala de aula.
-                    </p>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                        Destaques: método da comparação em sistemas de equações, interpretação geométrica no plano cartesiano e marcadores temáticos.
-                    </p>
+        <!-- ==================== CAIXA DE ENTRADA / NOTIFICAÇÕES ==================== -->
+        <aside id="inbox-panel" class="hidden absolute top-3 right-3 bottom-3 w-[320px] max-w-[92vw] rounded-2xl acrylic border border-white/60 dark:border-slate-700/80 shadow-2xl p-4 z-[9991] flex flex-col animate-slide-left">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-300/60 dark:border-slate-700/70">
+                <div>
+                    <h3 class="text-sm font-extrabold">Caixa de Entrada</h3>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Destaques &amp; Notificações do Portal</p>
                 </div>
-
-                <div class="lg:col-span-4">
-                    <div class="rounded-2xl border border-rose-500/30 bg-[#f7f4ed] dark:bg-slate-950 p-5 space-y-3">
-                        <span class="font-mono text-xs font-bold text-[#9b2226] dark:text-rose-400">EDIÇÃO 2027</span>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
-                            Leitura Completa no Blog
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                            Acesse a edição editorial com fórmulas, exemplos resolvidos e navegação por marcadores.
-                        </p>
-                        <a href="https://danielcnn.github.io/modelosemgeogebra/jornal-geogebra.html" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#9b2226] hover:bg-[#7f1b1e] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors">
-                            <span>Abrir Blog</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                        </a>
-                    </div>
-                </div>
+                <button onclick="toggleInbox(false)" class="p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700 text-xs">✕</button>
             </div>
-        </div>
-    </section>
-
-    <!-- ==================== SEÇÃO: SIGMA OS ==================== -->
-    <section id="sigma-os" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div class="relative overflow-hidden rounded-3xl bg-[#0b1020] border border-sky-500/30 p-6 sm:p-8 lg:p-10 text-white shadow-xl">
-            <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-purple-600/20 blur-3xl"></div>
-            <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl"></div>
-
-            <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-4">
-                    <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-bold text-sky-300">
-                        Linux &bull; LMDE 7
-                    </span>
-
-                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-                        <span class="bg-gradient-to-r from-sky-400 to-purple-400 bg-clip-text text-transparent">Sigma OS</span>
-                        <span class="block text-lg sm:text-xl font-bold text-slate-200 mt-1">
-                            Sistema Linux pronto com GeoGebra e Wine
-                        </span>
-                    </h2>
-
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                        Baseado no <strong>Linux Mint Debian Edition 7 (LMDE)</strong>, o Sigma OS já vem configurado com GeoGebra para aulas, estudos e modelagem matemática, além de suporte ao Wine. Roda em modo Live direto pelo pendrive ou pode ser instalado via Penguins' Eggs / Krill.
-                    </p>
-
-                    <div class="pt-1">
-                        <a href="https://danielcnn.github.io/modelosemgeogebra/sigma.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 px-6 py-3 text-sm font-extrabold text-slate-950 shadow-lg transition-all">
-                            <span>Acessar Página do Sigma OS</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5">
-                    <a href="https://danielcnn.github.io/modelosemgeogebra/sigma.html" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-2xl border border-sky-400/30 shadow-2xl group">
-                        <img src="01.jpg" alt="Área de trabalho do Sigma OS" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300" onerror="handleOriginalImageError(this, '01.jpg')">
-                    </a>
-                </div>
+            <div class="flex-1 overflow-y-auto py-3 space-y-2.5">
+                <a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="block rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 p-3 hover:border-geogebra-500">
+                    <span class="text-[10px] font-bold text-geogebra-600 dark:text-emerald-400">NOVO</span>
+                    <p class="text-xs font-bold">Novos Modelos 2027</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Construções geométricas recentes.</p>
+                </a>
+                <button onclick="openWindow('win-sigma'); toggleInbox(false);" class="w-full text-left block rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 p-3 hover:border-sky-500">
+                    <span class="text-[10px] font-bold text-sky-500">SISTEMA</span>
+                    <p class="text-xs font-bold">Sigma OS (Linux + GeoGebra)</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Sistema pronto baseado no LMDE 7.</p>
+                </button>
+                <a href="https://www.youtube.com/@GeogebraOficial/community" target="_blank" rel="noopener noreferrer" class="block rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 p-3 hover:border-red-500">
+                    <span class="text-[10px] font-bold text-red-500">YOUTUBE</span>
+                    <p class="text-xs font-bold">Comunidade no YouTube</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Applets e atualizações em vídeo.</p>
+                </a>
+                <a href="https://danielcnn.github.io/modelosemgeogebra/jornal-geogebra.html" target="_blank" rel="noopener noreferrer" class="block rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 p-3 hover:border-rose-500">
+                    <span class="text-[10px] font-bold text-rose-500">JORNAL</span>
+                    <p class="text-xs font-bold">Jornal GeoGebra</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Edição online em jornal-geogebra.html.</p>
+                </a>
+                                <button onclick="openWindow('win-blog'); toggleInbox(false);" class="w-full text-left block rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 p-3 hover:border-indigo-500">
+                    <span class="text-[10px] font-bold text-indigo-500">BLOG</span>
+                    <p class="text-xs font-bold">Blog &amp; Revista Matemática</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Artigos, coletânea e guia 2027.</p>
+                </button>
             </div>
+        </aside>
+    </main>
+
+    <!-- ==================== BARRA DE TAREFAS CENTRALIZADA ==================== -->
+    <footer class="fixed bottom-0 left-0 right-0 w-full max-w-[100vw] h-[52px] acrylic overflow-hidden border-t border-white/60 dark:border-slate-700/80 flex items-center justify-between px-3 z-[9999]">
+        <div class="hidden sm:flex items-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+            <a href="https://www.instagram.com/soseconectar" target="_blank" rel="noopener noreferrer" class="hover:text-pink-500">Instagram</a>
+            <span class="opacity-40">&bull;</span>
+            <a href="https://www.tiktok.com/@geogebra25" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white">TikTok</a>
         </div>
-    </section>
 
-    <!-- ==================== SEÇÃO: LIVROS NA AMAZON ==================== -->
-    <section id="livros-amazon" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-amber-500/40 p-6 sm:p-8 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div class="max-w-2xl">
-                    <span class="inline-block rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-400 mb-3">
-                        Biblioteca Recomendada
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                        Livros e eBooks sobre GeoGebra na Amazon
-                    </h2>
-                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                        Publicações digitais e guias práticos para acompanhar construções geométricas, sequências didáticas, cálculo e quizzes interativos — voltados tanto para estudantes quanto para professores.
-                    </p>
-                </div>
-
-                <div class="shrink-0">
-                    <a href="https://link.amazon/B0bhQ34xP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm transition-colors">
-                        <span>Ver livros na Amazon</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SEÇÃO: CARROSSEL TIKTOK SHOP ==================== -->
-    <section id="tiktok-shop" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-[#fe2c55]/30 p-6 sm:p-8 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-6 space-y-3 text-center lg:text-left">
-                    <span class="inline-block rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-3 py-1 text-xs font-bold text-[#fe2c55]">
-                        Recomendados &bull; TikTok Shop
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                        Destaques para Estudos e Aulas
-                    </h2>
-                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                        Confira uma seleção especial de materiais e equipamentos que ajudam na preparação para o ENEM e na apresentação de aulas e projetos. Deslize para o lado ou use as setas para navegar.
-                    </p>
-                </div>
-
-                <div class="lg:col-span-6">
-                    <div class="tt-carousel-wrapper">
-                        <button class="tt-nav-btn tt-prev bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white shadow-md hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" aria-label="Anterior" onclick="moveSlide(-1)">&#10094;</button>
-                        <button class="tt-nav-btn tt-next bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white shadow-md hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors" aria-label="Próximo" onclick="moveSlide(1)">&#10095;</button>
-
-                        <div class="tt-carousel bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-lg" id="ttCarousel">
-                            <div class="tt-card">
-                                <div class="tt-card-img-wrap bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                                    <img src="enem2027.jpg" alt="Apostilas para Enem 2016 a 2025" onerror="handleOriginalImageError(this, 'enem2027.jpg')">
-                                </div>
-                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1.5 leading-snug">
-                                    Apostila ENEM 2016-2025: 10 Anos de Provas e Gabaritos
-                                </h3>
-                                <div class="flex items-baseline gap-2 mb-1.5">
-                                    <span class="text-xl font-extrabold text-[#fe2c55]">R$ 75,89</span>
-                                </div>
-                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-                                    &#11088; 4.8 (331) &bull; 2921 vendidos<br>
-                                    12x R$ 7,42 com desconto de 13% de juros
-                                </p>
-                                <a class="block text-center rounded-xl bg-[#fe2c55] hover:bg-[#e02448] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors" href="https://vt.tiktok.com/ZS9auBn4pfy9g-Swy0o/" target="_blank" rel="noopener noreferrer">
-                                    Ver no TikTok Shop ↗
-                                </a>
-                            </div>
-
-                            <div class="tt-card">
-                                <div class="tt-card-img-wrap bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                                    <img src="projetor.jpg" alt="Projetor de Vídeo 4K HD HY300 Magcubic" onerror="handleOriginalImageError(this, 'projetor.jpg')">
-                                </div>
-                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1.5 leading-snug">
-                                    Projetor 4K HD 150&quot; HY300 Magcubic (Wifi 6)
-                                </h3>
-                                <div class="flex items-baseline gap-2 mb-1.5">
-                                    <span class="inline-block rounded bg-[#fe2c55] px-1.5 py-0.5 text-[11px] font-bold text-white">-33%</span>
-                                    <span class="text-xl font-extrabold text-[#fe2c55]">R$ 200,00</span>
-                                    <span class="text-xs text-slate-400 line-through">R$ 300,00</span>
-                                </div>
-                                <p class="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-                                    3x R$ 66,66 sem juros &bull; Android e Wi-Fi 6
-                                </p>
-                                <a class="block text-center rounded-xl bg-[#fe2c55] hover:bg-[#e02448] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors" href="https://vt.tiktok.com/ZS9auBcsycXB4-e2JNh" target="_blank" rel="noopener noreferrer">
-                                    Ver no TikTok Shop ↗
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="flex justify-center gap-2 mt-3" id="ttDots"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== ÍNDICE COMPLETO DO SITE ==================== -->
-    <section id="indice-portal" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-            <button onclick="toggleIndice()" class="w-full flex items-center justify-between px-6 py-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-left">
-                <div class="flex items-center gap-3">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-geogebra-500 text-white font-bold text-sm">≡</span>
-                    <div>
-                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">Índice Completo do Site</h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Todos os applets, seções de estudo, artigos e redes em um só lugar</p>
-                    </div>
-                </div>
-                <span id="indice-chevron" class="rounded-lg bg-white dark:bg-slate-700 px-3 py-1 text-xs font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600">
-                    Recolher ▲
-                </span>
+        <div class="flex items-center gap-2 mx-auto">
+            <button onclick="toggleStartMenu()" aria-label="Menu Iniciar" class="w-10 h-10 rounded-lg bg-white/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center p-2 shadow-sm transition-all" title="Abrir Menu Iniciar">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <ellipse cx="50" cy="52" rx="34" ry="30" transform="rotate(-22 50 52)" fill="none" stroke="#0078D7" stroke-width="6"/>
+                    <circle cx="51" cy="21" r="9" fill="#6666FF"/>
+                    <circle cx="80" cy="40" r="9" fill="#6666FF"/>
+                    <circle cx="71" cy="75" r="9" fill="#6666FF"/>
+                    <circle cx="31" cy="77" r="9" fill="#6666FF"/>
+                    <circle cx="19" cy="44" r="9" fill="#6666FF"/>
+                </svg>
             </button>
-
-            <div id="indice-body" class="p-6 border-t border-slate-100 dark:border-slate-800">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
-                    <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Aulas &amp; Materiais</h3>
-                        <ul class="space-y-2">
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/manual_geogebra_livro.html" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:underline font-medium">Projeto Geogebra 2027</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/indicelicoes.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-sky-400 hover:underline font-medium">Índice de Lições (Quizzes)</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/novosmodelos2027" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Novos Modelos 2027</a></li>
-                            <li><a href="#laboratorio-ggb" class="text-geogebra-600 dark:text-emerald-400 hover:underline font-medium">GeoGebra Classic Online</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/vestibular.html" target="_blank" rel="noopener noreferrer" class="text-purple-600 dark:text-purple-400 hover:underline font-medium">Vestibular</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/quiz" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Quiz</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/atividades" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Atividades</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/fme" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Fundamentos de Matemática Elementar</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Applets em Destaque</h3>
-                        <ul class="space-y-2">
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/raio2" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Relação entre catetos e raio</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/quadrado" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Área do Quadrado (PROFMAT)</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/2" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Calculadora de raízes — Bissecção</a></li>
-                            <li><a href="#grafico-funcoes" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Gráfico de funções</a></li>
-                            <li><a href="#proporcao-perfeita" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">A proporção perfeita ϕ</a></li>
-                            <li><a href="#teorema-viviani" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Teorema de Viviani</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Publicações &amp; Sistema</h3>
-                        <ul class="space-y-2">
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/diario_da_matematica_blog-v2027.html" target="_blank" rel="noopener noreferrer" class="text-[#9b2226] dark:text-rose-400 hover:underline font-medium">Blog — Diário da Matemática (2027)</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/sigma.html" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline font-medium">Sigma OS (Linux + GeoGebra)</a></li>
-                            <li><a href="https://link.amazon/B0bhQ34xP" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:underline font-medium">Livros na Amazon</a></li>
-                            <li><a href="#tiktok-shop" class="text-[#fe2c55] hover:underline font-medium">Destaques TikTok Shop</a></li>
-                            <li><a href="https://danielcnn.github.io/modelosemgeogebra/3" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Coletânea de artigos</a></li>
-                            <li><a href="https://revistametematicainterativa.blogspot.com" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-geogebra-500 hover:underline">Revista Matemática Interativa</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Redes &amp; Comunidade</h3>
-                        <ul class="space-y-2">
-                            <li><a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-brand-500 hover:underline">Telegram — Biblioteca Virtual</a></li>
-                            <li><a href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-red-500 hover:underline">YouTube</a></li>
-                            <li><a href="https://www.instagram.com/soseconectar" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-pink-500 hover:underline">Instagram</a></li>
-                            <li><a href="https://www.tiktok.com/@geogebra25" target="_blank" rel="noopener noreferrer" class="text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline">TikTok</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
         </div>
-    </section>
 
-    <!-- ==================== RODAPÉ ==================== -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            <div class="flex items-center gap-2.5">
-                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1">
-                    <svg viewBox="0 0 100 100" class="h-full w-full" aria-hidden="true">
-                        <ellipse cx="50" cy="52" rx="34" ry="30" transform="rotate(-22 50 52)" fill="none" stroke="#666666" stroke-width="6" class="dark:stroke-slate-300"/>
-                        <circle cx="51" cy="21" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                        <circle cx="80" cy="40" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                        <circle cx="71" cy="75" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                        <circle cx="31" cy="77" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                        <circle cx="19" cy="44" r="9" fill="#6666FF" stroke="#1e1b4b" stroke-width="2.5"/>
-                    </svg>
-                </span>
-                <span class="font-bold text-slate-800 dark:text-white">Matemática Dinâmica &bull; GeoGebra</span>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-5">
-                <a href="https://danielcnn.github.io/modelosemgeogebra/diario_da_matematica_blog-v2027.html" target="_blank" rel="noopener noreferrer" class="hover:text-[#9b2226]">Blog</a>
-                <a href="https://t.me/+rGXRUKRdZgsyYjcx" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500">Telegram</a>
-                <a href="https://www.youtube.com/@GeogebraOficial" target="_blank" rel="noopener noreferrer" class="hover:text-red-500">YouTube</a>
-                <a href="https://www.instagram.com/soseconectar" target="_blank" rel="noopener noreferrer" class="hover:text-pink-500">Instagram</a>
-                <a href="https://www.tiktok.com/@geogebra25" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white">TikTok</a>
-                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="font-bold text-geogebra-600 dark:text-emerald-400 hover:underline">Topo ↑</button>
-            </div>
+        <div class="flex items-center gap-1.5">
+            <button onclick="toggleTheme()" class="w-9 h-9 rounded-lg hover:bg-white/60 dark:hover:bg-slate-700/70 flex items-center justify-center text-sm" title="Alternar Tema"><span id="theme-icon">🌙</span></button>
+            <button onclick="toggleInbox()" class="relative w-9 h-9 rounded-lg hover:bg-white/60 dark:hover:bg-slate-700/70 flex items-center justify-center text-sm" title="Caixa de Entrada">
+                <span>🔔</span>
+                <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#fe2c55]"></span>
+            </button>
+            <button onclick="toggleInbox()" class="text-right leading-tight px-2 py-1 rounded-lg hover:bg-white/60 dark:hover:bg-slate-700/70">
+                <div id="win-clock" class="text-[11px] font-bold">00:00</div>
+                <div id="win-date" class="text-[10px] text-slate-600 dark:text-slate-400">01/01/2026</div>
+            </button>
         </div>
     </footer>
 
@@ -748,70 +723,160 @@
             { id: 'metodo-newton-raphson', title: 'Método de Newton-Raphson', category: 'Métodos Numéricos', description: 'Método numérico iterativo para encontrar raízes de funções.', img: 'newa.jpg', url: 'https://www.geogebra.org/classroom/gmf4pm9s' }
         ];
 
-        const appletsGrid = document.getElementById('applets-grid');
-        const resultsCounter = document.getElementById('results-counter');
-        const emptyAppletsMsg = document.getElementById('empty-applets-msg');
+        let topZ = 100;
         let currentCategory = 'Todos';
         let currentSearchTerm = '';
+        let ggbLoaded = false;
+
+        function focusWindow(id) {
+            const win = document.getElementById(id);
+            if (!win) return;
+            topZ++;
+            win.style.zIndex = topZ;
+        }
+        function openWindow(id) {
+            const win = document.getElementById(id);
+            if (!win) return;
+            win.classList.remove('hidden');
+            win.classList.add('animate-win');
+            focusWindow(id);
+            if (id === 'win-classic') loadGeoGebraClassic();
+        }
+        function closeWindow(id) {
+            document.getElementById(id)?.classList.add('hidden');
+        }
+        function toggleMaximize(id) {
+            const win = document.getElementById(id);
+            if (!win) return;
+            win.classList.toggle('maximized');
+            focusWindow(id);
+        }
+
+        function handleDesktopClick(e) {
+            if (e.target.id === 'desktop') {
+                toggleStartMenu(false);
+                toggleInbox(false);
+            }
+        }
+
+        document.querySelectorAll('.win-window').forEach(win => {
+            const bar = win.querySelector('.win-titlebar');
+            if (!bar) return;
+            let dragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
+            bar.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button') || e.target.closest('a')) return;
+                if (win.classList.contains('maximized') || window.innerWidth < 768) return;
+                dragging = true;
+                focusWindow(win.id);
+                startX = e.clientX; startY = e.clientY;
+                origX = win.offsetLeft; origY = win.offsetTop;
+            });
+            document.addEventListener('mousemove', (e) => {
+                if (!dragging) return;
+                win.style.left = Math.max(0, origX + (e.clientX - startX)) + 'px';
+                win.style.top = Math.max(0, origY + (e.clientY - startY)) + 'px';
+            });
+            document.addEventListener('mouseup', () => dragging = false);
+        });
+
+        function toggleStartMenu(force) {
+            const menu = document.getElementById('start-menu');
+            document.getElementById('inbox-panel').classList.add('hidden');
+            const show = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !show);
+        }
+        function toggleInbox(force) {
+            const panel = document.getElementById('inbox-panel');
+            document.getElementById('start-menu').classList.add('hidden');
+            const show = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !show);
+        }
+
+        function renderStartRecommended() {
+            const list = document.getElementById('start-recommended-list');
+            list.innerHTML = '';
+            appletsData.forEach(item => {
+                const a = document.createElement('a');
+                a.href = item.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'flex items-center gap-3 p-2 rounded-xl hover:bg-white/75 dark:hover:bg-slate-800/80 transition-colors';
+                a.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}" class="w-10 h-10 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0" onerror="handleOriginalImageError(this, '${item.img}')">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold truncate">${item.title}</div>
+                        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${item.category}</div>
+                    </div>
+                `;
+                list.appendChild(a);
+            });
+        }
 
         function renderApplets() {
+            const grid = document.getElementById('applets-grid');
+            const counter = document.getElementById('results-counter');
+            const emptyMsg = document.getElementById('empty-applets-msg');
             const filtered = appletsData.filter(item => {
-                const matchCategory = currentCategory === 'Todos' || item.category === currentCategory;
+                const matchCat = currentCategory === 'Todos' || item.category === currentCategory;
                 const matchSearch = item.title.toLowerCase().includes(currentSearchTerm) ||
                                     item.description.toLowerCase().includes(currentSearchTerm) ||
                                     item.category.toLowerCase().includes(currentSearchTerm);
-                return matchCategory && matchSearch;
+                return matchCat && matchSearch;
             });
-
-            appletsGrid.innerHTML = '';
+            grid.innerHTML = '';
             if (filtered.length === 0) {
-                emptyAppletsMsg.classList.remove('hidden');
-                resultsCounter.textContent = '0 modelos encontrados';
+                emptyMsg.classList.remove('hidden');
+                counter.textContent = '0 modelos';
                 return;
             }
-            emptyAppletsMsg.classList.add('hidden');
-            resultsCounter.textContent = filtered.length === 1
-                ? 'Exibindo 1 modelo'
-                : `Exibindo ${filtered.length} modelos`;
-
+            emptyMsg.classList.add('hidden');
+            counter.textContent = filtered.length === 1 ? '1 modelo' : `${filtered.length} modelos`;
             filtered.forEach(applet => {
                 const card = document.createElement('article');
-                card.id = applet.id;
-                card.className = 'group flex flex-col justify-between rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-geogebra-500 transition-all duration-300';
+                card.className = 'flex flex-col justify-between rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:border-geogebra-500 transition-all';
                 card.innerHTML = `
                     <div>
-                        <div class="relative h-56 w-full bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 p-2.5 flex items-center justify-center overflow-hidden">
-                            <img src="${applet.img}" alt="${applet.title}" class="max-h-full max-w-full w-auto h-auto rounded-lg border border-brand-500/30 object-contain cursor-zoom-in" onclick="abrirLightbox('${applet.img}', '${applet.title.replace(/'/g, "\'")}', '${applet.category}', '${applet.description.replace(/'/g, "\'")}', '${applet.url}')" onerror="handleOriginalImageError(this, '${applet.img}')">
-                            <span class="pointer-events-none absolute top-3 left-3 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-[11px] font-bold text-brand-500 shadow-sm">${applet.category}</span>
+                        <div class="relative h-40 w-full bg-white dark:bg-slate-950 p-2 flex items-center justify-center border-b border-slate-100 dark:border-slate-800">
+                            <img src="${applet.img}" alt="${applet.title}" class="max-h-full max-w-full rounded object-contain cursor-zoom-in" onclick="abrirLightbox('${applet.img}', '${applet.title.replace(/'/g, "\'")}', '${applet.category}', '${applet.description.replace(/'/g, "\'")}', '${applet.url}')" onerror="handleOriginalImageError(this, '${applet.img}')">
+                            <span class="absolute top-2 left-2 rounded-full bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10px] font-bold text-brand-500">${applet.category}</span>
                         </div>
-                        <div class="p-5">
-                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">${applet.title}</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${applet.description}</p>
+                        <div class="p-3.5">
+                            <h3 class="text-sm font-extrabold mb-1">${applet.title}</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">${applet.description}</p>
                         </div>
                     </div>
-                    <div class="px-5 pb-5 pt-2">
-                        <a href="${applet.url}" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-geogebra-500 hover:bg-geogebra-600 px-4 py-2.5 text-sm font-bold text-white transition-colors">Acessar ↗</a>
+                    <div class="px-3.5 pb-3.5">
+                        <a href="${applet.url}" target="_blank" rel="noopener noreferrer" class="block text-center rounded-lg bg-geogebra-500 hover:bg-geogebra-600 py-1.5 text-xs font-bold text-white">Acessar ↗</a>
                     </div>
                 `;
-                appletsGrid.appendChild(card);
+                grid.appendChild(card);
             });
         }
 
-        function atualizarBotoesFiltro(categoriaAtiva) {
+        function syncSearch(val) {
+            currentSearchTerm = val.trim().toLowerCase();
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', currentSearchTerm.length === 0);
+            if (currentSearchTerm.length > 0) {
+                openWindow('win-modelos');
+            }
+            renderApplets();
+        }
+        function limparBusca() {
+            currentSearchTerm = '';
+            currentCategory = 'Todos';
+            document.getElementById('startSearchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            atualizarBotoesFiltro('Todos');
+            renderApplets();
+        }
+        function atualizarBotoesFiltro(cat) {
             document.querySelectorAll('.filter-btn').forEach(b => {
-                const isActive = b.getAttribute('data-filter') === categoriaAtiva;
-                b.classList.toggle('bg-geogebra-500', isActive);
-                b.classList.toggle('text-white', isActive);
-                b.classList.toggle('font-bold', isActive);
-                b.classList.toggle('shadow-sm', isActive);
-                b.classList.toggle('bg-slate-100', !isActive);
-                b.classList.toggle('dark:bg-slate-800', !isActive);
-                b.classList.toggle('text-slate-700', !isActive);
-                b.classList.toggle('dark:text-slate-300', !isActive);
-                b.classList.toggle('font-medium', !isActive);
+                const active = b.getAttribute('data-filter') === cat;
+                b.className = active
+                    ? 'filter-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-geogebra-500 text-white'
+                    : 'filter-btn rounded-lg px-3 py-1.5 text-xs font-medium bg-white/80 dark:bg-slate-800';
             });
         }
-
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 currentCategory = btn.getAttribute('data-filter');
@@ -820,57 +885,6 @@
             });
         });
 
-        const searchInput = document.getElementById('searchInput');
-        const clearSearchBtn = document.getElementById('clearSearchBtn');
-        searchInput.addEventListener('input', (e) => {
-            currentSearchTerm = e.target.value.trim().toLowerCase();
-            clearSearchBtn.classList.toggle('hidden', currentSearchTerm.length === 0);
-            renderApplets();
-        });
-
-        function limparBusca() {
-            searchInput.value = '';
-            currentSearchTerm = '';
-            clearSearchBtn.classList.add('hidden');
-            currentCategory = 'Todos';
-            atualizarBotoesFiltro('Todos');
-            renderApplets();
-        }
-
-        let ggbLoaded = false;
-        function toggleGeoGebraClassic() {
-            const wrapper = document.getElementById('ggb-classic-wrapper');
-            const btnText = document.getElementById('btn-toggle-ggb-text');
-            const isHidden = wrapper.classList.toggle('hidden');
-
-            btnText.textContent = isHidden ? 'Abrir GeoGebra Classic aqui' : 'Ocultar GeoGebra Classic';
-
-            if (!isHidden && !ggbLoaded) {
-                ggbLoaded = true;
-                const script = document.createElement('script');
-                script.src = 'https://www.geogebra.org/apps/deployggb.js';
-                script.onload = () => {
-                    const containerWidth = document.getElementById('ggb-classic-wrapper').clientWidth || 900;
-                    const params = {
-                        appName: 'classic',
-                        width: containerWidth,
-                        height: 560,
-                        showToolBar: true,
-                        showAlgebraInput: true,
-                        showMenuBar: false,
-                        language: 'pt',
-                        appletOnLoad: () => {
-                            document.getElementById('ggb-loading').classList.add('hidden');
-                        }
-                    };
-                    const applet = new GGBApplet(params, true);
-                    applet.inject('ggb-element');
-                };
-                document.body.appendChild(script);
-            }
-        }
-
-        const imageLightbox = document.getElementById('image-lightbox');
         function abrirLightbox(imgSrc, title, category, desc, url) {
             const lbImg = document.getElementById('lightbox-img');
             lbImg.dataset.triedGithub = '';
@@ -880,88 +894,74 @@
             document.getElementById('lightbox-category').textContent = category;
             document.getElementById('lightbox-desc').textContent = desc;
             document.getElementById('lightbox-link').href = url || '#';
-            imageLightbox.classList.remove('hidden');
-            imageLightbox.classList.add('flex');
-        }
-        function fecharLightbox(event) {
-            if (!event || event.target === imageLightbox) {
-                imageLightbox.classList.add('hidden');
-                imageLightbox.classList.remove('flex');
-            }
+            openWindow('win-fotos');
         }
 
-        function toggleIndice() {
-            const body = document.getElementById('indice-body');
-            const chevron = document.getElementById('indice-chevron');
-            const isHidden = body.classList.toggle('hidden');
-            chevron.textContent = isHidden ? 'Expandir ▼' : 'Recolher ▲';
+        function loadGeoGebraClassic() {
+            if (ggbLoaded) return;
+            ggbLoaded = true;
+            const script = document.createElement('script');
+            script.src = 'https://www.geogebra.org/apps/deployggb.js';
+            script.onload = () => {
+                const el = document.getElementById('ggb-element');
+                const applet = new GGBApplet({
+                    appName: 'classic',
+                    width: el.clientWidth || 920,
+                    height: el.clientHeight || 550,
+                    showToolBar: true,
+                    showAlgebraInput: true,
+                    showMenuBar: false,
+                    language: 'pt',
+                    appletOnLoad: () => document.getElementById('ggb-loading').classList.add('hidden')
+                }, true);
+                applet.inject('ggb-element');
+            };
+            document.body.appendChild(script);
         }
 
-        const themeToggle = document.getElementById('theme-toggle');
-        const sunIcon = document.getElementById('theme-icon-sun');
-        const moonIcon = document.getElementById('theme-icon-moon');
         function aplicarTema(isDark) {
             document.documentElement.classList.toggle('dark', isDark);
-            sunIcon.classList.toggle('hidden', !isDark);
-            moonIcon.classList.toggle('hidden', isDark);
+            document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
         }
-        let savedTheme = null;
-        try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-        aplicarTema(savedTheme === 'dark');
-        themeToggle.addEventListener('click', () => {
+        function toggleTheme() {
             const isDark = !document.documentElement.classList.contains('dark');
             aplicarTema(isDark);
             try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
-        });
+        }
 
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        function toggleMobileMenu() { mobileMenu.classList.toggle('hidden'); }
-        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('win-clock').textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('win-date').textContent = now.toLocaleDateString('pt-BR');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
 
         const ttCarousel = document.getElementById('ttCarousel');
         const ttCards = ttCarousel ? ttCarousel.querySelectorAll('.tt-card') : [];
         const ttDotsContainer = document.getElementById('ttDots');
         let ttCurrentIndex = 0;
-
         if (ttCarousel && ttDotsContainer && ttCards.length > 0) {
             ttCards.forEach((_, index) => {
                 const dot = document.createElement('button');
                 dot.className = 'tt-dot' + (index === 0 ? ' active' : '');
-                dot.setAttribute('aria-label', `Ir para produto ${index + 1}`);
                 dot.onclick = () => goToSlide(index);
                 ttDotsContainer.appendChild(dot);
             });
-
             const ttDots = ttDotsContainer.querySelectorAll('.tt-dot');
-
-            function updateDots(index) {
-                ttDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-            }
-
-            window.goToSlide = function(index) {
-                ttCurrentIndex = (index + ttCards.length) % ttCards.length;
-                ttCarousel.scrollTo({
-                    left: ttCarousel.clientWidth * ttCurrentIndex,
-                    behavior: 'smooth'
-                });
-                updateDots(ttCurrentIndex);
+            window.goToSlide = (i) => {
+                ttCurrentIndex = (i + ttCards.length) % ttCards.length;
+                ttCarousel.scrollTo({ left: ttCarousel.clientWidth * ttCurrentIndex, behavior: 'smooth' });
+                ttDots.forEach((d, idx) => d.classList.toggle('active', idx === ttCurrentIndex));
             };
-
-            window.moveSlide = function(step) {
-                goToSlide(ttCurrentIndex + step);
-            };
-
-            ttCarousel.addEventListener('scroll', () => {
-                const newIndex = Math.round(ttCarousel.scrollLeft / ttCarousel.clientWidth);
-                if (newIndex !== ttCurrentIndex) {
-                    ttCurrentIndex = newIndex;
-                    updateDots(ttCurrentIndex);
-                }
-            });
+            window.moveSlide = (step) => goToSlide(ttCurrentIndex + step);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            let saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            aplicarTema(saved === 'dark');
+            renderStartRecommended();
             renderApplets();
         });
     </script>
