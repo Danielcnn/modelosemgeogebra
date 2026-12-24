@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog GeoGebra — Dicas & Exercícios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Cabeçalho -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+          Dicas do <span class="text-indigo-600">GeoGebra</span>
+        </h1>
+        <p class="text-sm text-slate-500">
+          Exercícios com foto e dicas passo a passo · Sem applets interativos · Acesso ao Johnson.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="https://link.amazon/B071dB5zD"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-slate-900 bg-[#FF9900] hover:bg-[#e68a00] rounded-lg transition shadow-sm"
+        >
+          <span>📚</span>
+          <span>Amazon: Aprendendo GeoGebra</span>
+        </a>
+        <a
+          id="btnJohnsonLink"
+          href="johnson.json"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 text-sm font-semibold text-amber-900 bg-amber-100 hover:bg-amber-200 rounded-lg transition"
+        >
+          Acessar Johnson ↗
+        </a>
+        <button id="btnConfigJohnson" class="px-3 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+          Config. Johnson
+        </button>
+        <button id="btnSyncRemote" class="px-3.5 py-2 text-sm font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition">
+          Atualizar JSON
+        </button>
+        <button id="btnOpenImport" class="px-3.5 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+          Importar JSON
+        </button>
+        <button id="btnOpenAdd" class="px-3.5 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition shadow-sm">
+          + Nova Dica
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de Busca e Filtros -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- Destaque Livro Amazon -->
+    <section class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h2 class="text-sm font-bold text-slate-900">Quer se aprofundar no GeoGebra?</h2>
+        <p class="text-xs text-slate-600">Confira o material <strong>Aprendendo GeoGebra</strong> disponível na Amazon.</p>
+      </div>
+      <a
+        href="https://link.amazon/B071dB5zD"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-slate-900 bg-[#FF9900] hover:bg-[#e68a00] rounded-lg transition shadow-sm shrink-0"
+      >
+        <span>Comprar na Amazon: Aprendendo GeoGebra ↗</span>
+      </a>
+    </section>
+
+    <section class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar por título, exercício ou dica..."
+          class="flex-1 px-4 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+        />
+        <button
+          id="searchBtn"
+          class="px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition"
+        >
+          Procurar
+        </button>
+      </div>
+
+      <div id="categoryFilters" class="flex flex-wrap items-center gap-2 mt-4">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Categorias:</span>
+      </div>
+    </section>
+
+    <!-- Status / Contador -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-sm text-slate-600">
+      <div class="flex items-center gap-3">
+        <span id="resultsCount">Carregando dicas...</span>
+        <span id="syncStatus" class="text-xs text-slate-400"></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="btnExportJson" class="text-xs font-medium text-indigo-600 hover:underline">
+          Exportar JSON
+        </button>
+        <button id="btnClearAll" class="text-xs font-medium text-rose-600 hover:underline">
+          Limpar tudo
+        </button>
+      </div>
+    </div>
+
+    <!-- Grade de Cards -->
+    <section id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+    <!-- Estado Vazio -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-xl border border-dashed border-slate-300">
+      <p id="emptyMessage" class="text-slate-600 font-medium">Nenhuma dica cadastrada ainda.</p>
+      <p id="emptySub" class="text-xs text-slate-400 mt-1">Clique em "+ Nova Dica" ou "Atualizar JSON".</p>
+      <button id="btnEmptyAction" class="mt-4 px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition">
+        + Nova Dica
+      </button>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>
+        Blog de Dicas GeoGebra · Apenas foto do exercício e dicas · Integração com <code id="footerJohnsonSource">johnson.json</code>.
+      </p>
+      <a
+        href="https://link.amazon/B071dB5zD"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-slate-900 bg-[#FF9900] hover:bg-[#e68a00] rounded-lg transition"
+      >
+        <span>Amazon: Aprendendo GeoGebra ↗</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Modal: Ler Dica e Foto do Exercício -->
+  <div id="tipModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="modalTitle" class="text-lg font-bold text-slate-900 truncate">Título do Exercício</h2>
+          <p id="modalMeta" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="btnCloseTip" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg text-lg leading-none" aria-label="Fechar">
+          ✕
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="modalImageWrap" class="hidden">
+          <img id="modalImage" src="" alt="Foto do exercício" class="w-full max-h-96 object-contain rounded-xl border border-slate-200 bg-slate-50" />
+        </div>
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1.5">Dicas de resolução</h3>
+          <div id="modalTips" class="text-sm text-slate-700 whitespace-pre-line leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200"></div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex justify-end">
+          <a
+            href="https://link.amazon/B071dB5zD"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-900 bg-[#FF9900] hover:bg-[#e68a00] rounded-lg transition shadow-sm"
+          >
+            <span>📚 Amazon: Aprendendo GeoGebra ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Adicionar / Editar Dica -->
+  <div id="addModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 id="addModalTitle" class="text-lg font-bold text-slate-900">Nova Dica</h2>
+        <button id="btnCloseAdd" class="text-slate-400 hover:text-slate-700 text-lg leading-none">✕</button>
+      </div>
+      <form id="addForm" class="p-5 space-y-3.5 overflow-y-auto">
+        <input id="editIndex" type="hidden" value="-1" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Código / Identificador *</label>
+          <input
+            id="newCode"
+            required
+            type="text"
+            placeholder="Ex: ex-01 ou derivada-def"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Título do exercício *</label>
+          <input
+            id="newTitle"
+            required
+            type="text"
+            placeholder="Ex: Área entre curvas"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Categoria</label>
+            <select id="newCategory" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Geometria">Geometria</option>
+              <option value="Cálculo">Cálculo</option>
+              <option value="Álgebra">Álgebra</option>
+              <option value="Funções">Funções</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Likes iniciais</label>
+            <input id="newBaseLikes" type="number" min="0" value="0" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Foto do exercício: URL ou Upload -->
+        <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold text-slate-700">Foto do exercício</label>
+            <button type="button" id="btnClearImage" class="text-[11px] font-medium text-rose-600 hover:underline">
+              Remover foto
+            </button>
+          </div>
+          <input
+            id="newImageUrl"
+            type="text"
+            placeholder="URL da foto (https://...)"
+            class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <div class="flex items-center gap-2">
+            <input id="newImageFile" type="file" accept="image/*" class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
+          </div>
+          <div id="imagePreviewBox" class="hidden pt-1">
+            <img id="imagePreviewImg" src="" alt="Prévia do exercício" class="w-full h-36 object-cover rounded-lg border border-slate-200" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Dicas (passo a passo / comandos do GeoGebra)</label>
+          <textarea id="newTips" rows="4" placeholder="Escreva as dicas para resolver o exercício..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="btnCancelAdd" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Importar JSON -->
+  <div id="importModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">Importar Lista JSON</h2>
+        <button id="btnCloseImport" class="text-slate-400 hover:text-slate-700 text-lg leading-none">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-slate-600">
+          Cole um array JSON com <code>id</code>, <code>title</code>, <code>category</code>, <code>tips</code> (ou <code>description</code>) e <code>image</code>.
+        </p>
+        <textarea id="importJsonText" rows="8" placeholder='[{"id": "ex-01", "title": "Exercício 1", "category": "Geometria", "image": "https://...", "tips": "Use RetaPerpendicular..."}]' class="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <p id="importError" class="hidden text-xs text-red-600 font-medium"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="btnCancelImport" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+          <button type="button" id="btnConfirmImport" class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">Importar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Configurar Acesso ao Johnson -->
+  <div id="johnsonModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-slate-900">Configurar Acesso ao Johnson</h2>
+        <button id="btnCloseJohnson" class="text-slate-400 hover:text-slate-700 text-lg leading-none">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-slate-600">
+          Defina o arquivo JSON ou URL do Johnson usado para sincronizar as dicas e abrir o botão <strong>Acessar Johnson</strong>.
+        </p>
+        <input
+          id="johnsonUrlInput"
+          type="text"
+          placeholder="johnson.json ou https://..."
+          class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelJohnson" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancelar</button>
+          <button type="button" id="btnSaveJohnson" class="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">Salvar e Sincronizar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_JOHNSON_SOURCE = 'johnson.json';
+    const STORAGE_JOHNSON_URL_KEY = 'geogebra_tips_johnson_url_v1';
+    const STORAGE_TIPS_KEY = 'geogebra_tips_items_v1';
+    const STORAGE_LIKES_KEY = 'geogebra_tips_likes_v1';
+    const CATEGORIES = ['Todos', 'Geometria', 'Cálculo', 'Álgebra', 'Funções'];
+
+    let activeCategory = 'Todos';
+    let currentUploadedImageData = '';
+    let tipsList = [];
+
+    function getJohnsonSource() {
+      return localStorage.getItem(STORAGE_JOHNSON_URL_KEY) || DEFAULT_JOHNSON_SOURCE;
+    }
+
+    function applyJohnsonSourceUI() {
+      const source = getJohnsonSource();
+      document.getElementById('btnJohnsonLink').href = source;
+      document.getElementById('footerJohnsonSource').textContent = source;
+    }
+
+    function normalizeTip(item) {
+      if (!item || !item.id) return null;
+      const cleanId = String(item.id).trim();
+      if (!cleanId) return null;
+      return {
+        id: cleanId,
+        title: item.title || `Exercício ${cleanId}`,
+        category: CATEGORIES.includes(item.category) ? item.category : 'Geometria',
+        tips: item.tips || item.description || 'Sem dicas cadastradas ainda.',
+        image: item.image || '',
+        baseLikes: Number(item.baseLikes) || 0,
+        date: item.date || new Date().toISOString().slice(0, 10)
+      };
+    }
+
+    function loadLocalTips() {
+      try {
+        const saved = localStorage.getItem(STORAGE_TIPS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed.map(normalizeTip).filter(Boolean);
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveTips(list) {
+      try {
+        localStorage.setItem(STORAGE_TIPS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function getLikesMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_LIKES_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLikesMap(map) {
+      try {
+        localStorage.setItem(STORAGE_LIKES_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function toggleLike(id) {
+      const map = getLikesMap();
+      map[id] = !map[id];
+      saveLikesMap(map);
+      renderCards();
+    }
+
+    async function loadFromJohnson(showFeedback = false) {
+      const source = getJohnsonSource();
+      applyJohnsonSourceUI();
+      const statusEl = document.getElementById('syncStatus');
+      if (showFeedback) statusEl.textContent = 'Sincronizando com Johnson...';
+
+      try {
+        const sep = source.includes('?') ? '&' : '?';
+        const res = await fetch(`${source}${sep}v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const remoteList = await res.json();
+        const arraySource = Array.isArray(remoteList) ? remoteList : remoteList.items;
+        if (!Array.isArray(arraySource)) throw new Error('Formato JSON inválido.');
+
+        const normalizedRemote = arraySource.map(normalizeTip).filter(Boolean);
+        const localList = loadLocalTips();
+
+        const mergedMap = new Map();
+        normalizedRemote.forEach(item => mergedMap.set(item.id, item));
+        localList.forEach(item => {
+          if (!mergedMap.has(item.id)) mergedMap.set(item.id, item);
+        });
+
+        tipsList = Array.from(mergedMap.values());
+        saveTips(tipsList);
+        statusEl.textContent = `Johnson sincronizado (${normalizedRemote.length} itens)`;
+        renderCards();
+      } catch (err) {
+        console.warn('Falha ao ler Johnson:', err);
+        tipsList = loadLocalTips();
+        statusEl.textContent = 'Usando dicas locais';
+        renderCards();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = '<span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Categorias:</span>';
+      CATEGORIES.forEach(cat => {
+        const isActive = cat === activeCategory;
+        const btn = document.createElement('button');
+        btn.textContent = cat;
+        btn.className = isActive
+          ? 'px-3 py-1 text-xs font-semibold rounded-full bg-indigo-600 text-white transition'
+          : 'px-3 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderCategories();
+          renderCards();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const likesMap = getLikesMap();
+
+      const filtered = tipsList
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          const matchCat = activeCategory === 'Todos' || item.category === activeCategory;
+          const matchQuery =
+            !query ||
+            (item.title || '').toLowerCase().includes(query) ||
+            (item.tips || '').toLowerCase().includes(query) ||
+            (item.id || '').toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        });
+
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+      const emptyMsg = document.getElementById('emptyMessage');
+      const emptySub = document.getElementById('emptySub');
+      const emptyBtn = document.getElementById('btnEmptyAction');
+      const count = document.getElementById('resultsCount');
+
+      count.textContent = `${filtered.length} ${filtered.length === 1 ? 'dica exibida' : 'dicas exibidas'} (total: ${tipsList.length})`;
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.classList.remove('hidden');
+        if (tipsList.length === 0) {
+          emptyMsg.textContent = 'Nenhuma dica cadastrada ainda.';
+          emptySub.textContent = 'Clique em "+ Nova Dica" ou em "Atualizar JSON".';
+          emptyBtn.textContent = '+ Nova Dica';
+          emptyBtn.onclick = () => openAddModal(-1);
+        } else {
+          emptyMsg.textContent = 'Nenhuma dica corresponde ao filtro atual.';
+          emptySub.textContent = 'Tente outra palavra-chave ou limpe os filtros.';
+          emptyBtn.textContent = 'Limpar filtros';
+          emptyBtn.onclick = () => {
+            document.getElementById('searchInput').value = '';
+            activeCategory = 'Todos';
+            renderCategories();
+            renderCards();
+          };
+        }
+        return;
+      }
+      empty.classList.add('hidden');
+
+      filtered.forEach(({ item: tip, idx }) => {
+        const liked = !!likesMap[tip.id];
+        const totalLikes = (tip.baseLikes || 0) + (liked ? 1 : 0);
+
+        const photoHtml = tip.image
+          ? `<img src="${escapeHtml(tip.image)}" alt="Foto do exercício: ${escapeHtml(tip.title)}" class="w-full h-44 object-cover rounded-lg mb-3 border border-slate-200" />`
+          : `<div class="w-full h-32 rounded-lg mb-3 bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-xs text-slate-400">Sem foto do exercício</div>`;
+
+        const card = document.createElement('article');
+        card.className = 'bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition';
+        card.innerHTML = `
+          <div>
+            ${photoHtml}
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-50 text-indigo-700">
+                ${escapeHtml(tip.category)}
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-mono text-slate-400">${escapeHtml(tip.id)}</span>
+                <button data-edit="${idx}" class="text-[11px] font-medium text-slate-500 hover:text-indigo-600">Editar</button>
+                <button data-delete="${idx}" class="text-[11px] font-medium text-slate-500 hover:text-rose-600">Excluir</button>
+              </div>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 mb-1 leading-snug">${escapeHtml(tip.title)}</h2>
+            <p class="text-sm text-slate-600 line-clamp-3 mb-3">${escapeHtml(tip.tips)}</p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button data-like="${escapeHtml(tip.id)}" class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition ${liked ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+              <span>${liked ? '♥' : '♡'}</span>
+              <span>${totalLikes}</span>
+            </button>
+            <button data-read="${idx}" class="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition">
+              Ver dica completa
+            </button>
+          </div>
+        `;
+
+        card.querySelector('[data-like]').addEventListener('click', () => toggleLike(tip.id));
+        card.querySelector('[data-read]').addEventListener('click', () => openTipModal(tip));
+        card.querySelector('[data-edit]').addEventListener('click', () => openAddModal(idx));
+        card.querySelector('[data-delete]').addEventListener('click', () => {
+          if (confirm(`Excluir "${tip.title}"?`)) {
+            tipsList.splice(idx, 1);
+            saveTips(tipsList);
+            renderCards();
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openTipModal(tip) {
+      document.getElementById('modalTitle').textContent = tip.title;
+      document.getElementById('modalMeta').textContent = `${tip.category} • Ref: ${tip.id}`;
+      document.getElementById('modalTips').textContent = tip.tips || 'Sem dicas cadastradas.';
+
+      const imgWrap = document.getElementById('modalImageWrap');
+      const imgEl = document.getElementById('modalImage');
+      if (tip.image) {
+        imgEl.src = tip.image;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgEl.src = '';
+        imgWrap.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('tipModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTipModal() {
+      const modal = document.getElementById('tipModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Modal Adicionar / Editar
+    const addModal = document.getElementById('addModal');
+    const imagePreviewBox = document.getElementById('imagePreviewBox');
+    const imagePreviewImg = document.getElementById('imagePreviewImg');
+
+    function updateImagePreview(src) {
+      if (src) {
+        imagePreviewImg.src = src;
+        imagePreviewBox.classList.remove('hidden');
+      } else {
+        imagePreviewImg.src = '';
+        imagePreviewBox.classList.add('hidden');
+      }
+    }
+
+    function openAddModal(editIdx = -1) {
+      document.getElementById('editIndex').value = String(editIdx);
+      document.getElementById('newImageFile').value = '';
+      currentUploadedImageData = '';
+
+      if (editIdx >= 0 && tipsList[editIdx]) {
+        const item = tipsList[editIdx];
+        document.getElementById('addModalTitle').textContent = 'Editar Dica';
+        document.getElementById('newCode').value = item.id || '';
+        document.getElementById('newTitle').value = item.title || '';
+        document.getElementById('newCategory').value = item.category || 'Geometria';
+        document.getElementById('newBaseLikes').value = item.baseLikes || 0;
+        document.getElementById('newTips').value = item.tips || '';
+        const img = item.image || '';
+        if (img.startsWith('data:')) {
+          currentUploadedImageData = img;
+          document.getElementById('newImageUrl').value = '';
+        } else {
+          document.getElementById('newImageUrl').value = img;
+        }
+        updateImagePreview(img);
+      } else {
+        document.getElementById('addModalTitle').textContent = 'Nova Dica';
+        document.getElementById('addForm').reset();
+        document.getElementById('editIndex').value = '-1';
+        updateImagePreview('');
+      }
+
+      addModal.classList.remove('hidden');
+      addModal.classList.add('flex');
+    }
+
+    function closeAddModal() {
+      addModal.classList.add('hidden');
+      addModal.classList.remove('flex');
+    }
+
+    document.getElementById('newImageUrl').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (val) {
+        currentUploadedImageData = '';
+        updateImagePreview(val);
+      } else if (!currentUploadedImageData) {
+        updateImagePreview('');
+      }
+    });
+
+    document.getElementById('newImageFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentUploadedImageData = String(reader.result || '');
+        document.getElementById('newImageUrl').value = '';
+        updateImagePreview(currentUploadedImageData);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnClearImage').addEventListener('click', () => {
+      currentUploadedImageData = '';
+      document.getElementById('newImageUrl').value = '';
+      document.getElementById('newImageFile').value = '';
+      updateImagePreview('');
+    });
+
+    document.getElementById('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editIdx = parseInt(document.getElementById('editIndex').value, 10);
+      const id = document.getElementById('newCode').value.trim();
+      const title = document.getElementById('newTitle').value.trim();
+      const category = document.getElementById('newCategory').value;
+      const baseLikes = Math.max(0, parseInt(document.getElementById('newBaseLikes').value, 10) || 0);
+      const tips = document.getElementById('newTips').value.trim() || 'Sem dicas cadastradas.';
+      const imageUrl = document.getElementById('newImageUrl').value.trim();
+      const image = currentUploadedImageData || imageUrl || '';
+
+      if (!id || !title) return;
+
+      const entry = {
+        id,
+        title,
+        category,
+        tips,
+        image,
+        baseLikes,
+        date: editIdx >= 0 && tipsList[editIdx] ? tipsList[editIdx].date : new Date().toISOString().slice(0, 10)
+      };
+
+      if (editIdx >= 0 && tipsList[editIdx]) {
+        tipsList[editIdx] = entry;
+      } else {
+        tipsList.unshift(entry);
+      }
+
+      saveTips(tipsList);
+      closeAddModal();
+      renderCards();
+    });
+
+    // Eventos gerais
+    document.getElementById('btnSyncRemote').addEventListener('click', () => loadFromJohnson(true));
+    document.getElementById('btnOpenAdd').addEventListener('click', () => openAddModal(-1));
+    document.getElementById('btnCloseAdd').addEventListener('click', closeAddModal);
+    document.getElementById('btnCancelAdd').addEventListener('click', closeAddModal);
+    document.getElementById('searchBtn').addEventListener('click', renderCards);
+    document.getElementById('searchInput').addEventListener('input', renderCards);
+    document.getElementById('btnCloseTip').addEventListener('click', closeTipModal);
+
+    document.getElementById('btnClearAll').addEventListener('click', () => {
+      if (tipsList.length === 0) return;
+      if (confirm('Remover todas as dicas locais?')) {
+        tipsList = [];
+        saveTips(tipsList);
+        renderCards();
+      }
+    });
+
+    // Modal Johnson
+    const johnsonModal = document.getElementById('johnsonModal');
+    const toggleJohnsonModal = (show) => {
+      if (show) document.getElementById('johnsonUrlInput').value = getJohnsonSource();
+      johnsonModal.classList.toggle('hidden', !show);
+      johnsonModal.classList.toggle('flex', show);
+    };
+    document.getElementById('btnConfigJohnson').addEventListener('click', () => toggleJohnsonModal(true));
+    document.getElementById('btnCloseJohnson').addEventListener('click', () => toggleJohnsonModal(false));
+    document.getElementById('btnCancelJohnson').addEventListener('click', () => toggleJohnsonModal(false));
+    document.getElementById('btnSaveJohnson').addEventListener('click', () => {
+      const val = document.getElementById('johnsonUrlInput').value.trim() || DEFAULT_JOHNSON_SOURCE;
+      localStorage.setItem(STORAGE_JOHNSON_URL_KEY, val);
+      toggleJohnsonModal(false);
+      loadFromJohnson(true);
+    });
+
+    // Importar / Exportar JSON
+    const importModal = document.getElementById('importModal');
+    const toggleImportModal = (show) => {
+      importModal.classList.toggle('hidden', !show);
+      importModal.classList.toggle('flex', show);
+      document.getElementById('importError').classList.add('hidden');
+    };
+    document.getElementById('btnOpenImport').addEventListener('click', () => toggleImportModal(true));
+    document.getElementById('btnCloseImport').addEventListener('click', () => toggleImportModal(false));
+    document.getElementById('btnCancelImport').addEventListener('click', () => toggleImportModal(false));
+    document.getElementById('btnConfirmImport').addEventListener('click', () => {
+      const errEl = document.getElementById('importError');
+      try {
+        const parsed = JSON.parse(document.getElementById('importJsonText').value);
+        if (!Array.isArray(parsed)) throw new Error('O JSON precisa ser uma lista (array).');
+        const existingIds = new Set(tipsList.map(a => a.id));
+        let added = 0;
+        parsed.forEach(item => {
+          const normalized = normalizeTip(item);
+          if (normalized && !existingIds.has(normalized.id)) {
+            tipsList.push(normalized);
+            existingIds.add(normalized.id);
+            added++;
+          }
+        });
+        saveTips(tipsList);
+        toggleImportModal(false);
+        document.getElementById('importJsonText').value = '';
+        renderCards();
+        alert(`${added} dica(s) importada(s).`);
+      } catch (err) {
+        errEl.textContent = 'JSON inválido: ' + err.message;
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(tipsList, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'johnson.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    renderCategories();
+    loadFromJohnson(true);
+  </script>
+</body>
+</html>
