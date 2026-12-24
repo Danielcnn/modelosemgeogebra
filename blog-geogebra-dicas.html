@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dicas do GeoGebra</title>
+  <title>Dicas do GeoGebra — Blog</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -22,6 +22,8 @@
       --danger-soft: #fef2f2;
       --success: #059669;
       --success-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
       --radius: 14px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
     }
@@ -39,10 +41,9 @@
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 18px 56px;
+      padding: 20px 18px 64px;
     }
 
-    /* Header */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -69,9 +70,7 @@
       color: var(--text);
     }
 
-    .brand h1 span {
-      color: var(--primary);
-    }
+    .brand h1 span { color: var(--primary); }
 
     .brand p {
       font-size: 0.86rem;
@@ -86,7 +85,6 @@
       gap: 8px;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -144,7 +142,6 @@
     }
     .btn-danger-ghost:hover { background: var(--danger-soft); }
 
-    /* Banner */
     .promo-banner {
       background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
       border: 1px solid #fcd34d;
@@ -162,7 +159,6 @@
     .promo-banner strong { font-size: 1rem; display: block; color: #111827; }
     .promo-banner span { font-size: 0.88rem; color: #4b5563; }
 
-    /* Search & Filters */
     .toolbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -229,7 +225,6 @@
       color: #fff;
     }
 
-    /* Status Bar */
     .status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -261,6 +256,7 @@
 
     .sync-badge.ok { background: var(--success-soft); color: var(--success); }
     .sync-badge.err { background: var(--danger-soft); color: var(--danger); }
+    .sync-badge.warn { background: var(--warn-soft); color: var(--warn); }
     .sync-badge.loading { background: var(--primary-soft); color: var(--primary); }
 
     .status-dot {
@@ -288,10 +284,9 @@
     .text-link:hover { text-decoration: underline; }
     .text-link.danger { color: var(--danger); }
 
-    /* Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 18px;
     }
 
@@ -311,11 +306,18 @@
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
-    .card-img {
+    .card-img-wrap {
       width: 100%;
       height: 190px;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      background: #eef2ff;
       display: block;
     }
 
@@ -346,7 +348,7 @@
     }
 
     .card-title {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -356,6 +358,10 @@
       color: #4b5563;
       white-space: pre-wrap;
       flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-actions {
@@ -363,11 +369,33 @@
       padding-top: 10px;
       border-top: 1px solid #f3f4f6;
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
 
-    /* Empty State */
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #374151;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .like-btn:hover { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+    .like-btn.liked { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
+
+    .card-btns-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .empty-state {
       background: var(--card);
       border: 2px dashed #d1d5db;
@@ -388,7 +416,6 @@
       margin-bottom: 18px;
     }
 
-    /* Error Alert */
     .alert-err {
       background: var(--danger-soft);
       border: 1px solid #fecaca;
@@ -400,13 +427,29 @@
       display: none;
     }
 
+    .alert-err.warn {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
     .alert-err.show { display: block; }
 
-    /* Modal */
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modais */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -420,10 +463,10 @@
       background: var(--card);
       border-radius: 16px;
       width: 100%;
-      max-width: 520px;
+      max-width: 580px;
       max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
     }
 
     .modal-header {
@@ -432,15 +475,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
-    .modal-header h2 { font-size: 1.12rem; font-weight: 700; }
+    .modal-header h2 { font-size: 1.15rem; font-weight: 700; }
 
     .modal-body {
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .view-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f3f4f6;
+    }
+
+    .view-desc {
+      font-size: 0.96rem;
+      color: #1f2937;
+      white-space: pre-wrap;
+      line-height: 1.65;
     }
 
     .field label {
@@ -494,10 +553,10 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -516,10 +575,7 @@
       z-index: 200;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 680px) {
       .header-inner { flex-direction: column; align-items: flex-start; }
@@ -534,17 +590,17 @@
     <div class="header-inner">
       <div class="brand">
         <h1>Dicas do <span>GeoGebra</span></h1>
-        <p>Exercícios com foto e dicas passo a passo · Sem applets interativos · Acesso ao Johnson.</p>
+        <p>Blog de exercícios com foto e dicas passo a passo · Sincronização automática com JSON.</p>
       </div>
       <div class="header-actions">
         <a class="btn btn-amazon" href="https://link.amazon/B071dB5zD" target="_blank" rel="noopener noreferrer">
           📚 Amazon: Aprendendo GeoGebra
         </a>
-        <a class="btn btn-johnson" id="btnOpenJohnson" href="#" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-johnson" id="btnOpenJohnson" href="https://danielcnn.github.io/modelosemgeogebra/johnson.json" target="_blank" rel="noopener noreferrer">
           Acessar Johnson ↗
         </a>
         <button class="btn" id="btnConfigJohnson" type="button">Config. Johnson</button>
-        <button class="btn btn-soft" id="btnRefreshJson" type="button">Atualizar JSON</button>
+        <button class="btn btn-soft" id="btnRefreshJson" type="button">Atualizar do JSON</button>
         <button class="btn" id="btnImportJson" type="button">Importar JSON</button>
         <input type="file" id="fileImportJson" accept=".json,application/json" hidden />
         <button class="btn btn-primary" id="btnNewTip" type="button">+ Nova Dica</button>
@@ -583,7 +639,7 @@
         <span id="countText">0 dicas exibidas (total: 0)</span>
         <span class="sync-badge" id="syncBadge">
           <span class="status-dot"></span>
-          <span id="syncText">Aguardando sincronização...</span>
+          <span id="syncText">Carregando dicas...</span>
         </span>
         <button class="text-link" id="btnToggleAutoSync" type="button" title="Pausar ou retomar atualização automática">
           Auto: ON
@@ -598,7 +654,32 @@
     <div class="alert-err" id="errorBanner"></div>
 
     <section id="tipsContainer"></section>
+
+    <footer>
+      Blog Dicas do GeoGebra · Sincronização automática com <code>johnson.json</code> (sem cache antigo) · Likes, visualização em modal e proteção contra JSON vazio.
+    </footer>
   </main>
+
+  <!-- Modal: Visualizar Dica -->
+  <div class="modal-backdrop" id="modalView">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="badge-cat" id="viewCat">Categoria</span>
+          <h2 id="viewTitle" style="margin-top:6px;">Título</h2>
+        </div>
+        <button class="btn" type="button" data-close="modalView">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="viewImg" class="view-img" src="" alt="" style="display:none;" />
+        <div id="viewDesc" class="view-desc"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" type="button" id="btnViewEdit">Editar</button>
+        <button class="btn btn-primary" type="button" data-close="modalView">Fechar</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: Config. Johnson -->
   <div class="modal-backdrop" id="modalConfig">
@@ -612,7 +693,7 @@
           <label for="cfgUrl">URL do arquivo JSON (Johnson)</label>
           <input type="url" id="cfgUrl" placeholder="https://danielcnn.github.io/modelosemgeogebra/johnson.json" />
           <div class="field-hint">
-            Use o link direto do GitHub Pages ou <code>raw.githubusercontent.com</code>. Se colar um link <code>/blob/</code> do GitHub, ele será convertido automaticamente para <code>raw</code>.
+            Use o mesmo padrão do seu outro catálogo: um arquivo <code>.json</code> publicado no GitHub Pages (ex.: <code>./johnson.json</code>) ou link <code>raw.githubusercontent.com</code>.
           </div>
         </div>
         <div class="field">
@@ -648,7 +729,7 @@
         <div class="modal-body">
           <input type="hidden" id="tipId" />
           <div class="field">
-            <label for="tipTitle">Título</label>
+            <label for="tipTitle">Título *</label>
             <input type="text" id="tipTitle" required placeholder="Ex.: Construindo tangente em uma circunferência" />
           </div>
           <div class="field">
@@ -661,11 +742,15 @@
             </select>
           </div>
           <div class="field">
-            <label for="tipImage">URL da imagem / foto (opcional)</label>
+            <label for="tipLikes">Likes iniciais</label>
+            <input type="number" id="tipLikes" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="tipImage">Imagem de capa / foto (opcional)</label>
             <input type="url" id="tipImage" placeholder="https://..." />
           </div>
           <div class="field">
-            <label for="tipDesc">Dica passo a passo</label>
+            <label for="tipDesc">Dica passo a passo *</label>
             <textarea id="tipDesc" required placeholder="Descreva os passos do exercício ou comando do GeoGebra..."></textarea>
           </div>
         </div>
@@ -681,24 +766,28 @@
 
   <script>
     (() => {
-      const STORAGE_TIPS = "geogebra_dicas_v2";
-      const STORAGE_CFG = "geogebra_johnson_cfg_v2";
+      const STORAGE_TIPS = "geogebra_blog_dicas_v5";
+      const STORAGE_CFG = "geogebra_blog_cfg_v5";
+      const STORAGE_LIKED = "geogebra_blog_liked_v5";
 
-      // URL padrão relativa (funciona se o JSON estiver na mesma pasta) ou pode ser alterada em Config. Johnson
+      const IS_LOCAL_FILE = window.location.protocol === "file:";
+      const DEFAULT_REMOTE_JSON = "https://danielcnn.github.io/modelosemgeogebra/johnson.json";
+
       const DEFAULT_CFG = {
-        url: "./johnson.json",
+        url: IS_LOCAL_FILE ? DEFAULT_REMOTE_JSON : "./johnson.json",
         intervalSec: 60,
         autoSync: true
       };
 
       let cfg = loadConfig();
       let tips = loadTips();
+      let likedIds = loadLiked();
       let activeCategory = "Todos";
       let searchTerm = "";
       let autoTimer = null;
       let isFetching = false;
+      let currentViewTip = null;
 
-      // Elementos
       const elCountText = document.getElementById("countText");
       const elSyncBadge = document.getElementById("syncBadge");
       const elSyncText = document.getElementById("syncText");
@@ -713,8 +802,10 @@
       function loadConfig() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_CFG) || "{}");
+          let url = typeof saved.url === "string" && saved.url.trim() ? saved.url.trim() : DEFAULT_CFG.url;
+          if (IS_LOCAL_FILE && url.startsWith("./")) url = DEFAULT_REMOTE_JSON;
           return {
-            url: typeof saved.url === "string" && saved.url.trim() ? saved.url.trim() : DEFAULT_CFG.url,
+            url,
             intervalSec: Number(saved.intervalSec) >= 10 ? Number(saved.intervalSec) : DEFAULT_CFG.intervalSec,
             autoSync: typeof saved.autoSync === "boolean" ? saved.autoSync : DEFAULT_CFG.autoSync
           };
@@ -725,7 +816,7 @@
 
       function saveConfig() {
         localStorage.setItem(STORAGE_CFG, JSON.stringify(cfg));
-        elBtnOpenJohnson.href = cfg.url || "#";
+        elBtnOpenJohnson.href = normalizeGithubUrl(cfg.url) || DEFAULT_REMOTE_JSON;
         elBtnToggleAutoSync.textContent = cfg.autoSync ? `Auto: ON (${cfg.intervalSec}s)` : "Auto: OFF";
       }
 
@@ -742,6 +833,19 @@
         localStorage.setItem(STORAGE_TIPS, JSON.stringify(tips));
       }
 
+      function loadLiked() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_LIKED) || "[]");
+          return new Set(Array.isArray(saved) ? saved : []);
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveLiked() {
+        localStorage.setItem(STORAGE_LIKED, JSON.stringify([...likedIds]));
+      }
+
       function showToast(msg) {
         elToast.textContent = msg;
         elToast.classList.add("show");
@@ -749,23 +853,23 @@
         showToast._t = setTimeout(() => elToast.classList.remove("show"), 2600);
       }
 
-      function setSyncStatus(state, message, detailError = "") {
+      function setSyncStatus(state, message, detailError = "", isWarn = false) {
         elSyncBadge.className = "sync-badge";
         if (state === "ok") elSyncBadge.classList.add("ok");
         if (state === "err") elSyncBadge.classList.add("err");
+        if (state === "warn") elSyncBadge.classList.add("warn");
         if (state === "loading") elSyncBadge.classList.add("loading");
         elSyncText.textContent = message;
 
         if (detailError) {
           elErrorBanner.textContent = detailError;
-          elErrorBanner.classList.add("show");
+          elErrorBanner.className = isWarn ? "alert-err warn show" : "alert-err show";
         } else {
           elErrorBanner.textContent = "";
-          elErrorBanner.classList.remove("show");
+          elErrorBanner.className = "alert-err";
         }
       }
 
-      // Converte automaticamente URL github.com/.../blob/... para raw.githubusercontent.com/...
       function normalizeGithubUrl(rawUrl) {
         const u = (rawUrl || "").trim();
         const blobMatch = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
@@ -776,21 +880,18 @@
         return u;
       }
 
-      // Adiciona cache-busting para evitar respostas antigas do navegador/GitHub Pages/CDN
       function buildNoCacheUrl(baseUrl) {
         const sep = baseUrl.includes("?") ? "&" : "?";
         return `${baseUrl}${sep}_cb=${Date.now()}`;
       }
 
-      // Aceita array direto ou objetos comuns ({ dicas: [...] }, { items: [...] }, etc.)
       function extractArrayFromPayload(payload) {
         if (Array.isArray(payload)) return payload;
         if (payload && typeof payload === "object") {
-          const keys = ["dicas", "items", "data", "posts", "tips", "registros", "lista"];
+          const keys = ["dicas", "items", "data", "posts", "tips", "registros", "lista", "applets"];
           for (const k of keys) {
             if (Array.isArray(payload[k])) return payload[k];
           }
-          // Último recurso: primeiro valor do objeto que seja um array
           for (const val of Object.values(payload)) {
             if (Array.isArray(val)) return val;
           }
@@ -801,15 +902,17 @@
       function normalizeTip(item, idx) {
         const titulo = item.titulo ?? item.title ?? item.nome ?? `Dica #${idx + 1}`;
         const categoria = item.categoria ?? item.category ?? item.tema ?? "Geometria";
-        const descricao = item.descricao ?? item.dica ?? item.texto ?? item.content ?? item.description ?? "";
+        const descricao = item.descricao ?? item.description ?? item.dica ?? item.texto ?? item.content ?? "";
         const imagem = item.imagem ?? item.image ?? item.foto ?? item.img ?? "";
+        const likes = Number(item.likes ?? item.curtidas ?? 0) || 0;
         const id = item.id ?? `tip_${idx}_${String(titulo).slice(0, 12).replace(/\s+/g, "_")}`;
         return {
           id: String(id),
           titulo: String(titulo),
           categoria: String(categoria),
           descricao: String(descricao),
-          imagem: String(imagem)
+          imagem: String(imagem),
+          likes
         };
       }
 
@@ -824,8 +927,19 @@
       async function syncFromJohnson({ silent = false } = {}) {
         if (isFetching) return;
         const targetUrl = normalizeGithubUrl(cfg.url);
+
         if (!targetUrl) {
-          setSyncStatus("err", "URL do Johnson não configurada", "Abra 'Config. Johnson' e informe a URL do seu arquivo .json.");
+          setSyncStatus("err", "URL não configurada", "Abra 'Config. Johnson' e informe a URL do seu arquivo .json.");
+          return;
+        }
+
+        if (IS_LOCAL_FILE && !/^https?:\/\//i.test(targetUrl)) {
+          setSyncStatus(
+            "warn",
+            `Modo local (${formatTimeNow()})`,
+            "O navegador bloqueia fetch() em arquivos abertos direto do computador (file://). Use 'Importar JSON' para testar localmente ou abra pelo link https:// do GitHub Pages.",
+            true
+          );
           return;
         }
 
@@ -838,9 +952,7 @@
           const res = await fetch(buildNoCacheUrl(targetUrl), {
             method: "GET",
             cache: "no-store",
-            headers: {
-              "Accept": "application/json, text/plain, */*"
-            }
+            headers: { "Accept": "application/json, text/plain, */*" }
           });
 
           if (!res.ok) {
@@ -852,27 +964,54 @@
           try {
             json = JSON.parse(rawText);
           } catch {
-            throw new Error("O link respondeu, mas o conteúdo não é um JSON válido (pode ser uma página HTML de erro ou link /blob/ em vez de raw).");
+            throw new Error("O link respondeu, mas o conteúdo não é um JSON válido.");
           }
 
           const arr = extractArrayFromPayload(json);
           if (!arr) {
-            throw new Error("JSON carregado, mas não contém uma lista (array) de dicas reconhecida.");
+            throw new Error("JSON carregado, mas não contém uma lista (array) reconhecida.");
           }
 
-          tips = arr.map(normalizeTip);
+          const incoming = arr.map(normalizeTip);
+
+          // Proteção: não apaga dicas locais se o JSON remoto estiver vazio ([])
+          if (incoming.length === 0 && tips.length > 0) {
+            setSyncStatus(
+              "warn",
+              `JSON remoto vazio (${formatTimeNow()})`,
+              `O arquivo em ${targetUrl} retornou []. Suas ${tips.length} dica(s) salvas localmente foram mantidas. Clique em 'Exportar JSON' para gerar um arquivo preenchido e subir no GitHub.`,
+              true
+            );
+            if (!silent) showToast("JSON remoto vazio — dicas locais mantidas.");
+            return;
+          }
+
+          tips = incoming;
           saveTips();
           renderTips();
-          setSyncStatus("ok", `Johnson sincronizado (${tips.length} ${tips.length === 1 ? "item" : "itens"}) · ${formatTimeNow()}`);
-          if (!silent) showToast(`Sincronizado! ${tips.length} dica(s) carregada(s).`);
+
+          if (tips.length === 0) {
+            setSyncStatus(
+              "warn",
+              `Johnson vazio (0 itens) · ${formatTimeNow()}`,
+              `A conexão funcionou, mas ${targetUrl} está vazio ([]). Cadastre dicas em '+ Nova Dica' ou importe um JSON, e depois clique em 'Exportar JSON' para atualizar o arquivo no GitHub.`,
+              true
+            );
+          } else {
+            setSyncStatus("ok", `Sincronizado (${tips.length} ${tips.length === 1 ? "item" : "itens"}) · ${formatTimeNow()}`);
+            if (!silent) showToast(`Sincronizado! ${tips.length} dica(s) carregada(s).`);
+          }
         } catch (err) {
           const msg = err && err.message ? err.message : "Falha desconhecida ao carregar o JSON.";
-          setSyncStatus("err", `Erro ao atualizar (${formatTimeNow()})`, `Detalhe: ${msg} — As dicas salvas localmente foram mantidas na tela.`);
+          const extra = msg.includes("Failed to fetch")
+            ? " (Pode ser CORS em file://, arquivo ainda não publicado no GitHub Pages, ou falha de rede.)"
+            : "";
+          setSyncStatus("err", `Erro ao atualizar (${formatTimeNow()})`, `Detalhe: ${msg}${extra} — As dicas salvas localmente foram mantidas.`);
           if (!silent) showToast("Falha ao atualizar o JSON.");
         } finally {
           isFetching = false;
           elBtnRefreshJson.disabled = false;
-          elBtnRefreshJson.textContent = "Atualizar JSON";
+          elBtnRefreshJson.textContent = "Atualizar do JSON";
         }
       }
 
@@ -915,8 +1054,8 @@
         if (filtered.length === 0) {
           elTipsContainer.innerHTML = `
             <div class="empty-state">
-              <h3>${tips.length === 0 ? "Nenhuma dica cadastrada ainda." : "Nenhuma dica encontrada para este filtro."}</h3>
-              <p>${tips.length === 0 ? 'Clique em "+ Nova Dica" ou em "Atualizar JSON".' : "Tente limpar a busca ou selecionar outra categoria."}</p>
+              <h3>${tips.length === 0 ? "Nenhuma dica incluída ainda." : "Nenhuma dica encontrada para este filtro."}</h3>
+              <p>${tips.length === 0 ? 'Clique em "+ Nova Dica", "Importar JSON" ou "Atualizar do JSON".' : "Tente limpar a busca ou escolher outra categoria."}</p>
               <button class="btn btn-primary" type="button" id="emptyNewBtn">+ Nova Dica</button>
             </div>
           `;
@@ -927,8 +1066,9 @@
 
         const gridHtml = filtered
           .map((t) => {
+            const liked = likedIds.has(t.id);
             const imgHtml = t.imagem
-              ? `<img class="card-img" src="${escapeHtml(t.imagem)}" alt="${escapeHtml(t.titulo)}" loading="lazy" onerror="this.style.display='none'" />`
+              ? `<div class="card-img-wrap"><img class="card-img" src="${escapeHtml(t.imagem)}" alt="${escapeHtml(t.titulo)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
               : "";
             return `
               <article class="card">
@@ -940,8 +1080,14 @@
                   <h3 class="card-title">${escapeHtml(t.titulo)}</h3>
                   <p class="card-desc">${escapeHtml(t.descricao)}</p>
                   <div class="card-actions">
-                    <button class="btn" type="button" data-edit="${escapeHtml(t.id)}">Editar</button>
-                    <button class="btn btn-danger-ghost" type="button" data-del="${escapeHtml(t.id)}">Excluir</button>
+                    <button class="like-btn ${liked ? "liked" : ""}" type="button" data-like="${escapeHtml(t.id)}" title="Curtir dica">
+                      ${liked ? "❤️" : "🤍"} ${t.likes || 0}
+                    </button>
+                    <div class="card-btns-right">
+                      <button class="btn btn-soft" type="button" data-view="${escapeHtml(t.id)}">Ver</button>
+                      <button class="btn" type="button" data-edit="${escapeHtml(t.id)}">Editar</button>
+                      <button class="btn btn-danger-ghost" type="button" data-del="${escapeHtml(t.id)}">Excluir</button>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -950,6 +1096,32 @@
           .join("");
 
         elTipsContainer.innerHTML = `<div class="grid">${gridHtml}</div>`;
+
+        elTipsContainer.querySelectorAll("[data-like]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-like");
+            const item = tips.find((x) => x.id === id);
+            if (!item) return;
+            if (likedIds.has(id)) {
+              likedIds.delete(id);
+              item.likes = Math.max(0, (item.likes || 0) - 1);
+            } else {
+              likedIds.add(id);
+              item.likes = (item.likes || 0) + 1;
+            }
+            saveLiked();
+            saveTips();
+            renderTips();
+          });
+        });
+
+        elTipsContainer.querySelectorAll("[data-view]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-view");
+            const found = tips.find((x) => x.id === id);
+            if (found) openViewModal(found);
+          });
+        });
 
         elTipsContainer.querySelectorAll("[data-edit]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -970,14 +1142,8 @@
         });
       }
 
-      // Modais
-      function openModal(id) {
-        document.getElementById(id).classList.add("open");
-      }
-
-      function closeModal(id) {
-        document.getElementById(id).classList.remove("open");
-      }
+      function openModal(id) { document.getElementById(id).classList.add("open"); }
+      function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
       document.querySelectorAll("[data-close]").forEach((btn) => {
         btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
@@ -989,17 +1155,39 @@
         });
       });
 
+      function openViewModal(tip) {
+        currentViewTip = tip;
+        document.getElementById("viewCat").textContent = tip.categoria;
+        document.getElementById("viewTitle").textContent = tip.titulo;
+        document.getElementById("viewDesc").textContent = tip.descricao;
+        const imgEl = document.getElementById("viewImg");
+        if (tip.imagem) {
+          imgEl.src = tip.imagem;
+          imgEl.style.display = "block";
+        } else {
+          imgEl.style.display = "none";
+          imgEl.src = "";
+        }
+        openModal("modalView");
+      }
+
+      document.getElementById("btnViewEdit").addEventListener("click", () => {
+        if (!currentViewTip) return;
+        closeModal("modalView");
+        openTipModal(currentViewTip);
+      });
+
       function openTipModal(tip = null) {
         document.getElementById("modalTipTitle").textContent = tip ? "Editar Dica" : "Nova Dica";
         document.getElementById("tipId").value = tip ? tip.id : "";
         document.getElementById("tipTitle").value = tip ? tip.titulo : "";
         document.getElementById("tipCategory").value = tip ? tip.categoria : "Geometria";
+        document.getElementById("tipLikes").value = tip ? (tip.likes || 0) : 0;
         document.getElementById("tipImage").value = tip ? tip.imagem : "";
         document.getElementById("tipDesc").value = tip ? tip.descricao : "";
         openModal("modalTip");
       }
 
-      // Eventos
       document.getElementById("btnNewTip").addEventListener("click", () => openTipModal());
 
       document.getElementById("formTip").addEventListener("submit", (e) => {
@@ -1009,6 +1197,7 @@
           id: id || `tip_${Date.now()}`,
           titulo: document.getElementById("tipTitle").value.trim(),
           categoria: document.getElementById("tipCategory").value,
+          likes: Math.max(0, Number(document.getElementById("tipLikes").value) || 0),
           imagem: document.getElementById("tipImage").value.trim(),
           descricao: document.getElementById("tipDesc").value.trim()
         };
@@ -1018,7 +1207,7 @@
           showToast("Dica atualizada.");
         } else {
           tips.unshift(newTip);
-          showToast("Dica adicionada!");
+          showToast("Dica adicionada! Clique em 'Exportar JSON' para salvar no GitHub.");
         }
         saveTips();
         renderTips();
@@ -1050,7 +1239,6 @@
         showToast(cfg.autoSync ? `Atualização automática ativada (${cfg.intervalSec}s).` : "Atualização automática pausada.");
       });
 
-      // Importar JSON local
       document.getElementById("btnImportJson").addEventListener("click", () => {
         document.getElementById("fileImportJson").click();
       });
@@ -1077,8 +1265,11 @@
         e.target.value = "";
       });
 
-      // Exportar JSON
       document.getElementById("btnExportJson").addEventListener("click", () => {
+        if (tips.length === 0) {
+          const ok = confirm("Sua lista está vazia (0 dicas). Exportar agora vai gerar um johnson.json vazio ([]). Deseja continuar?");
+          if (!ok) return;
+        }
         const blob = new Blob([JSON.stringify(tips, null, 2)], { type: "application/json;charset=utf-8" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -1088,7 +1279,6 @@
         showToast("Arquivo johnson.json exportado!");
       });
 
-      // Limpar tudo
       document.getElementById("btnClearAll").addEventListener("click", () => {
         if (!confirm("Deseja remover todas as dicas salvas localmente nesta página?")) return;
         tips = [];
@@ -1097,7 +1287,6 @@
         showToast("Lista limpa.");
       });
 
-      // Busca
       document.getElementById("btnSearch").addEventListener("click", () => {
         searchTerm = elSearchInput.value;
         renderTips();
@@ -1107,7 +1296,6 @@
         renderTips();
       });
 
-      // Categorias
       document.querySelectorAll("#categoriesBar .chip").forEach((chip) => {
         chip.addEventListener("click", () => {
           document.querySelectorAll("#categoriesBar .chip").forEach((c) => c.classList.remove("active"));
@@ -1117,14 +1305,12 @@
         });
       });
 
-      // Atualiza automaticamente quando o usuário volta para a aba
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && cfg.autoSync) {
           syncFromJohnson({ silent: true });
         }
       });
 
-      // Inicialização
       saveConfig();
       renderTips();
       setupAutoSync();
