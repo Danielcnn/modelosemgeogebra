@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ex-01",
+    "title": "Reta tangente em um ponto da parábola",
+    "category": "Cálculo",
+    "tips": "1. Digite a função f(x) = x^2 no campo de entrada.\n2. Crie um ponto A sobre o gráfico usando o comando A = (1, f(1)).\n3. Use o comando Tangente(A, f) para traçar a reta tangente.\n4. Observe o coeficiente angular no valor da inclinação usando Inclinação(reta).",
+    "image": "",
+    "baseLikes": 12,
+    "date": "2026-12-23"
+  },
+  {
+    "id": "ex-02",
+    "title": "Mediatriz e circuncentro de um triângulo",
+    "category": "Geometria",
+    "tips": "1. Use a ferramenta Polígono para criar um triângulo ABC qualquer.\n2. Selecione a ferramenta Mediatriz e clique nos lados AB e BC.\n3. Use Interseção de Dois Objetos para marcar o ponto O onde as mediatrizes se cruzam.\n4. Trace a circunferência com centro em O passando por A para confirmar que ela também passa por B e C.",
+    "image": "",
+    "baseLikes": 9,
+    "date": "2026-12-23"
+  },
+  {
+    "id": "ex-03",
+    "title": "Estudo dos coeficientes da função afim",
+    "category": "Funções",
+    "tips": "1. Crie dois controles deslizantes: a e b.\n2. Digite f(x) = a*x + b no campo de entrada.\n3. Varie o controle 'a' para observar a inclinação (crescente, decrescente ou constante).\n4. Varie o controle 'b' para ver o ponto de interseção com o eixo y.",
+    "image": "",
+    "baseLikes": 15,
+    "date": "2026-12-23"
+  },
+  {
+    "id": "ex-04",
+    "title": "Resolução gráfica de sistema linear",
+    "category": "Álgebra",
+    "tips": "1. Digite a primeira equação no campo de entrada, ex.: x + y = 6.\n2. Digite a segunda equação, ex.: 2x - y = 3.\n3. Use a ferramenta Interseção para marcar o ponto de encontro das duas retas.\n4. As coordenadas (x, y) desse ponto são a solução do sistema.",
+    "image": "",
+    "baseLikes": 7,
+    "date": "2026-12-23"
+  }
+]
